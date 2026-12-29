@@ -123,6 +123,26 @@
       color: var(--muted);
     }
     .search-box { width: 100%; margin-bottom: 0.55rem; }
+    .diet-filter {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: var(--surface-alt);
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    .diet-badge {
+      font-size: 0.72rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(82, 183, 104, 0.18);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-weight: 600;
+      text-transform: capitalize;
+    }
     .origin-filter {
       width: 100%;
       padding: 0.45rem 0.6rem;
@@ -509,6 +529,22 @@
       <select id="originFilter" class="origin-filter" aria-label="Filter by origin">
         <option value="all">All Origins</option>
       </select>
+      <select id="dietFilter" class="diet-filter" aria-label="Filter by diet">
+        <option value="all">All Diets</option>
+        <option value="vegan">Vegan</option>
+        <option value="vegetarian">Vegetarian (Any)</option>
+        <option value="lacto-ovo-vegetarian">Lacto-Ovo Vegetarian</option>
+        <option value="lacto-vegetarian">Lacto-Vegetarian</option>
+        <option value="pescatarian">Pescatarian (Fish Eater)</option>
+        <option value="omnivore">Omnivore (Meat Eater)</option>
+        <option value="carnivore">Carnivore</option>
+        <option value="flexitarian">Flexitarian</option>
+        <option value="high-protein">High-Protein</option>
+        <option value="low-carb">Low-Carb / Keto</option>
+        <option value="gluten-free">Gluten-Free</option>
+        <option value="whole-food">Whole-Food / Mediterranean</option>
+        <option value="raw-vegan">Raw Vegan</option>
+      </select>
       <ul class="recipe-list" id="recipeList"></ul>
       <div style="margin-top:0.85rem; display:flex; gap:0.4rem;">
         <button class="btn primary" id="newRecipeBtn" style="flex:1;">+ New Card</button>
@@ -603,6 +639,7 @@
     const SEED_RECIPES = [
       {
         id: 'espresso-brownies',
+        "diet": ["lacto-ovo-vegetarian", "sweet", "baking"],
         "origin": "Baking & Classics",
         "kcalPerServing": 310,
         "defaultServings": 12,
@@ -638,6 +675,7 @@
       },
       {
         id: 'choc-chip-cookies',
+        "diet": ["lacto-ovo-vegetarian", "sweet", "baking"],
         "origin": "Baking & Classics",
         "kcalPerServing": 220,
         "defaultServings": 24,
@@ -674,6 +712,7 @@
       },
       {
         id: 'banana-bread',
+        "diet": ["lacto-ovo-vegetarian", "sweet", "baking"],
         "origin": "Baking & Classics",
         "kcalPerServing": 240,
         "defaultServings": 10,
@@ -709,6 +748,7 @@
       },
       {
         "id": "classic-cheeseburger",
+        "diet": ["omnivore", "high-protein"],
         "origin": "American",
         "kcalPerServing": 540,
         "defaultServings": 4,
@@ -807,6 +847,7 @@
       },
       {
         "id": "mac-and-cheese",
+        "diet": ["lacto-ovo-vegetarian", "comfort-food"],
         "origin": "American",
         "kcalPerServing": 480,
         "defaultServings": 6,
@@ -907,6 +948,7 @@
       },
       {
         "id": "kung-pao-chicken",
+        "diet": ["omnivore", "high-protein", "spicy"],
         "origin": "Chinese",
         "kcalPerServing": 420,
         "defaultServings": 4,
@@ -1005,6 +1047,7 @@
       },
       {
         "id": "yangzhou-fried-rice",
+        "diet": ["lacto-ovo-vegetarian", "flexitarian"],
         "origin": "Chinese",
         "kcalPerServing": 390,
         "defaultServings": 4,
@@ -1097,6 +1140,7 @@
       },
       {
         "id": "butter-chicken",
+        "diet": ["omnivore", "high-protein", "gluten-free"],
         "origin": "Indian",
         "kcalPerServing": 490,
         "defaultServings": 4,
@@ -1201,6 +1245,7 @@
       },
       {
         "id": "chana-masala",
+        "diet": ["vegan", "vegetarian", "gluten-free", "whole-food"],
         "origin": "Indian",
         "kcalPerServing": 340,
         "defaultServings": 4,
@@ -1294,6 +1339,7 @@
       },
       {
         "id": "carne-asada-tacos",
+        "diet": ["omnivore", "high-protein", "gluten-free"],
         "origin": "Mexican",
         "kcalPerServing": 380,
         "defaultServings": 4,
@@ -1386,6 +1432,7 @@
       },
       {
         "id": "guacamole",
+        "diet": ["vegan", "raw-vegan", "gluten-free", "whole-food"],
         "origin": "Mexican",
         "kcalPerServing": 180,
         "defaultServings": 6,
@@ -1466,6 +1513,7 @@
       },
       {
         "id": "wiener-schnitzel",
+        "diet": ["omnivore", "high-protein"],
         "origin": "German",
         "kcalPerServing": 520,
         "defaultServings": 4,
@@ -1559,6 +1607,7 @@
       },
       {
         "id": "german-potato-salad",
+        "diet": ["omnivore", "gluten-free"],
         "origin": "German",
         "kcalPerServing": 290,
         "defaultServings": 6,
@@ -1651,6 +1700,7 @@
       },
       {
         "id": "spaghetti-carbonara",
+        "diet": ["omnivore", "high-protein"],
         "origin": "Italian",
         "kcalPerServing": 560,
         "defaultServings": 4,
@@ -1734,6 +1784,7 @@
       },
       {
         "id": "margherita-pizza",
+        "diet": ["lacto-vegetarian", "vegetarian"],
         "origin": "Italian",
         "kcalPerServing": 410,
         "defaultServings": 4,
@@ -1822,6 +1873,7 @@
       },
       {
         "id": "boeuf-bourguignon",
+        "diet": ["omnivore", "high-protein", "low-carb"],
         "origin": "French",
         "kcalPerServing": 510,
         "defaultServings": 4,
@@ -1915,6 +1967,7 @@
       },
       {
         "id": "french-onion-soup",
+        "diet": ["omnivore", "comfort-food"],
         "origin": "French",
         "kcalPerServing": 360,
         "defaultServings": 4,
@@ -2008,6 +2061,7 @@
       },
       {
         "id": "beef-stroganoff",
+        "diet": ["omnivore", "high-protein"],
         "origin": "Russian",
         "kcalPerServing": 530,
         "defaultServings": 4,
@@ -2106,6 +2160,7 @@
       },
       {
         "id": "classic-borscht",
+        "diet": ["lacto-vegetarian", "vegetarian", "gluten-free", "whole-food"],
         "origin": "Russian",
         "kcalPerServing": 210,
         "defaultServings": 6,
@@ -2198,6 +2253,7 @@
       },
       {
         "id": "pierogi-ruskie",
+        "diet": ["lacto-ovo-vegetarian", "vegetarian"],
         "origin": "Polish",
         "kcalPerServing": 370,
         "defaultServings": 4,
@@ -2285,6 +2341,7 @@
       },
       {
         "id": "polish-bigos",
+        "diet": ["omnivore", "low-carb", "gluten-free"],
         "origin": "Polish",
         "kcalPerServing": 440,
         "defaultServings": 6,
@@ -2366,6 +2423,7 @@
       },
       {
         "id": "swedish-meatballs",
+        "diet": ["omnivore", "high-protein"],
         "origin": "Swedish",
         "kcalPerServing": 460,
         "defaultServings": 4,
@@ -2458,6 +2516,7 @@
       },
       {
         "id": "swedish-gravad-lax",
+        "diet": ["pescatarian", "high-protein", "low-carb", "gluten-free"],
         "origin": "Swedish",
         "kcalPerServing": 320,
         "defaultServings": 4,
@@ -2534,6 +2593,5460 @@
           "Coat the salmon fillet with salt, sugar, crushed white pepper, and chopped dill; wrap tightly and cure refrigerated 24–48 hours.",
           "Whisk mustard with a touch of oil, vinegar, sugar, and dill for the sauce.",
           "Rinse and pat the cured salmon dry, slice paper-thin on an angle, and serve over toasted rye or sourdough."
+        ]
+      },
+      {
+        "id": "vegan-tofu-stir-fry",
+        "origin": "Chinese",
+        "diet": [
+          "vegan",
+          "whole-food",
+          "high-protein"
+        ],
+        "kcalPerServing": 340,
+        "defaultServings": 4,
+        "title": "Crispy Tofu & Broccoli Stir-Fry",
+        "tags": [
+          "vegan",
+          "tofu",
+          "chinese"
+        ],
+        "prep": [
+          "Press tofu 15 min & cube",
+          "Heat wok over high heat"
+        ],
+        "ingredients": [
+          {
+            "qty": 14,
+            "unit": "oz (400 g) extra-firm tofu, cubed",
+            "query": "extra firm tofu"
+          },
+          {
+            "qty": 4,
+            "unit": "cups broccoli florets",
+            "query": "broccoli"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp soy sauce or tamari",
+            "query": "soy sauce"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp toasted sesame oil",
+            "query": "sesame oil"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "sear\ncrispy"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 1,
+            "label": "steam\n2 min"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "toss\nsauce"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nhot"
+          }
+        ],
+        "directions": [
+          "Sear cubed tofu until golden on all sides and remove.",
+          "Stir-fry broccoli with a splash of water 2 minutes.",
+          "Add garlic, soy sauce, and sesame oil, return tofu, toss, and serve hot."
+        ]
+      },
+      {
+        "id": "vegan-lentil-dal",
+        "origin": "Indian",
+        "diet": [
+          "vegan",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 310,
+        "defaultServings": 4,
+        "title": "Red Lentil Dal",
+        "tags": [
+          "vegan",
+          "lentils",
+          "indian"
+        ],
+        "prep": [
+          "Rinse red lentils thoroughly"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup (200 g) red lentils",
+            "query": "red lentils"
+          },
+          {
+            "qty": 14,
+            "unit": "oz (400 mL) coconut milk",
+            "query": "coconut milk"
+          },
+          {
+            "qty": 2,
+            "unit": "cups vegetable broth",
+            "query": "vegetable broth"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp curry powder",
+            "query": "curry powder"
+          },
+          {
+            "qty": 1,
+            "unit": "onion, diced",
+            "query": "yellow onion"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 4,
+            "span": 1,
+            "label": "sauté\nsoft"
+          },
+          {
+            "col": 1,
+            "start": 3,
+            "span": 1,
+            "label": "bloom\nspices"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 3,
+            "label": "simmer\n20 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nwarm"
+          }
+        ],
+        "directions": [
+          "Sauté diced onion until soft, then bloom curry powder 1 minute.",
+          "Add lentils, broth, and coconut milk; simmer 20 minutes until creamy.",
+          "Season with salt and serve warm with rice."
+        ]
+      },
+      {
+        "id": "vegan-black-bean-tacos",
+        "origin": "Mexican",
+        "diet": [
+          "vegan",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 320,
+        "defaultServings": 4,
+        "title": "Spicy Black Bean Tacos",
+        "tags": [
+          "vegan",
+          "beans",
+          "mexican"
+        ],
+        "prep": [
+          "Warm corn tortillas"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "cans black beans, drained",
+            "query": "black beans"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp ground cumin & chili powder",
+            "query": "ground cumin"
+          },
+          {
+            "qty": 8,
+            "unit": "corn tortillas",
+            "query": "corn tortillas"
+          },
+          {
+            "qty": 1,
+            "unit": "avocado, sliced",
+            "query": "avocado"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp fresh lime juice",
+            "query": "lime"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "simmer\n5 min"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "build\ntacos"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nfresh"
+          }
+        ],
+        "directions": [
+          "Simmer black beans with cumin, chili powder, and a splash of water 5 minutes.",
+          "Spoon into warm corn tortillas and top with sliced avocado and lime juice."
+        ]
+      },
+      {
+        "id": "vegan-chickpea-salad",
+        "origin": "Mediterranean",
+        "diet": [
+          "vegan",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 290,
+        "defaultServings": 4,
+        "title": "Mediterranean Chickpea Salad",
+        "tags": [
+          "vegan",
+          "salad",
+          "mediterranean"
+        ],
+        "prep": [
+          "Rinse & drain chickpeas"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "cans chickpeas, drained",
+            "query": "chickpeas"
+          },
+          {
+            "qty": 1,
+            "unit": "cucumber, diced",
+            "query": "cucumber"
+          },
+          {
+            "qty": 1,
+            "unit": "cup cherry tomatoes, halved",
+            "query": "cherry tomatoes"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "chop &\ncombine"
+          },
+          {
+            "col": 1,
+            "start": 3,
+            "span": 2,
+            "label": "whisk\ndressing"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\nchill"
+          }
+        ],
+        "directions": [
+          "Combine chickpeas, diced cucumber, and halved cherry tomatoes.",
+          "Whisk olive oil, lemon juice, salt, and pepper; toss and serve chilled."
+        ]
+      },
+      {
+        "id": "vegan-mushroom-risotto",
+        "origin": "Italian",
+        "diet": [
+          "vegan",
+          "gluten-free"
+        ],
+        "kcalPerServing": 390,
+        "defaultServings": 4,
+        "title": "Creamy Mushroom Risotto",
+        "tags": [
+          "vegan",
+          "rice",
+          "italian"
+        ],
+        "prep": [
+          "Keep vegetable broth warm"
+        ],
+        "ingredients": [
+          {
+            "qty": 1.5,
+            "unit": "cups Arborio rice",
+            "query": "Arborio rice"
+          },
+          {
+            "qty": 8,
+            "unit": "oz cremini mushrooms, sliced",
+            "query": "cremini mushrooms"
+          },
+          {
+            "qty": 4,
+            "unit": "cups warm vegetable broth",
+            "query": "vegetable broth"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "shallot, minced",
+            "query": "shallot"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 1,
+            "label": "sauté\nmushrms"
+          },
+          {
+            "col": 1,
+            "start": 3,
+            "span": 2,
+            "label": "sweat &\ntoast"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 3,
+            "label": "ladle\n20 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\ncreamy"
+          }
+        ],
+        "directions": [
+          "Sauté mushrooms and set aside. Sweat shallot in olive oil and toast Arborio rice.",
+          "Ladle in warm broth 1/2 cup at a time, stirring until tender and creamy.",
+          "Fold in mushrooms and serve."
+        ]
+      },
+      {
+        "id": "vegan-ratatouille",
+        "origin": "French",
+        "diet": [
+          "vegan",
+          "gluten-free",
+          "whole-food",
+          "low-carb"
+        ],
+        "kcalPerServing": 210,
+        "defaultServings": 4,
+        "title": "Classic Provençal Ratatouille",
+        "tags": [
+          "vegan",
+          "vegetables",
+          "french"
+        ],
+        "prep": [
+          "Preheat oven to 375°F (190°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "eggplant, sliced",
+            "query": "eggplant"
+          },
+          {
+            "qty": 2,
+            "unit": "zucchini, sliced",
+            "query": "zucchini"
+          },
+          {
+            "qty": 2,
+            "unit": "bell peppers, diced",
+            "query": "bell peppers"
+          },
+          {
+            "qty": 14,
+            "unit": "oz crushed tomatoes",
+            "query": "crushed tomatoes"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil & herbes de Provence",
+            "query": "olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 2,
+            "span": 3,
+            "label": "simmer\nbase"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 2,
+            "label": "layer\nslices"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n40 min"
+          }
+        ],
+        "directions": [
+          "Spread crushed tomatoes with diced peppers, olive oil, and herbs in a baking dish.",
+          "Shingle sliced eggplant and zucchini on top and bake at 375°F for 40 minutes."
+        ]
+      },
+      {
+        "id": "vegan-peanut-noodles",
+        "origin": "Chinese",
+        "diet": [
+          "vegan",
+          "quick"
+        ],
+        "kcalPerServing": 410,
+        "defaultServings": 4,
+        "title": "Sesame Peanut Noodles",
+        "tags": [
+          "vegan",
+          "noodles",
+          "chinese"
+        ],
+        "prep": [
+          "Boil noodles until tender"
+        ],
+        "ingredients": [
+          {
+            "qty": 8,
+            "unit": "oz rice or wheat noodles",
+            "query": "rice noodles"
+          },
+          {
+            "qty": 0.33,
+            "unit": "cup creamy peanut butter",
+            "query": "peanut butter"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp soy sauce",
+            "query": "soy sauce"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp rice vinegar",
+            "query": "rice vinegar"
+          },
+          {
+            "qty": 2,
+            "unit": "scallions, sliced",
+            "query": "scallions"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "boil &\ndrain"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 3,
+            "label": "whisk\nsauce"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\ngarnish"
+          }
+        ],
+        "directions": [
+          "Boil and drain noodles.",
+          "Whisk peanut butter, soy sauce, rice vinegar, and warm water until smooth.",
+          "Toss noodles with sauce and top with sliced scallions."
+        ]
+      },
+      {
+        "id": "vegan-roasted-buddha-bowl",
+        "origin": "American",
+        "diet": [
+          "vegan",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 430,
+        "defaultServings": 4,
+        "title": "Roasted Sweet Potato Buddha Bowl",
+        "tags": [
+          "vegan",
+          "bowl",
+          "whole-food"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "sweet potatoes, cubed",
+            "query": "sweet potatoes"
+          },
+          {
+            "qty": 1,
+            "unit": "cup cooked quinoa",
+            "query": "quinoa"
+          },
+          {
+            "qty": 2,
+            "unit": "cups baby spinach",
+            "query": "baby spinach"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup tahini",
+            "query": "tahini"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "roast\n25 min"
+          },
+          {
+            "col": 1,
+            "start": 3,
+            "span": 2,
+            "label": "whisk\ntahini"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "assemble\nbowl"
+          }
+        ],
+        "directions": [
+          "Roast cubed sweet potatoes at 400°F for 25 minutes.",
+          "Whisk tahini, lemon juice, and warm water into a dressing.",
+          "Assemble bowls with quinoa, spinach, sweet potatoes, and tahini drizzle."
+        ]
+      },
+      {
+        "id": "vegan-minestrone",
+        "origin": "Italian",
+        "diet": [
+          "vegan",
+          "whole-food"
+        ],
+        "kcalPerServing": 260,
+        "defaultServings": 6,
+        "title": "Hearty Minestrone Soup",
+        "tags": [
+          "vegan",
+          "soup",
+          "italian"
+        ],
+        "prep": [
+          "Dice carrots, celery & onion"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "carrots & 2 stalks celery, diced",
+            "query": "carrots"
+          },
+          {
+            "qty": 1,
+            "unit": "yellow onion, diced",
+            "query": "yellow onion"
+          },
+          {
+            "qty": 14,
+            "unit": "oz diced tomatoes",
+            "query": "diced tomatoes"
+          },
+          {
+            "qty": 1,
+            "unit": "can cannellini beans",
+            "query": "cannellini beans"
+          },
+          {
+            "qty": 4,
+            "unit": "cups vegetable broth",
+            "query": "vegetable broth"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "sauté\n5 min"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "simmer\n20 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nhot"
+          }
+        ],
+        "directions": [
+          "Sauté carrots, celery, and onion until softened.",
+          "Add tomatoes, beans, and vegetable broth; simmer 20 minutes and serve."
+        ]
+      },
+      {
+        "id": "vegan-chia-pudding",
+        "origin": "American",
+        "diet": [
+          "vegan",
+          "raw-vegan",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 230,
+        "defaultServings": 2,
+        "title": "Vanilla Berry Chia Pudding",
+        "tags": [
+          "vegan",
+          "breakfast",
+          "raw"
+        ],
+        "prep": [
+          "Chill at least 4 hours or overnight"
+        ],
+        "ingredients": [
+          {
+            "qty": 0.25,
+            "unit": "cup chia seeds",
+            "query": "chia seeds"
+          },
+          {
+            "qty": 1,
+            "unit": "cup almond milk",
+            "query": "almond milk"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp maple syrup",
+            "query": "maple syrup"
+          },
+          {
+            "qty": 0.5,
+            "unit": "tsp vanilla extract",
+            "query": "vanilla extract"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup fresh berries",
+            "query": "mixed berries"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 4,
+            "label": "whisk &\nchill"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "top\nberries"
+          }
+        ],
+        "directions": [
+          "Whisk chia seeds, almond milk, maple syrup, and vanilla.",
+          "Refrigerate 4+ hours until thickened; top with fresh berries."
+        ]
+      },
+      {
+        "id": "veg-eggplant-parm",
+        "origin": "Italian",
+        "diet": [
+          "vegetarian",
+          "lacto-ovo-vegetarian",
+          "comfort-food"
+        ],
+        "kcalPerServing": 420,
+        "defaultServings": 4,
+        "title": "Eggplant Parmesan",
+        "tags": [
+          "vegetarian",
+          "italian",
+          "baking"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "medium eggplants, sliced",
+            "query": "eggplant"
+          },
+          {
+            "qty": 2,
+            "unit": "eggs, beaten",
+            "query": "large eggs"
+          },
+          {
+            "qty": 1,
+            "unit": "cup breadcrumbs",
+            "query": "breadcrumbs"
+          },
+          {
+            "qty": 2,
+            "unit": "cups marinara sauce",
+            "query": "marinara sauce"
+          },
+          {
+            "qty": 1.5,
+            "unit": "cups shredded mozzarella",
+            "query": "mozzarella cheese"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "bread &\nbake"
+          },
+          {
+            "col": 2,
+            "start": 3,
+            "span": 2,
+            "label": "layer\nsauce"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n20 min"
+          }
+        ],
+        "directions": [
+          "Bread eggplant slices in egg and breadcrumbs and bake until golden.",
+          "Layer with marinara and mozzarella; bake 20 minutes until bubbling."
+        ]
+      },
+      {
+        "id": "veg-shakshuka",
+        "origin": "Mediterranean",
+        "diet": [
+          "vegetarian",
+          "lacto-ovo-vegetarian",
+          "gluten-free",
+          "high-protein"
+        ],
+        "kcalPerServing": 310,
+        "defaultServings": 4,
+        "title": "Spiced Tomato Shakshuka",
+        "tags": [
+          "vegetarian",
+          "eggs",
+          "breakfast"
+        ],
+        "prep": [
+          "Heat olive oil in a wide skillet"
+        ],
+        "ingredients": [
+          {
+            "qty": 14,
+            "unit": "oz crushed tomatoes",
+            "query": "crushed tomatoes"
+          },
+          {
+            "qty": 1,
+            "unit": "red bell pepper, diced",
+            "query": "red bell pepper"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp smoked paprika & cumin",
+            "query": "smoked paprika"
+          },
+          {
+            "qty": 6,
+            "unit": "large eggs",
+            "query": "large eggs"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup crumbled feta",
+            "query": "feta cheese"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "simmer\nsauce"
+          },
+          {
+            "col": 2,
+            "start": 3,
+            "span": 1,
+            "label": "poach\neggs"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "top\nfeta"
+          }
+        ],
+        "directions": [
+          "Simmer diced pepper, crushed tomatoes, paprika, and cumin 10 minutes.",
+          "Crack eggs into wells, cover, and cook 5–7 minutes until whites set.",
+          "Top with crumbled feta and serve."
+        ]
+      },
+      {
+        "id": "veg-caprese-panini",
+        "origin": "Italian",
+        "diet": [
+          "vegetarian",
+          "lacto-vegetarian"
+        ],
+        "kcalPerServing": 410,
+        "defaultServings": 2,
+        "title": "Grilled Caprese Panini",
+        "tags": [
+          "vegetarian",
+          "sandwich",
+          "italian"
+        ],
+        "prep": [
+          "Preheat skillet or panini press"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "slices sourdough bread",
+            "query": "sourdough bread"
+          },
+          {
+            "qty": 4,
+            "unit": "oz fresh mozzarella, sliced",
+            "query": "fresh mozzarella"
+          },
+          {
+            "qty": 1,
+            "unit": "large tomato, sliced",
+            "query": "ripe tomato"
+          },
+          {
+            "qty": 6,
+            "unit": "fresh basil leaves",
+            "query": "fresh basil"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp pesto or olive oil",
+            "query": "basil pesto"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "assemble"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "press\n3-4 min"
+          }
+        ],
+        "directions": [
+          "Layer mozzarella, tomato, basil, and pesto between sourdough slices.",
+          "Grill 3–4 minutes per side until golden and melted."
+        ]
+      },
+      {
+        "id": "veg-spinach-quiche",
+        "origin": "French",
+        "diet": [
+          "vegetarian",
+          "lacto-ovo-vegetarian",
+          "high-protein"
+        ],
+        "kcalPerServing": 360,
+        "defaultServings": 6,
+        "title": "Spinach & Swiss Quiche",
+        "tags": [
+          "vegetarian",
+          "eggs",
+          "french"
+        ],
+        "prep": [
+          "Preheat oven to 375°F (190°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "pie crust (9-inch)",
+            "query": "pie crust"
+          },
+          {
+            "qty": 4,
+            "unit": "large eggs",
+            "query": "large eggs"
+          },
+          {
+            "qty": 1,
+            "unit": "cup heavy cream",
+            "query": "heavy cream"
+          },
+          {
+            "qty": 2,
+            "unit": "cups fresh spinach",
+            "query": "fresh spinach"
+          },
+          {
+            "qty": 1,
+            "unit": "cup shredded Swiss cheese",
+            "query": "Swiss cheese"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 2,
+            "label": "whisk\ncustard"
+          },
+          {
+            "col": 2,
+            "start": 3,
+            "span": 2,
+            "label": "fill\ncrust"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n35-40m"
+          }
+        ],
+        "directions": [
+          "Whisk eggs and cream with salt and pepper.",
+          "Spread spinach and Swiss in the pie crust, pour custard over, and bake 35–40 minutes."
+        ]
+      },
+      {
+        "id": "veg-palak-paneer",
+        "origin": "Indian",
+        "diet": [
+          "vegetarian",
+          "lacto-vegetarian",
+          "gluten-free",
+          "high-protein"
+        ],
+        "kcalPerServing": 350,
+        "defaultServings": 4,
+        "title": "Palak Paneer",
+        "tags": [
+          "vegetarian",
+          "indian",
+          "spinach"
+        ],
+        "prep": [
+          "Blanch spinach & blend smooth"
+        ],
+        "ingredients": [
+          {
+            "qty": 12,
+            "unit": "oz fresh spinach",
+            "query": "fresh spinach"
+          },
+          {
+            "qty": 8,
+            "unit": "oz paneer cheese, cubed",
+            "query": "paneer cheese"
+          },
+          {
+            "qty": 1,
+            "unit": "onion, diced",
+            "query": "yellow onion"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp garam masala",
+            "query": "garam masala"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup heavy cream",
+            "query": "heavy cream"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 1,
+            "label": "brown\npaneer"
+          },
+          {
+            "col": 1,
+            "start": 2,
+            "span": 2,
+            "label": "sauté &\nspice"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 5,
+            "label": "simmer\n10 min"
+          }
+        ],
+        "directions": [
+          "Brown paneer cubes lightly and remove.",
+          "Sauté onion with garam masala, add blended spinach and cream, return paneer, and simmer 10 minutes."
+        ]
+      },
+      {
+        "id": "veg-veggie-quesadilla",
+        "origin": "Mexican",
+        "diet": [
+          "vegetarian",
+          "lacto-vegetarian"
+        ],
+        "kcalPerServing": 440,
+        "defaultServings": 2,
+        "title": "Roasted Veggie Quesadilla",
+        "tags": [
+          "vegetarian",
+          "mexican",
+          "quick"
+        ],
+        "prep": [
+          "Heat a large skillet over medium"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "large flour tortillas",
+            "query": "flour tortillas"
+          },
+          {
+            "qty": 1,
+            "unit": "cup shredded Monterey Jack",
+            "query": "Monterey Jack cheese"
+          },
+          {
+            "qty": 1,
+            "unit": "bell pepper & 1 zucchini, sliced",
+            "query": "bell peppers"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup salsa",
+            "query": "salsa"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 2,
+            "span": 2,
+            "label": "sauté\nveg"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 2,
+            "label": "fill &\nfold"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "crisp &\nserve"
+          }
+        ],
+        "directions": [
+          "Sauté sliced bell pepper and zucchini in olive oil until tender.",
+          "Fill tortillas with cheese and veggies; griddle 2–3 minutes per side and serve with salsa."
+        ]
+      },
+      {
+        "id": "veg-greek-omelette",
+        "origin": "Mediterranean",
+        "diet": [
+          "vegetarian",
+          "lacto-ovo-vegetarian",
+          "gluten-free",
+          "low-carb",
+          "high-protein"
+        ],
+        "kcalPerServing": 330,
+        "defaultServings": 1,
+        "title": "Greek Feta & Herb Omelette",
+        "tags": [
+          "vegetarian",
+          "eggs",
+          "keto"
+        ],
+        "prep": [
+          "Heat butter in a nonstick pan"
+        ],
+        "ingredients": [
+          {
+            "qty": 3,
+            "unit": "large eggs",
+            "query": "large eggs"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup crumbled feta",
+            "query": "feta cheese"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup baby spinach",
+            "query": "baby spinach"
+          },
+          {
+            "qty": 4,
+            "unit": "Kalamata olives, sliced",
+            "query": "Kalamata olives"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "whisk\neggs"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 1,
+            "label": "cook\nsoft"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "fill &\nfold"
+          }
+        ],
+        "directions": [
+          "Whisk eggs and pour into melted butter.",
+          "Add spinach, olives, and feta; fold when nearly set and serve."
+        ]
+      },
+      {
+        "id": "veg-margherita-flatbread",
+        "origin": "Indian",
+        "diet": [
+          "vegetarian",
+          "lacto-vegetarian"
+        ],
+        "kcalPerServing": 390,
+        "defaultServings": 2,
+        "title": "Garlic Herb Naan Flatbread",
+        "tags": [
+          "vegetarian",
+          "quick",
+          "flatbread"
+        ],
+        "prep": [
+          "Preheat oven to 425°F (220°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "naan flatbreads",
+            "query": "naan bread"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup marinara sauce",
+            "query": "marinara sauce"
+          },
+          {
+            "qty": 1,
+            "unit": "cup shredded mozzarella",
+            "query": "mozzarella cheese"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp dried oregano",
+            "query": "oregano"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "top\nnaan"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n10-12m"
+          }
+        ],
+        "directions": [
+          "Top naan breads with marinara, mozzarella, oregano, and olive oil.",
+          "Bake at 425°F for 10–12 minutes until crisp and golden."
+        ]
+      },
+      {
+        "id": "veg-mushroom-stroganoff",
+        "origin": "Russian",
+        "diet": [
+          "vegetarian",
+          "lacto-vegetarian",
+          "comfort-food"
+        ],
+        "kcalPerServing": 410,
+        "defaultServings": 4,
+        "title": "Creamy Mushroom Stroganoff",
+        "tags": [
+          "vegetarian",
+          "russian",
+          "mushrooms"
+        ],
+        "prep": [
+          "Boil egg noodles until tender"
+        ],
+        "ingredients": [
+          {
+            "qty": 12,
+            "unit": "oz cremini mushrooms, sliced",
+            "query": "cremini mushrooms"
+          },
+          {
+            "qty": 1,
+            "unit": "onion, sliced",
+            "query": "yellow onion"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 1,
+            "unit": "cup vegetable broth",
+            "query": "vegetable broth"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup sour cream",
+            "query": "sour cream"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "sauté\ngolden"
+          },
+          {
+            "col": 1,
+            "start": 3,
+            "span": 1,
+            "label": "simmer"
+          },
+          {
+            "col": 2,
+            "start": 4,
+            "span": 1,
+            "label": "swirl\nsour crm"
+          }
+        ],
+        "directions": [
+          "Sauté mushrooms and onion in butter until deeply browned.",
+          "Add vegetable broth and simmer 5 minutes; remove from heat and stir in sour cream."
+        ]
+      },
+      {
+        "id": "veg-sweet-potato-chili",
+        "origin": "American",
+        "diet": [
+          "vegetarian",
+          "lacto-vegetarian",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 350,
+        "defaultServings": 4,
+        "title": "Black Bean & Cheese Chili",
+        "tags": [
+          "vegetarian",
+          "chili",
+          "american"
+        ],
+        "prep": [
+          "Dice sweet potato & onion"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "sweet potato, cubed",
+            "query": "sweet potato"
+          },
+          {
+            "qty": 2,
+            "unit": "cans black beans",
+            "query": "black beans"
+          },
+          {
+            "qty": 14,
+            "unit": "oz diced tomatoes",
+            "query": "diced tomatoes"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp chili powder",
+            "query": "chili powder"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup shredded cheddar",
+            "query": "cheddar cheese"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 4,
+            "label": "simmer\n25 min"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "top\ncheese"
+          }
+        ],
+        "directions": [
+          "Simmer sweet potato, black beans, tomatoes, and chili powder 25 minutes until tender.",
+          "Serve hot topped with shredded cheddar."
+        ]
+      },
+      {
+        "id": "pesc-lemon-salmon",
+        "origin": "American",
+        "diet": [
+          "pescatarian",
+          "high-protein",
+          "low-carb",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 430,
+        "defaultServings": 2,
+        "title": "Pan-Seared Lemon Herb Salmon",
+        "tags": [
+          "pescatarian",
+          "salmon",
+          "high-protein"
+        ],
+        "prep": [
+          "Pat salmon fillets dry"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "salmon fillets (6 oz each)",
+            "query": "salmon fillets"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp fresh lemon juice",
+            "query": "lemon"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp fresh dill",
+            "query": "fresh dill"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "sear\n4 min"
+          },
+          {
+            "col": 1,
+            "start": 2,
+            "span": 3,
+            "label": "baste\n2 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nhot"
+          }
+        ],
+        "directions": [
+          "Sear salmon skin-side down in olive oil 4 minutes until crisp.",
+          "Flip, add butter, lemon juice, and dill, baste 2 minutes, and serve."
+        ]
+      },
+      {
+        "id": "pesc-shrimp-scampi",
+        "origin": "Italian",
+        "diet": [
+          "pescatarian",
+          "high-protein"
+        ],
+        "kcalPerServing": 450,
+        "defaultServings": 4,
+        "title": "Classic Shrimp Scampi",
+        "tags": [
+          "pescatarian",
+          "shrimp",
+          "italian"
+        ],
+        "prep": [
+          "Boil linguine until al dente"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb large shrimp, peeled",
+            "query": "large shrimp"
+          },
+          {
+            "qty": 8,
+            "unit": "oz linguine",
+            "query": "linguine"
+          },
+          {
+            "qty": 4,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp butter & 2 tbsp olive oil",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup white wine & lemon juice",
+            "query": "lemon"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "cook\n2 min"
+          },
+          {
+            "col": 1,
+            "start": 2,
+            "span": 3,
+            "label": "garlic\nbutter"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "toss\npasta"
+          }
+        ],
+        "directions": [
+          "Sauté garlic in butter and olive oil, add shrimp 2 minutes until pink.",
+          "Deglaze with wine and lemon juice, toss with cooked linguine, and serve."
+        ]
+      },
+      {
+        "id": "pesc-fish-tacos",
+        "origin": "Mexican",
+        "diet": [
+          "pescatarian",
+          "high-protein"
+        ],
+        "kcalPerServing": 380,
+        "defaultServings": 4,
+        "title": "Crispy Lime Fish Tacos",
+        "tags": [
+          "pescatarian",
+          "fish",
+          "mexican"
+        ],
+        "prep": [
+          "Warm tortillas & slice cabbage"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb white fish fillets (cod/mahi)",
+            "query": "cod fillets"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp chili powder & cumin",
+            "query": "chili powder"
+          },
+          {
+            "qty": 8,
+            "unit": "corn tortillas",
+            "query": "corn tortillas"
+          },
+          {
+            "qty": 2,
+            "unit": "cups shredded cabbage",
+            "query": "green cabbage"
+          },
+          {
+            "qty": 0.33,
+            "unit": "cup crema or Greek yogurt",
+            "query": "sour cream"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "sear\n3 min"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "build\ntacos"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nwith lime"
+          }
+        ],
+        "directions": [
+          "Season fish with chili powder and cumin; sear 3 minutes per side and flake.",
+          "Assemble in warm tortillas with crisp cabbage and crema."
+        ]
+      },
+      {
+        "id": "pesc-tuna-poke-bowl",
+        "origin": "Japanese",
+        "diet": [
+          "pescatarian",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 460,
+        "defaultServings": 2,
+        "title": "Ahi Tuna Poke Bowl",
+        "tags": [
+          "pescatarian",
+          "tuna",
+          "bowl"
+        ],
+        "prep": [
+          "Cook sushi or jasmine rice"
+        ],
+        "ingredients": [
+          {
+            "qty": 8,
+            "unit": "oz sushi-grade ahi tuna, cubed",
+            "query": "ahi tuna"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp soy sauce",
+            "query": "soy sauce"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp sesame oil",
+            "query": "toasted sesame oil"
+          },
+          {
+            "qty": 1,
+            "unit": "cup cooked rice",
+            "query": "jasmine rice"
+          },
+          {
+            "qty": 1,
+            "unit": "avocado, sliced",
+            "query": "avocado"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "marinate\n10 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "assemble\nbowl"
+          }
+        ],
+        "directions": [
+          "Toss cubed tuna with soy sauce and sesame oil.",
+          "Serve over rice with sliced avocado and scallions."
+        ]
+      },
+      {
+        "id": "pesc-cod-provençal",
+        "origin": "French",
+        "diet": [
+          "pescatarian",
+          "high-protein",
+          "low-carb",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 290,
+        "defaultServings": 4,
+        "title": "Baked Cod with Tomatoes & Olives",
+        "tags": [
+          "pescatarian",
+          "cod",
+          "french"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 1.5,
+            "unit": "lb cod fillets",
+            "query": "cod fillets"
+          },
+          {
+            "qty": 14,
+            "unit": "oz cherry tomatoes",
+            "query": "cherry tomatoes"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup olives, pitted",
+            "query": "Kalamata olives"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, sliced",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 4,
+            "label": "nestle\ncod"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n18 min"
+          }
+        ],
+        "directions": [
+          "Nestle cod among tomatoes, olives, sliced garlic, and olive oil.",
+          "Bake at 400°F for 18 minutes until fish flakes easily."
+        ]
+      },
+      {
+        "id": "pesc-salmon-teriyaki",
+        "origin": "Japanese",
+        "diet": [
+          "pescatarian",
+          "high-protein"
+        ],
+        "kcalPerServing": 440,
+        "defaultServings": 2,
+        "title": "Glazed Salmon Teriyaki",
+        "tags": [
+          "pescatarian",
+          "salmon",
+          "quick"
+        ],
+        "prep": [
+          "Pat salmon dry"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "salmon fillets",
+            "query": "salmon fillets"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp soy sauce",
+            "query": "soy sauce"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp honey or brown sugar",
+            "query": "honey"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp grated ginger",
+            "query": "fresh ginger"
+          },
+          {
+            "qty": 1,
+            "unit": "cup steamed rice",
+            "query": "jasmine rice"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 3,
+            "label": "simmer\nglaze"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 1,
+            "label": "sear &\nbaste"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\non rice"
+          }
+        ],
+        "directions": [
+          "Simmer soy sauce, honey, and ginger into a glossy glaze.",
+          "Sear salmon fillets, brush with glaze, and serve over steamed rice."
+        ]
+      },
+      {
+        "id": "pesc-crab-cakes",
+        "origin": "American",
+        "diet": [
+          "pescatarian",
+          "high-protein"
+        ],
+        "kcalPerServing": 360,
+        "defaultServings": 4,
+        "title": "Classic Pan-Seared Crab Cakes",
+        "tags": [
+          "pescatarian",
+          "crab",
+          "american"
+        ],
+        "prep": [
+          "Chill patties 15 min"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb lump crab meat",
+            "query": "lump crab meat"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup mayonnaise",
+            "query": "mayonnaise"
+          },
+          {
+            "qty": 1,
+            "unit": "egg",
+            "query": "large eggs"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup panko breadcrumbs",
+            "query": "panko breadcrumbs"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp Old Bay seasoning",
+            "query": "Old Bay seasoning"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "shape\npatties"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "sear\n3-4 min"
+          }
+        ],
+        "directions": [
+          "Gently fold crab, mayo, egg, panko, and Old Bay; form 4 patties.",
+          "Sear in a lightly oiled skillet 3–4 minutes per side until golden."
+        ]
+      },
+      {
+        "id": "pesc-garlic-mussels",
+        "origin": "French",
+        "diet": [
+          "pescatarian",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 310,
+        "defaultServings": 2,
+        "title": "Garlic White Wine Mussels",
+        "tags": [
+          "pescatarian",
+          "mussels",
+          "french"
+        ],
+        "prep": [
+          "Scrub mussels & discard open ones"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "lb fresh mussels",
+            "query": "fresh mussels"
+          },
+          {
+            "qty": 1,
+            "unit": "cup dry white wine",
+            "query": "dry white wine"
+          },
+          {
+            "qty": 3,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup chopped parsley",
+            "query": "fresh parsley"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 2,
+            "span": 2,
+            "label": "sauté\ngarlic"
+          },
+          {
+            "col": 1,
+            "start": 0,
+            "span": 2,
+            "label": "steam\n5 min"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "garnish"
+          }
+        ],
+        "directions": [
+          "Sauté garlic in butter, pour in white wine, and add mussels.",
+          "Cover and steam 5 minutes until shells open; garnish with parsley."
+        ]
+      },
+      {
+        "id": "pesc-seared-scallops",
+        "origin": "French",
+        "diet": [
+          "pescatarian",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 280,
+        "defaultServings": 2,
+        "title": "Butter-Seared Sea Scallops",
+        "tags": [
+          "pescatarian",
+          "scallops",
+          "keto"
+        ],
+        "prep": [
+          "Dry scallops thoroughly"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb large sea scallops",
+            "query": "sea scallops"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          },
+          {
+            "qty": 1,
+            "unit": "pinch salt & pepper",
+            "query": "kosher salt"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "sear\n90 sec"
+          },
+          {
+            "col": 1,
+            "start": 3,
+            "span": 1,
+            "label": "baste"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nimmed."
+          }
+        ],
+        "directions": [
+          "Sear dry scallops in hot oil 90 seconds per side until caramelized.",
+          "Add butter and lemon juice, spoon over, and serve immediately."
+        ]
+      },
+      {
+        "id": "pesc-sardine-toast",
+        "origin": "Mediterranean",
+        "diet": [
+          "pescatarian",
+          "high-protein",
+          "whole-food"
+        ],
+        "kcalPerServing": 320,
+        "defaultServings": 2,
+        "title": "Lemon Herb Sardine Toast",
+        "tags": [
+          "pescatarian",
+          "quick",
+          "mediterranean"
+        ],
+        "prep": [
+          "Toast crusty bread slices"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "can sardines in olive oil",
+            "query": "canned sardines"
+          },
+          {
+            "qty": 2,
+            "unit": "slices whole-grain bread",
+            "query": "whole grain bread"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp Dijon mustard",
+            "query": "Dijon mustard"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp fresh parsley",
+            "query": "fresh parsley"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 3,
+            "label": "spread\nmustard"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 1,
+            "label": "top\nfish"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "finish\nlemon"
+          }
+        ],
+        "directions": [
+          "Spread mustard on toast, top with sardines, lemon juice, and parsley."
+        ]
+      },
+      {
+        "id": "omni-ribeye-steak",
+        "origin": "American",
+        "diet": [
+          "omnivore",
+          "carnivore",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 680,
+        "defaultServings": 2,
+        "title": "Cast-Iron Butter-Basted Ribeye",
+        "tags": [
+          "omnivore",
+          "beef",
+          "keto"
+        ],
+        "prep": [
+          "Bring steak to room temp 30 min"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "ribeye steaks (10 oz each)",
+            "query": "ribeye steak"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, smashed",
+            "query": "garlic"
+          },
+          {
+            "qty": 2,
+            "unit": "sprigs fresh thyme",
+            "query": "fresh thyme"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp kosher salt & pepper",
+            "query": "kosher salt"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "sear\n3-4 min"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 3,
+            "label": "baste\n2 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "rest &\nslice"
+          }
+        ],
+        "directions": [
+          "Sear seasoned steaks 3–4 minutes per side in a hot cast-iron skillet.",
+          "Add butter, garlic, and thyme; baste 2 minutes, rest 5 minutes, and slice."
+        ]
+      },
+      {
+        "id": "omni-roast-chicken",
+        "origin": "French",
+        "diet": [
+          "omnivore",
+          "high-protein",
+          "low-carb",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 490,
+        "defaultServings": 4,
+        "title": "Classic Herb Roast Chicken",
+        "tags": [
+          "omnivore",
+          "chicken",
+          "french"
+        ],
+        "prep": [
+          "Preheat oven to 425°F (220°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "whole chicken (4 lb)",
+            "query": "whole chicken"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp softened butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 1,
+            "unit": "lemon, halved",
+            "query": "lemon"
+          },
+          {
+            "qty": 4,
+            "unit": "cloves garlic",
+            "query": "garlic"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp kosher salt & thyme",
+            "query": "fresh thyme"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "rub &\nstuff"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "roast\n60 min"
+          }
+        ],
+        "directions": [
+          "Rub chicken with butter, salt, and thyme; stuff cavity with lemon and garlic.",
+          "Roast at 425°F until internal temp reaches 165°F (about 60 minutes)."
+        ]
+      },
+      {
+        "id": "omni-pork-chops",
+        "origin": "American",
+        "diet": [
+          "omnivore",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 440,
+        "defaultServings": 4,
+        "title": "Garlic Butter Pork Chops",
+        "tags": [
+          "omnivore",
+          "pork",
+          "keto"
+        ],
+        "prep": [
+          "Pat pork chops dry"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "bone-in pork chops",
+            "query": "pork chops"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 3,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp salt & pepper",
+            "query": "kosher salt"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "sear\n4 min"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 2,
+            "label": "baste\n2 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "rest\n5 min"
+          }
+        ],
+        "directions": [
+          "Sear pork chops in oil 4 minutes per side.",
+          "Melt butter with garlic, baste chops 2 minutes, rest, and serve."
+        ]
+      },
+      {
+        "id": "omni-shepherds-pie",
+        "origin": "American",
+        "diet": [
+          "omnivore",
+          "comfort-food",
+          "high-protein"
+        ],
+        "kcalPerServing": 490,
+        "defaultServings": 6,
+        "title": "Classic Shepherd's Pie",
+        "tags": [
+          "omnivore",
+          "beef",
+          "comfort-food"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 1.5,
+            "unit": "lb ground beef or lamb",
+            "query": "ground beef"
+          },
+          {
+            "qty": 1,
+            "unit": "cup peas & carrots",
+            "query": "frozen peas and carrots"
+          },
+          {
+            "qty": 2,
+            "unit": "cups mashed potatoes",
+            "query": "Yukon Gold potatoes"
+          },
+          {
+            "qty": 1,
+            "unit": "cup beef broth",
+            "query": "beef broth"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp tomato paste",
+            "query": "tomato paste"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "brown &\nsimmer"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 1,
+            "label": "top\npotatoes"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n25 min"
+          }
+        ],
+        "directions": [
+          "Brown meat, add veggies, broth, and tomato paste; simmer 10 minutes.",
+          "Top with mashed potatoes and bake at 400°F for 25 minutes."
+        ]
+      },
+      {
+        "id": "omni-bbq-pulled-pork",
+        "origin": "American",
+        "diet": [
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 510,
+        "defaultServings": 6,
+        "title": "Slow-Cooked BBQ Pulled Pork",
+        "tags": [
+          "omnivore",
+          "pork",
+          "bbq"
+        ],
+        "prep": [
+          "Rub pork with spices"
+        ],
+        "ingredients": [
+          {
+            "qty": 3,
+            "unit": "lb pork shoulder",
+            "query": "pork shoulder"
+          },
+          {
+            "qty": 1,
+            "unit": "cup BBQ sauce",
+            "query": "BBQ sauce"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup apple cider vinegar",
+            "query": "apple cider vinegar"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp paprika & brown sugar",
+            "query": "paprika"
+          },
+          {
+            "qty": 6,
+            "unit": "brioche buns",
+            "query": "brioche buns"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 4,
+            "label": "braise\n4 hrs"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 1,
+            "label": "shred &\nsauce"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "serve\non buns"
+          }
+        ],
+        "directions": [
+          "Rub pork with paprika and brown sugar; braise with vinegar until shreddable.",
+          "Shred, toss with BBQ sauce, and pile on toasted buns."
+        ]
+      },
+      {
+        "id": "omni-steak-fajitas",
+        "origin": "Mexican",
+        "diet": [
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 430,
+        "defaultServings": 4,
+        "title": "Sizzling Beef Fajitas",
+        "tags": [
+          "omnivore",
+          "beef",
+          "mexican"
+        ],
+        "prep": [
+          "Slice steak & peppers"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb flank steak, sliced",
+            "query": "flank steak"
+          },
+          {
+            "qty": 2,
+            "unit": "bell peppers, sliced",
+            "query": "bell peppers"
+          },
+          {
+            "qty": 1,
+            "unit": "onion, sliced",
+            "query": "yellow onion"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp fajita seasoning",
+            "query": "fajita seasoning"
+          },
+          {
+            "qty": 8,
+            "unit": "tortillas",
+            "query": "flour tortillas"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "sear\nhigh heat"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nin tort."
+          }
+        ],
+        "directions": [
+          "Sear seasoned steak strips, bell peppers, and onion over high heat 5 minutes.",
+          "Serve sizzling with warm tortillas."
+        ]
+      },
+      {
+        "id": "omni-chicken-alfredo",
+        "origin": "Italian",
+        "diet": [
+          "omnivore",
+          "high-protein",
+          "comfort-food"
+        ],
+        "kcalPerServing": 620,
+        "defaultServings": 4,
+        "title": "Classic Chicken Alfredo",
+        "tags": [
+          "omnivore",
+          "chicken",
+          "italian"
+        ],
+        "prep": [
+          "Boil fettuccine until al dente"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb chicken breast, sliced",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 12,
+            "unit": "oz fettuccine",
+            "query": "fettuccine"
+          },
+          {
+            "qty": 1,
+            "unit": "cup heavy cream",
+            "query": "heavy cream"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 1,
+            "unit": "cup grated Parmesan",
+            "query": "Parmesan cheese"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "sear\nchicken"
+          },
+          {
+            "col": 1,
+            "start": 2,
+            "span": 3,
+            "label": "make\nsauce"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\nserve"
+          }
+        ],
+        "directions": [
+          "Sear seasoned chicken slices and remove.",
+          "Simmer butter and cream, whisk in Parmesan, toss with fettuccine and chicken."
+        ]
+      },
+      {
+        "id": "omni-beef-chili",
+        "origin": "American",
+        "diet": [
+          "omnivore",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 460,
+        "defaultServings": 6,
+        "title": "Hearty Texas Beef Chili",
+        "tags": [
+          "omnivore",
+          "beef",
+          "chili"
+        ],
+        "prep": [
+          "Heat pot over medium-high"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "lb ground beef",
+            "query": "ground beef"
+          },
+          {
+            "qty": 1,
+            "unit": "onion, diced",
+            "query": "yellow onion"
+          },
+          {
+            "qty": 14,
+            "unit": "oz crushed tomatoes",
+            "query": "crushed tomatoes"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp chili powder",
+            "query": "chili powder"
+          },
+          {
+            "qty": 1,
+            "unit": "cup beef broth",
+            "query": "beef broth"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "brown\nbeef"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "simmer\n45 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nhot"
+          }
+        ],
+        "directions": [
+          "Brown beef and diced onion, add chili powder, tomatoes, and broth.",
+          "Simmer 45 minutes until rich and thickened."
+        ]
+      },
+      {
+        "id": "omni-carnitas",
+        "origin": "Mexican",
+        "diet": [
+          "omnivore",
+          "carnivore",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 480,
+        "defaultServings": 6,
+        "title": "Crispy Pork Carnitas",
+        "tags": [
+          "omnivore",
+          "pork",
+          "mexican"
+        ],
+        "prep": [
+          "Cube pork shoulder"
+        ],
+        "ingredients": [
+          {
+            "qty": 2.5,
+            "unit": "lb pork shoulder, cubed",
+            "query": "pork shoulder"
+          },
+          {
+            "qty": 1,
+            "unit": "orange, juiced",
+            "query": "oranges"
+          },
+          {
+            "qty": 2,
+            "unit": "tsp cumin & oregano",
+            "query": "ground cumin"
+          },
+          {
+            "qty": 3,
+            "unit": "cloves garlic",
+            "query": "garlic"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp salt",
+            "query": "kosher salt"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "braise\n2 hrs"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "crisp\nbroiler"
+          }
+        ],
+        "directions": [
+          "Braise pork with orange juice, cumin, oregano, garlic, and salt until tender.",
+          "Broil 5 minutes to crisp the edges and serve."
+        ]
+      },
+      {
+        "id": "omni-chicken-schnitzel",
+        "origin": "German",
+        "diet": [
+          "omnivore",
+          "high-protein"
+        ],
+        "kcalPerServing": 480,
+        "defaultServings": 4,
+        "title": "Crispy Chicken Schnitzel",
+        "tags": [
+          "omnivore",
+          "chicken",
+          "german"
+        ],
+        "prep": [
+          "Pound chicken breasts thin"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "chicken breasts, pounded",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup flour",
+            "query": "all-purpose flour"
+          },
+          {
+            "qty": 2,
+            "unit": "eggs, beaten",
+            "query": "large eggs"
+          },
+          {
+            "qty": 1,
+            "unit": "cup breadcrumbs",
+            "query": "breadcrumbs"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup neutral oil",
+            "query": "vegetable oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 4,
+            "label": "bread\ncutlets"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 5,
+            "label": "pan-fry\n3-4 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve +\nlemon"
+          }
+        ],
+        "directions": [
+          "Dredge chicken in flour, egg, and breadcrumbs.",
+          "Pan-fry in hot oil 3–4 minutes per side until golden and serve with lemon."
+        ]
+      },
+      {
+        "id": "hp-turkey-meatballs",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "omnivore",
+          "low-carb"
+        ],
+        "kcalPerServing": 360,
+        "defaultServings": 4,
+        "title": "Lean Turkey Meal-Prep Meatballs",
+        "tags": [
+          "high-protein",
+          "turkey",
+          "meal-prep"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 1.5,
+            "unit": "lb lean ground turkey",
+            "query": "ground turkey"
+          },
+          {
+            "qty": 1,
+            "unit": "egg",
+            "query": "large eggs"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup oat flour or breadcrumbs",
+            "query": "breadcrumbs"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp garlic powder & Italian herbs",
+            "query": "garlic powder"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup grated Parmesan",
+            "query": "Parmesan cheese"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "mix &\nroll"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n18-20m"
+          }
+        ],
+        "directions": [
+          "Mix all ingredients, roll into 16 meatballs, and bake at 400°F for 18–20 minutes."
+        ]
+      },
+      {
+        "id": "hp-grilled-chicken-bowl",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "omnivore",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 560,
+        "defaultServings": 2,
+        "title": "High-Protein Grilled Chicken Bowl",
+        "tags": [
+          "high-protein",
+          "chicken",
+          "post-workout"
+        ],
+        "prep": [
+          "Preheat grill pan"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb chicken breast",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 1,
+            "unit": "cup cooked brown rice",
+            "query": "brown rice"
+          },
+          {
+            "qty": 1,
+            "unit": "cup roasted broccoli",
+            "query": "broccoli"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp smoked paprika",
+            "query": "smoked paprika"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "grill\n6 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "assemble\nbowl"
+          }
+        ],
+        "directions": [
+          "Season and grill chicken breast until cooked through, slice, and plate over rice and broccoli."
+        ]
+      },
+      {
+        "id": "hp-cottage-cheese-pancakes",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "lacto-ovo-vegetarian",
+          "vegetarian"
+        ],
+        "kcalPerServing": 420,
+        "defaultServings": 2,
+        "title": "Protein Cottage Cheese Pancakes",
+        "tags": [
+          "high-protein",
+          "breakfast",
+          "vegetarian"
+        ],
+        "prep": [
+          "Blend batter until smooth"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup cottage cheese",
+            "query": "cottage cheese"
+          },
+          {
+            "qty": 2,
+            "unit": "large eggs",
+            "query": "large eggs"
+          },
+          {
+            "qty": 0.75,
+            "unit": "cup rolled oats",
+            "query": "rolled oats"
+          },
+          {
+            "qty": 0.5,
+            "unit": "tsp vanilla extract",
+            "query": "vanilla extract"
+          },
+          {
+            "qty": 0.5,
+            "unit": "tsp cinnamon",
+            "query": "cinnamon"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "blend\nbatter"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "griddle\n2-3 min"
+          }
+        ],
+        "directions": [
+          "Blend all ingredients smooth; cook silver-dollar pancakes 2–3 minutes per side."
+        ]
+      },
+      {
+        "id": "hp-steak-and-eggs",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "omnivore",
+          "carnivore",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 640,
+        "defaultServings": 1,
+        "title": "Post-Workout Steak & Eggs",
+        "tags": [
+          "high-protein",
+          "beef",
+          "eggs"
+        ],
+        "prep": [
+          "Heat skillet to high"
+        ],
+        "ingredients": [
+          {
+            "qty": 8,
+            "unit": "oz sirloin steak",
+            "query": "sirloin steak"
+          },
+          {
+            "qty": 3,
+            "unit": "large eggs",
+            "query": "large eggs"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 0.5,
+            "unit": "tsp kosher salt",
+            "query": "kosher salt"
+          },
+          {
+            "qty": 0.25,
+            "unit": "tsp black pepper",
+            "query": "black pepper"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "sear\n3 min"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 2,
+            "label": "fry\neggs"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "plate\nhot"
+          }
+        ],
+        "directions": [
+          "Sear seasoned sirloin 3 minutes per side, rest, and fry 3 eggs in butter."
+        ]
+      },
+      {
+        "id": "hp-tuna-salad-wrap",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "pescatarian"
+        ],
+        "kcalPerServing": 510,
+        "defaultServings": 1,
+        "title": "Greek Yogurt Tuna Power Wrap",
+        "tags": [
+          "high-protein",
+          "tuna",
+          "sandwich"
+        ],
+        "prep": [
+          "Drain tuna well"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "can (5 oz) tuna in water",
+            "query": "canned tuna"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup plain Greek yogurt",
+            "query": "Greek yogurt"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp Dijon mustard",
+            "query": "Dijon mustard"
+          },
+          {
+            "qty": 1,
+            "unit": "high-protein tortilla wrap",
+            "query": "tortilla wrap"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup crisp lettuce",
+            "query": "romaine lettuce"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "mix\nsalad"
+          },
+          {
+            "col": 4,
+            "start": 3,
+            "span": 2,
+            "label": "roll\nwrap"
+          }
+        ],
+        "directions": [
+          "Mix drained tuna with Greek yogurt and Dijon; roll up in a tortilla with lettuce."
+        ]
+      },
+      {
+        "id": "hp-egg-white-frittata",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "omnivore",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 340,
+        "defaultServings": 2,
+        "title": "Spinach & Turkey Egg Frittata",
+        "tags": [
+          "high-protein",
+          "eggs",
+          "keto"
+        ],
+        "prep": [
+          "Preheat oven to 375°F (190°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "large eggs + 1/2 cup egg whites",
+            "query": "large eggs"
+          },
+          {
+            "qty": 4,
+            "unit": "oz cooked turkey breast, diced",
+            "query": "turkey breast"
+          },
+          {
+            "qty": 1,
+            "unit": "cup spinach",
+            "query": "baby spinach"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup feta cheese",
+            "query": "feta cheese"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 2,
+            "label": "sauté\n2 min"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 4,
+            "label": "pour &\nbake"
+          }
+        ],
+        "directions": [
+          "Sauté turkey and spinach in oven-safe skillet, pour eggs over, top with feta, and bake 18 minutes."
+        ]
+      },
+      {
+        "id": "hp-chicken-wrap",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "omnivore"
+        ],
+        "kcalPerServing": 610,
+        "defaultServings": 1,
+        "title": "Grilled Chicken Club Sandwich",
+        "tags": [
+          "high-protein",
+          "chicken",
+          "sandwich"
+        ],
+        "prep": [
+          "Toast bread slices"
+        ],
+        "ingredients": [
+          {
+            "qty": 6,
+            "unit": "oz grilled chicken breast",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 2,
+            "unit": "slices turkey bacon",
+            "query": "turkey bacon"
+          },
+          {
+            "qty": 2,
+            "unit": "slices whole-wheat bread",
+            "query": "whole wheat bread"
+          },
+          {
+            "qty": 1,
+            "unit": "slice cheddar cheese",
+            "query": "cheddar cheese"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp light mayo",
+            "query": "mayonnaise"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "stack\nsandwich"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "slice &\nserve"
+          }
+        ],
+        "directions": [
+          "Layer grilled chicken, crisp turkey bacon, cheddar, and mayo between toasted bread slices."
+        ]
+      },
+      {
+        "id": "hp-beef-teriyaki-bowl",
+        "origin": "Chinese",
+        "diet": [
+          "high-protein",
+          "omnivore"
+        ],
+        "kcalPerServing": 580,
+        "defaultServings": 2,
+        "title": "High-Protein Beef & Edamame Bowl",
+        "tags": [
+          "high-protein",
+          "beef",
+          "meal-prep"
+        ],
+        "prep": [
+          "Heat skillet over high"
+        ],
+        "ingredients": [
+          {
+            "qty": 10,
+            "unit": "oz lean ground beef",
+            "query": "lean ground beef"
+          },
+          {
+            "qty": 1,
+            "unit": "cup shelled edamame",
+            "query": "edamame"
+          },
+          {
+            "qty": 1,
+            "unit": "cup cooked jasmine rice",
+            "query": "jasmine rice"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp soy sauce",
+            "query": "soy sauce"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp sesame oil",
+            "query": "sesame oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "brown\nbeef"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 4,
+            "label": "toss\nedamame"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\non rice"
+          }
+        ],
+        "directions": [
+          "Brown lean beef, toss in edamame, soy sauce, and sesame oil, and serve over rice."
+        ]
+      },
+      {
+        "id": "hp-salmon-quinoa",
+        "origin": "Mediterranean",
+        "diet": [
+          "high-protein",
+          "pescatarian",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 540,
+        "defaultServings": 2,
+        "title": "Salmon & Quinoa Power Plate",
+        "tags": [
+          "high-protein",
+          "salmon",
+          "mediterranean"
+        ],
+        "prep": [
+          "Bake salmon at 400°F for 12–14 min"
+        ],
+        "ingredients": [
+          {
+            "qty": 10,
+            "unit": "oz salmon fillets",
+            "query": "salmon fillets"
+          },
+          {
+            "qty": 1,
+            "unit": "cup cooked quinoa",
+            "query": "quinoa"
+          },
+          {
+            "qty": 1,
+            "unit": "cup cucumber & tomato",
+            "query": "cucumber"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "bake\nsalmon"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "plate\nfresh"
+          }
+        ],
+        "directions": [
+          "Bake salmon until flaky and serve alongside quinoa and lemon-olive-oil cucumber tomato salad."
+        ]
+      },
+      {
+        "id": "hp-greek-yogurt-parfait",
+        "origin": "American",
+        "diet": [
+          "high-protein",
+          "lacto-vegetarian",
+          "vegetarian",
+          "gluten-free"
+        ],
+        "kcalPerServing": 390,
+        "defaultServings": 1,
+        "title": "High-Protein Berry Crunch Bowl",
+        "tags": [
+          "high-protein",
+          "breakfast",
+          "quick"
+        ],
+        "prep": [
+          "Chill bowl if desired"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup plain Greek yogurt (0% or 2%)",
+            "query": "Greek yogurt"
+          },
+          {
+            "qty": 1,
+            "unit": "scoop vanilla protein powder",
+            "query": "vanilla protein powder"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup mixed berries",
+            "query": "mixed berries"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp chopped almonds",
+            "query": "almonds"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp honey",
+            "query": "honey"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "stir\nsmooth"
+          },
+          {
+            "col": 4,
+            "start": 2,
+            "span": 3,
+            "label": "top &\nserve"
+          }
+        ],
+        "directions": [
+          "Stir protein powder smoothly into Greek yogurt; top with berries, almonds, and honey."
+        ]
+      },
+      {
+        "id": "lc-cauliflower-fried-rice",
+        "origin": "Chinese",
+        "diet": [
+          "low-carb",
+          "keto",
+          "vegan",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 210,
+        "defaultServings": 4,
+        "title": "Keto Cauliflower Fried Rice",
+        "tags": [
+          "low-carb",
+          "keto",
+          "chinese"
+        ],
+        "prep": [
+          "Heat wok over high"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "cups riced cauliflower",
+            "query": "cauliflower rice"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp soy sauce or tamari",
+            "query": "soy sauce"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp sesame oil",
+            "query": "sesame oil"
+          },
+          {
+            "qty": 2,
+            "unit": "scallions, sliced",
+            "query": "scallions"
+          },
+          {
+            "qty": 1,
+            "unit": "clove garlic, minced",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "stir-fry\n5 min"
+          },
+          {
+            "col": 2,
+            "start": 1,
+            "span": 4,
+            "label": "season\n& toss"
+          }
+        ],
+        "directions": [
+          "Stir-fry cauliflower rice over high heat 5 minutes until tender-crisp; toss with garlic, soy sauce, sesame oil, and scallions."
+        ]
+      },
+      {
+        "id": "lc-bunless-bacon-burger",
+        "origin": "American",
+        "diet": [
+          "low-carb",
+          "keto",
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 590,
+        "defaultServings": 2,
+        "title": "Bunless Avocado Bacon Burger",
+        "tags": [
+          "low-carb",
+          "keto",
+          "beef"
+        ],
+        "prep": [
+          "Preheat skillet to medium-high"
+        ],
+        "ingredients": [
+          {
+            "qty": 12,
+            "unit": "oz 80/20 ground beef",
+            "query": "ground beef"
+          },
+          {
+            "qty": 4,
+            "unit": "slices bacon, cooked",
+            "query": "bacon"
+          },
+          {
+            "qty": 2,
+            "unit": "slices cheddar",
+            "query": "cheddar cheese"
+          },
+          {
+            "qty": 1,
+            "unit": "avocado, sliced",
+            "query": "avocado"
+          },
+          {
+            "qty": 4,
+            "unit": "large romaine leaves",
+            "query": "romaine lettuce"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "sear &\nmelt"
+          },
+          {
+            "col": 4,
+            "start": 3,
+            "span": 2,
+            "label": "wrap\nlettuce"
+          }
+        ],
+        "directions": [
+          "Sear burger patties, melt cheddar on top, and wrap in romaine leaves with bacon and avocado."
+        ]
+      },
+      {
+        "id": "lc-zoodle-bolognese",
+        "origin": "Italian",
+        "diet": [
+          "low-carb",
+          "keto",
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 390,
+        "defaultServings": 4,
+        "title": "Zucchini Noodle Bolognese",
+        "tags": [
+          "low-carb",
+          "keto",
+          "italian"
+        ],
+        "prep": [
+          "Spiralize zucchini"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb ground beef",
+            "query": "ground beef"
+          },
+          {
+            "qty": 1.5,
+            "unit": "cups low-sugar marinara",
+            "query": "marinara sauce"
+          },
+          {
+            "qty": 4,
+            "unit": "medium zucchini, spiralized",
+            "query": "zucchini"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup Parmesan",
+            "query": "Parmesan cheese"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "simmer\nsauce"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 1,
+            "label": "toss\nzoodles"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "top\nparm"
+          }
+        ],
+        "directions": [
+          "Brown beef and simmer with marinara 15 minutes.",
+          "Toss warm spiralized zucchini in olive oil and top with meat sauce and Parmesan."
+        ]
+      },
+      {
+        "id": "lc-garlic-butter-chicken",
+        "origin": "American",
+        "diet": [
+          "low-carb",
+          "keto",
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 520,
+        "defaultServings": 4,
+        "title": "Garlic Butter Chicken Thighs",
+        "tags": [
+          "low-carb",
+          "keto",
+          "chicken"
+        ],
+        "prep": [
+          "Pat chicken thighs dry"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "bone-in chicken thighs",
+            "query": "chicken thighs"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 4,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp paprika & salt",
+            "query": "paprika"
+          },
+          {
+            "qty": 1,
+            "unit": "cup spinach",
+            "query": "baby spinach"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "sear\ncrispy"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 4,
+            "label": "baste &\nwilt"
+          }
+        ],
+        "directions": [
+          "Sear chicken skin-side down until crisp; flip and cook through.",
+          "Add butter, garlic, and spinach to the pan and baste until wilted."
+        ]
+      },
+      {
+        "id": "lc-cobb-salad",
+        "origin": "American",
+        "diet": [
+          "low-carb",
+          "keto",
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 540,
+        "defaultServings": 2,
+        "title": "Classic Keto Cobb Salad",
+        "tags": [
+          "low-carb",
+          "keto",
+          "salad"
+        ],
+        "prep": [
+          "Arrange greens on plates"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "cups chopped romaine",
+            "query": "romaine lettuce"
+          },
+          {
+            "qty": 6,
+            "unit": "oz cooked chicken breast",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 2,
+            "unit": "hard-boiled eggs, sliced",
+            "query": "large eggs"
+          },
+          {
+            "qty": 4,
+            "unit": "slices crisp bacon",
+            "query": "bacon"
+          },
+          {
+            "qty": 1,
+            "unit": "avocado & blue cheese",
+            "query": "avocado"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "arrange\nrows"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "dress &\nserve"
+          }
+        ],
+        "directions": [
+          "Arrange chicken, eggs, bacon, avocado, and blue cheese over romaine and dress with vinaigrette or ranch."
+        ]
+      },
+      {
+        "id": "lc-stuffed-bell-peppers",
+        "origin": "Mexican",
+        "diet": [
+          "low-carb",
+          "keto",
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 410,
+        "defaultServings": 4,
+        "title": "Keto Beef Stuffed Peppers",
+        "tags": [
+          "low-carb",
+          "keto",
+          "mexican"
+        ],
+        "prep": [
+          "Preheat oven to 375°F (190°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "bell peppers, halved & seeded",
+            "query": "bell peppers"
+          },
+          {
+            "qty": 1,
+            "unit": "lb ground beef",
+            "query": "ground beef"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp cumin & chili powder",
+            "query": "ground cumin"
+          },
+          {
+            "qty": 1,
+            "unit": "cup shredded cheddar",
+            "query": "cheddar cheese"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup salsa",
+            "query": "salsa"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 4,
+            "label": "brown\nfilling"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 1,
+            "label": "stuff\npeppers"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n25 min"
+          }
+        ],
+        "directions": [
+          "Brown seasoned beef with salsa, spoon into pepper halves, top with cheddar, and bake 25 minutes."
+        ]
+      },
+      {
+        "id": "lc-lemon-asparagus-salmon",
+        "origin": "American",
+        "diet": [
+          "low-carb",
+          "keto",
+          "pescatarian",
+          "high-protein",
+          "gluten-free",
+          "whole-food"
+        ],
+        "kcalPerServing": 420,
+        "defaultServings": 2,
+        "title": "Sheet-Pan Salmon & Asparagus",
+        "tags": [
+          "low-carb",
+          "keto",
+          "salmon"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "salmon fillets",
+            "query": "salmon fillets"
+          },
+          {
+            "qty": 1,
+            "unit": "bunch asparagus, trimmed",
+            "query": "asparagus"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "lemon, sliced",
+            "query": "lemon"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp salt & garlic powder",
+            "query": "garlic powder"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\narrange"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n14 min"
+          }
+        ],
+        "directions": [
+          "Toss asparagus in olive oil and seasoning, arrange alongside salmon topped with lemon slices, and bake 14 minutes."
+        ]
+      },
+      {
+        "id": "lc-caprese-chicken",
+        "origin": "Italian",
+        "diet": [
+          "low-carb",
+          "keto",
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 440,
+        "defaultServings": 4,
+        "title": "Baked Caprese Chicken",
+        "tags": [
+          "low-carb",
+          "keto",
+          "italian"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "chicken breasts",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 4,
+            "unit": "oz fresh mozzarella",
+            "query": "fresh mozzarella"
+          },
+          {
+            "qty": 1,
+            "unit": "tomato, sliced",
+            "query": "ripe tomato"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 8,
+            "unit": "fresh basil leaves",
+            "query": "fresh basil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "bake\n20 min"
+          },
+          {
+            "col": 2,
+            "start": 1,
+            "span": 4,
+            "label": "top &\nmelt"
+          }
+        ],
+        "directions": [
+          "Bake seasoned chicken breasts at 400°F for 20 minutes.",
+          "Top with tomato, mozzarella, and basil; bake 5 more minutes until melted."
+        ]
+      },
+      {
+        "id": "lc-spinach-feta-turkey",
+        "origin": "Mediterranean",
+        "diet": [
+          "low-carb",
+          "keto",
+          "omnivore",
+          "high-protein",
+          "gluten-free"
+        ],
+        "kcalPerServing": 350,
+        "defaultServings": 4,
+        "title": "Spinach & Feta Turkey Skillet",
+        "tags": [
+          "low-carb",
+          "keto",
+          "turkey"
+        ],
+        "prep": [
+          "Heat olive oil in skillet"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb ground turkey",
+            "query": "ground turkey"
+          },
+          {
+            "qty": 3,
+            "unit": "cups baby spinach",
+            "query": "baby spinach"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup crumbled feta",
+            "query": "feta cheese"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp oregano",
+            "query": "oregano"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 4,
+            "label": "brown &\nwilt"
+          },
+          {
+            "col": 4,
+            "start": 2,
+            "span": 1,
+            "label": "top\nfeta"
+          }
+        ],
+        "directions": [
+          "Brown ground turkey with garlic and oregano, wilt in spinach, and top with feta."
+        ]
+      },
+      {
+        "id": "lc-egg-salad-boats",
+        "origin": "American",
+        "diet": [
+          "low-carb",
+          "keto",
+          "lacto-ovo-vegetarian",
+          "vegetarian",
+          "gluten-free"
+        ],
+        "kcalPerServing": 320,
+        "defaultServings": 2,
+        "title": "Avocado Egg Salad Lettuce Boats",
+        "tags": [
+          "low-carb",
+          "keto",
+          "eggs"
+        ],
+        "prep": [
+          "Boil & peel eggs"
+        ],
+        "ingredients": [
+          {
+            "qty": 4,
+            "unit": "hard-boiled eggs, chopped",
+            "query": "large eggs"
+          },
+          {
+            "qty": 1,
+            "unit": "ripe avocado, mashed",
+            "query": "avocado"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          },
+          {
+            "qty": 4,
+            "unit": "romaine lettuce leaves",
+            "query": "romaine lettuce"
+          },
+          {
+            "qty": 1,
+            "unit": "pinch salt & pepper",
+            "query": "kosher salt"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 3,
+            "label": "mash &\nmix"
+          },
+          {
+            "col": 4,
+            "start": 3,
+            "span": 2,
+            "label": "scoop\nboats"
+          }
+        ],
+        "directions": [
+          "Mash avocado with lemon juice, fold in chopped eggs, salt, and pepper, and scoop into romaine leaves."
+        ]
+      },
+      {
+        "id": "gf-pad-thai-noodles",
+        "origin": "Chinese",
+        "diet": [
+          "gluten-free",
+          "pescatarian",
+          "high-protein"
+        ],
+        "kcalPerServing": 440,
+        "defaultServings": 4,
+        "title": "Gluten-Free Rice Noodle Pad Thai",
+        "tags": [
+          "gluten-free",
+          "noodles",
+          "shrimp"
+        ],
+        "prep": [
+          "Soak rice noodles in warm water"
+        ],
+        "ingredients": [
+          {
+            "qty": 8,
+            "unit": "oz flat rice noodles",
+            "query": "rice noodles"
+          },
+          {
+            "qty": 8,
+            "unit": "oz shrimp, peeled",
+            "query": "shrimp"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp tamari",
+            "query": "tamari sauce"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp lime juice & 1 tbsp sugar",
+            "query": "lime"
+          },
+          {
+            "qty": 2,
+            "unit": "eggs, beaten",
+            "query": "large eggs"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "stir-fry\n3 min"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "toss\neggs"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve +\nlime"
+          }
+        ],
+        "directions": [
+          "Stir-fry shrimp and soaked rice noodles with tamari, lime juice, and sugar.",
+          "Push aside, scramble eggs, toss everything together, and serve."
+        ]
+      },
+      {
+        "id": "gf-quinoa-tabbouleh",
+        "origin": "Mediterranean",
+        "diet": [
+          "gluten-free",
+          "vegan",
+          "whole-food"
+        ],
+        "kcalPerServing": 240,
+        "defaultServings": 4,
+        "title": "Fresh Quinoa Tabbouleh",
+        "tags": [
+          "gluten-free",
+          "vegan",
+          "salad"
+        ],
+        "prep": [
+          "Cool cooked quinoa"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup cooked quinoa",
+            "query": "quinoa"
+          },
+          {
+            "qty": 1,
+            "unit": "cup chopped parsley",
+            "query": "fresh parsley"
+          },
+          {
+            "qty": 2,
+            "unit": "tomatoes, diced",
+            "query": "tomatoes"
+          },
+          {
+            "qty": 1,
+            "unit": "cucumber, diced",
+            "query": "cucumber"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp olive oil & lemon juice",
+            "query": "olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "toss\nfresh"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "chill &\nserve"
+          }
+        ],
+        "directions": [
+          "Toss cooled quinoa with parsley, tomatoes, cucumber, olive oil, and lemon juice."
+        ]
+      },
+      {
+        "id": "gf-polenta-mushrooms",
+        "origin": "Italian",
+        "diet": [
+          "gluten-free",
+          "lacto-vegetarian",
+          "vegetarian",
+          "comfort-food"
+        ],
+        "kcalPerServing": 330,
+        "defaultServings": 4,
+        "title": "Creamy Polenta & Herbs",
+        "tags": [
+          "gluten-free",
+          "italian",
+          "polenta"
+        ],
+        "prep": [
+          "Bring water/broth to a boil"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup cornmeal polenta",
+            "query": "polenta cornmeal"
+          },
+          {
+            "qty": 4,
+            "unit": "cups broth or water",
+            "query": "vegetable broth"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp butter",
+            "query": "unsalted butter"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup grated Parmesan",
+            "query": "Parmesan cheese"
+          },
+          {
+            "qty": 8,
+            "unit": "oz sautéed mushrooms",
+            "query": "cremini mushrooms"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "whisk\n20 min"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 2,
+            "label": "finish\ncheese"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "top\nmushrms"
+          }
+        ],
+        "directions": [
+          "Whisk polenta into boiling broth and simmer 20 minutes; stir in butter and Parmesan and top with sautéed mushrooms."
+        ]
+      },
+      {
+        "id": "gf-chicken-risotto",
+        "origin": "Italian",
+        "diet": [
+          "gluten-free",
+          "omnivore",
+          "high-protein"
+        ],
+        "kcalPerServing": 480,
+        "defaultServings": 4,
+        "title": "Lemon Herb Chicken Risotto",
+        "tags": [
+          "gluten-free",
+          "italian",
+          "chicken"
+        ],
+        "prep": [
+          "Keep chicken broth warm"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb diced chicken breast",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 1.5,
+            "unit": "cups Arborio rice",
+            "query": "Arborio rice"
+          },
+          {
+            "qty": 4,
+            "unit": "cups warm chicken broth",
+            "query": "chicken broth"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup Parmesan",
+            "query": "Parmesan cheese"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp lemon zest",
+            "query": "lemon"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "brown\nchicken"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 3,
+            "label": "ladle\nbroth"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "finish\nlemon"
+          }
+        ],
+        "directions": [
+          "Brown diced chicken, remove. Toast rice and ladle warm broth gradually until creamy.",
+          "Fold in chicken, Parmesan, and lemon zest."
+        ]
+      },
+      {
+        "id": "gf-mexican-rice-bowl",
+        "origin": "Mexican",
+        "diet": [
+          "gluten-free",
+          "omnivore",
+          "high-protein",
+          "whole-food"
+        ],
+        "kcalPerServing": 490,
+        "defaultServings": 4,
+        "title": "Cilantro-Lime Chicken Rice Bowl",
+        "tags": [
+          "gluten-free",
+          "mexican",
+          "bowl"
+        ],
+        "prep": [
+          "Cook jasmine rice"
+        ],
+        "ingredients": [
+          {
+            "qty": 1.5,
+            "unit": "cups cooked rice",
+            "query": "jasmine rice"
+          },
+          {
+            "qty": 1,
+            "unit": "lb grilled chicken, sliced",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 1,
+            "unit": "can black beans",
+            "query": "black beans"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup chopped cilantro",
+            "query": "fresh cilantro"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp lime juice",
+            "query": "lime"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\nlayer"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "serve\nfresh"
+          }
+        ],
+        "directions": [
+          "Toss warm rice with cilantro and lime juice; top with sliced chicken and black beans."
+        ]
+      },
+      {
+        "id": "gf-sheet-pan-sausage",
+        "origin": "Polish",
+        "diet": [
+          "gluten-free",
+          "omnivore",
+          "low-carb"
+        ],
+        "kcalPerServing": 460,
+        "defaultServings": 4,
+        "title": "Sheet-Pan Kielbasa & Potatoes",
+        "tags": [
+          "gluten-free",
+          "polish",
+          "sausage"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb kielbasa, sliced",
+            "query": "kielbasa sausage"
+          },
+          {
+            "qty": 1.5,
+            "unit": "lb baby potatoes, halved",
+            "query": "baby potatoes"
+          },
+          {
+            "qty": 2,
+            "unit": "cups broccoli florets",
+            "query": "broccoli"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp paprika & salt",
+            "query": "paprika"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\nspread"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "roast\n25 min"
+          }
+        ],
+        "directions": [
+          "Toss sliced kielbasa, potatoes, and broccoli with olive oil, paprika, and salt; roast 25 minutes."
+        ]
+      },
+      {
+        "id": "gf-baked-sweet-potato",
+        "origin": "American",
+        "diet": [
+          "gluten-free",
+          "lacto-vegetarian",
+          "vegetarian",
+          "whole-food"
+        ],
+        "kcalPerServing": 340,
+        "defaultServings": 2,
+        "title": "Loaded Baked Sweet Potato",
+        "tags": [
+          "gluten-free",
+          "vegetarian",
+          "whole-food"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "large sweet potatoes",
+            "query": "sweet potatoes"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup plain Greek yogurt",
+            "query": "Greek yogurt"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup black beans",
+            "query": "black beans"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup shredded cheddar",
+            "query": "cheddar cheese"
+          },
+          {
+            "qty": 2,
+            "unit": "scallions, sliced",
+            "query": "scallions"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "bake\n45 min"
+          },
+          {
+            "col": 4,
+            "start": 1,
+            "span": 4,
+            "label": "split &\nload"
+          }
+        ],
+        "directions": [
+          "Bake pierced sweet potatoes 45 minutes until tender; split and load with beans, cheddar, Greek yogurt, and scallions."
+        ]
+      },
+      {
+        "id": "gf-buckwheat-kasha",
+        "origin": "Russian",
+        "diet": [
+          "gluten-free",
+          "vegan",
+          "whole-food"
+        ],
+        "kcalPerServing": 290,
+        "defaultServings": 4,
+        "title": "Toasted Buckwheat Kasha Bowl",
+        "tags": [
+          "gluten-free",
+          "russian",
+          "whole-food"
+        ],
+        "prep": [
+          "Toast dry buckwheat 2 min"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup raw buckwheat groats",
+            "query": "buckwheat groats"
+          },
+          {
+            "qty": 2,
+            "unit": "cups vegetable broth",
+            "query": "vegetable broth"
+          },
+          {
+            "qty": 1,
+            "unit": "onion, diced",
+            "query": "yellow onion"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 8,
+            "unit": "oz mushrooms, sliced",
+            "query": "cremini mushrooms"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 2,
+            "label": "simmer\n15 min"
+          },
+          {
+            "col": 2,
+            "start": 2,
+            "span": 3,
+            "label": "sauté &\nfold"
+          }
+        ],
+        "directions": [
+          "Simmer toasted buckwheat in broth 15 minutes.",
+          "Sauté onion and mushrooms in olive oil, fold into kasha, and serve."
+        ]
+      },
+      {
+        "id": "gf-banana-oat-bites",
+        "origin": "American",
+        "diet": [
+          "gluten-free",
+          "vegan",
+          "whole-food"
+        ],
+        "kcalPerServing": 190,
+        "defaultServings": 12,
+        "title": "No-Bake Banana Oat Bites",
+        "tags": [
+          "gluten-free",
+          "vegan",
+          "snack"
+        ],
+        "prep": [
+          "Line a plate with parchment"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "ripe bananas, mashed",
+            "query": "ripe bananas"
+          },
+          {
+            "qty": 1.5,
+            "unit": "cups certified GF rolled oats",
+            "query": "rolled oats"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup peanut butter",
+            "query": "peanut butter"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp cinnamon",
+            "query": "cinnamon"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup dark chocolate chips",
+            "query": "chocolate chips"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "mix &\nscoop"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "chill\n30 min"
+          }
+        ],
+        "directions": [
+          "Mix all ingredients, roll into 12 bites, and chill 30 minutes before serving."
+        ]
+      },
+      {
+        "id": "gf-tomato-basil-soup",
+        "origin": "Italian",
+        "diet": [
+          "gluten-free",
+          "lacto-vegetarian",
+          "vegetarian",
+          "comfort-food"
+        ],
+        "kcalPerServing": 260,
+        "defaultServings": 4,
+        "title": "Creamy Tomato Basil Soup",
+        "tags": [
+          "gluten-free",
+          "soup",
+          "italian"
+        ],
+        "prep": [
+          "Heat olive oil in a pot"
+        ],
+        "ingredients": [
+          {
+            "qty": 28,
+            "unit": "oz crushed tomatoes",
+            "query": "crushed tomatoes"
+          },
+          {
+            "qty": 2,
+            "unit": "cups vegetable broth",
+            "query": "vegetable broth"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup heavy cream",
+            "query": "heavy cream"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup fresh basil",
+            "query": "fresh basil"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 4,
+            "label": "simmer &\nblend"
+          },
+          {
+            "col": 4,
+            "start": 2,
+            "span": 1,
+            "label": "swirl\ncream"
+          }
+        ],
+        "directions": [
+          "Sauté garlic, add tomatoes, broth, and basil; simmer 15 minutes, blend smooth, and swirl in cream."
+        ]
+      },
+      {
+        "id": "med-greek-salad",
+        "origin": "Mediterranean",
+        "diet": [
+          "whole-food",
+          "lacto-vegetarian",
+          "vegetarian",
+          "gluten-free",
+          "low-carb"
+        ],
+        "kcalPerServing": 280,
+        "defaultServings": 4,
+        "title": "Authentic Village Greek Salad",
+        "tags": [
+          "whole-food",
+          "mediterranean",
+          "salad"
+        ],
+        "prep": [
+          "Chop vegetables into large chunks"
+        ],
+        "ingredients": [
+          {
+            "qty": 3,
+            "unit": "ripe tomatoes, wedged",
+            "query": "ripe tomatoes"
+          },
+          {
+            "qty": 1,
+            "unit": "cucumber, chunked",
+            "query": "cucumber"
+          },
+          {
+            "qty": 4,
+            "unit": "oz block feta cheese",
+            "query": "feta cheese"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup Kalamata olives",
+            "query": "Kalamata olives"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp extra-virgin olive oil & oregano",
+            "query": "extra virgin olive oil"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\ntop feta"
+          }
+        ],
+        "directions": [
+          "Combine tomatoes, cucumber, and olives; drizzle with olive oil and oregano and top with a slab of feta."
+        ]
+      },
+      {
+        "id": "med-lemon-chicken-oregano",
+        "origin": "Mediterranean",
+        "diet": [
+          "whole-food",
+          "omnivore",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 410,
+        "defaultServings": 4,
+        "title": "Greek Lemon Oregano Chicken",
+        "tags": [
+          "whole-food",
+          "mediterranean",
+          "chicken"
+        ],
+        "prep": [
+          "Marinate chicken 20 min"
+        ],
+        "ingredients": [
+          {
+            "qty": 1.5,
+            "unit": "lb chicken thighs",
+            "query": "chicken thighs"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp fresh lemon juice",
+            "query": "lemon"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp dried oregano",
+            "query": "oregano"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "marinate"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "roast\n30 min"
+          }
+        ],
+        "directions": [
+          "Toss chicken with olive oil, lemon, oregano, and garlic; roast at 425°F for 30 minutes."
+        ]
+      },
+      {
+        "id": "med-hummus-plate",
+        "origin": "Mediterranean",
+        "diet": [
+          "whole-food",
+          "vegan",
+          "gluten-free"
+        ],
+        "kcalPerServing": 220,
+        "defaultServings": 6,
+        "title": "Homemade Classic Hummus",
+        "tags": [
+          "whole-food",
+          "vegan",
+          "mediterranean"
+        ],
+        "prep": [
+          "Rinse chickpeas"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "can chickpeas, drained",
+            "query": "chickpeas"
+          },
+          {
+            "qty": 0.33,
+            "unit": "cup tahini",
+            "query": "tahini"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "clove garlic",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "blend\nsmooth"
+          },
+          {
+            "col": 4,
+            "start": 3,
+            "span": 1,
+            "label": "drizzle\noil"
+          }
+        ],
+        "directions": [
+          "Blend chickpeas, tahini, lemon juice, garlic, and cold water until silky; top with olive oil."
+        ]
+      },
+      {
+        "id": "med-roasted-salmon-olives",
+        "origin": "Mediterranean",
+        "diet": [
+          "whole-food",
+          "pescatarian",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 440,
+        "defaultServings": 2,
+        "title": "Mediterranean Olive Salmon",
+        "tags": [
+          "whole-food",
+          "pescatarian",
+          "salmon"
+        ],
+        "prep": [
+          "Preheat oven to 400°F (205°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "salmon fillets",
+            "query": "salmon fillets"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup cherry tomatoes",
+            "query": "cherry tomatoes"
+          },
+          {
+            "qty": 0.25,
+            "unit": "cup olives, halved",
+            "query": "Kalamata olives"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp dried oregano",
+            "query": "oregano"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "bake\n14 min"
+          }
+        ],
+        "directions": [
+          "Top salmon with tomatoes, olives, olive oil, and oregano; bake at 400°F for 14 minutes."
+        ]
+      },
+      {
+        "id": "med-farro-veggie-bowl",
+        "origin": "Italian",
+        "diet": [
+          "whole-food",
+          "vegan"
+        ],
+        "kcalPerServing": 380,
+        "defaultServings": 4,
+        "title": "Warm Farro & Roasted Veg Bowl",
+        "tags": [
+          "whole-food",
+          "vegan",
+          "italian"
+        ],
+        "prep": [
+          "Simmer farro 25 min"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup dry farro",
+            "query": "farro"
+          },
+          {
+            "qty": 2,
+            "unit": "cups broccoli & carrots",
+            "query": "carrots"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp balsamic vinegar",
+            "query": "balsamic vinegar"
+          },
+          {
+            "qty": 1,
+            "unit": "cup arugula",
+            "query": "arugula"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "boil\nfarro"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 2,
+            "label": "roast\n20 min"
+          },
+          {
+            "col": 4,
+            "start": 0,
+            "span": 5,
+            "label": "toss &\nserve"
+          }
+        ],
+        "directions": [
+          "Cook farro until tender, roast vegetables in olive oil, and toss everything with arugula and balsamic."
+        ]
+      },
+      {
+        "id": "med-white-bean-kale",
+        "origin": "Italian",
+        "diet": [
+          "whole-food",
+          "vegan",
+          "gluten-free"
+        ],
+        "kcalPerServing": 290,
+        "defaultServings": 4,
+        "title": "Tuscan White Bean & Kale Stew",
+        "tags": [
+          "whole-food",
+          "vegan",
+          "soup"
+        ],
+        "prep": [
+          "Rinse beans & tear kale"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "cans cannellini beans",
+            "query": "cannellini beans"
+          },
+          {
+            "qty": 3,
+            "unit": "cups chopped Tuscan kale",
+            "query": "lacinato kale"
+          },
+          {
+            "qty": 3,
+            "unit": "cups vegetable broth",
+            "query": "vegetable broth"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 3,
+            "span": 2,
+            "label": "sauté\ngarlic"
+          },
+          {
+            "col": 1,
+            "start": 0,
+            "span": 3,
+            "label": "simmer\n15 min"
+          }
+        ],
+        "directions": [
+          "Sauté garlic in olive oil, add beans, broth, and kale, and simmer 15 minutes."
+        ]
+      },
+      {
+        "id": "med-tzatziki-chicken",
+        "origin": "Mediterranean",
+        "diet": [
+          "whole-food",
+          "omnivore",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 420,
+        "defaultServings": 4,
+        "title": "Grilled Chicken & Tzatziki",
+        "tags": [
+          "whole-food",
+          "high-protein",
+          "mediterranean"
+        ],
+        "prep": [
+          "Grill seasoned chicken"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb chicken breast",
+            "query": "chicken breast"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup Greek yogurt",
+            "query": "Greek yogurt"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cucumber, grated",
+            "query": "cucumber"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp lemon juice",
+            "query": "lemon"
+          },
+          {
+            "qty": 1,
+            "unit": "tbsp fresh dill",
+            "query": "fresh dill"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 1,
+            "label": "grill\nchicken"
+          },
+          {
+            "col": 1,
+            "start": 1,
+            "span": 4,
+            "label": "stir\ntzatziki"
+          }
+        ],
+        "directions": [
+          "Stir grated cucumber, lemon, and dill into Greek yogurt; serve with grilled chicken."
+        ]
+      },
+      {
+        "id": "med-roasted-eggplant",
+        "origin": "Mediterranean",
+        "diet": [
+          "whole-food",
+          "vegan",
+          "gluten-free",
+          "low-carb"
+        ],
+        "kcalPerServing": 210,
+        "defaultServings": 4,
+        "title": "Olive Oil Roasted Eggplant",
+        "tags": [
+          "whole-food",
+          "vegan",
+          "mediterranean"
+        ],
+        "prep": [
+          "Preheat oven to 425°F (220°C)"
+        ],
+        "ingredients": [
+          {
+            "qty": 2,
+            "unit": "eggplants, halved & scored",
+            "query": "eggplant"
+          },
+          {
+            "qty": 3,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp za'atar or oregano",
+            "query": "oregano"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp pomegranate or parsley",
+            "query": "fresh parsley"
+          },
+          {
+            "qty": 0.5,
+            "unit": "tsp sea salt",
+            "query": "sea salt"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 5,
+            "label": "roast\n30 min"
+          }
+        ],
+        "directions": [
+          "Brush scored eggplant halves with olive oil, salt, and oregano; roast 30 minutes until tender."
+        ]
+      },
+      {
+        "id": "med-shrimp-tomato-feta",
+        "origin": "Mediterranean",
+        "diet": [
+          "whole-food",
+          "pescatarian",
+          "high-protein",
+          "low-carb",
+          "gluten-free"
+        ],
+        "kcalPerServing": 360,
+        "defaultServings": 4,
+        "title": "Greek Shrimp with Tomatoes & Feta",
+        "tags": [
+          "whole-food",
+          "pescatarian",
+          "shrimp"
+        ],
+        "prep": [
+          "Heat olive oil in skillet"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "lb large shrimp",
+            "query": "shrimp"
+          },
+          {
+            "qty": 14,
+            "unit": "oz diced tomatoes",
+            "query": "diced tomatoes"
+          },
+          {
+            "qty": 0.5,
+            "unit": "cup crumbled feta",
+            "query": "feta cheese"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp olive oil",
+            "query": "olive oil"
+          },
+          {
+            "qty": 2,
+            "unit": "cloves garlic, minced",
+            "query": "garlic"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 1,
+            "span": 4,
+            "label": "simmer\n8 min"
+          },
+          {
+            "col": 2,
+            "start": 0,
+            "span": 1,
+            "label": "add\nshrimp"
+          },
+          {
+            "col": 4,
+            "start": 2,
+            "span": 1,
+            "label": "top\nfeta"
+          }
+        ],
+        "directions": [
+          "Simmer garlic and tomatoes in olive oil 8 minutes; add shrimp 3 minutes and top with feta."
+        ]
+      },
+      {
+        "id": "med-overnight-oats",
+        "origin": "American",
+        "diet": [
+          "whole-food",
+          "lacto-vegetarian",
+          "vegetarian"
+        ],
+        "kcalPerServing": 340,
+        "defaultServings": 2,
+        "title": "Apple Cinnamon Overnight Oats",
+        "tags": [
+          "whole-food",
+          "breakfast",
+          "oats"
+        ],
+        "prep": [
+          "Refrigerate overnight"
+        ],
+        "ingredients": [
+          {
+            "qty": 1,
+            "unit": "cup rolled oats",
+            "query": "rolled oats"
+          },
+          {
+            "qty": 1,
+            "unit": "cup milk",
+            "query": "whole milk"
+          },
+          {
+            "qty": 1,
+            "unit": "apple, grated",
+            "query": "red apple"
+          },
+          {
+            "qty": 1,
+            "unit": "tsp cinnamon",
+            "query": "cinnamon"
+          },
+          {
+            "qty": 2,
+            "unit": "tbsp chopped walnuts",
+            "query": "walnuts"
+          }
+        ],
+        "steps": [
+          {
+            "col": 0,
+            "start": 0,
+            "span": 4,
+            "label": "stir &\nchill"
+          },
+          {
+            "col": 4,
+            "start": 4,
+            "span": 1,
+            "label": "top\nnuts"
+          }
+        ],
+        "directions": [
+          "Stir oats, milk, grated apple, and cinnamon; chill overnight and top with walnuts."
         ]
       }
     ];
@@ -3029,10 +8542,17 @@
       const originQuery = (document.getElementById('originSearchInput')?.value || '').trim().toLowerCase();
       const originFilter = (document.getElementById('originFilter')?.value || 'all');
 
+      const dietFilter = (document.getElementById('dietFilter')?.value || 'all').toLowerCase();
       const filtered = recipes.filter((r) => {
         const origin = inferOrigin(r);
         if (originFilter !== 'all' && origin !== originFilter) return false;
         if (originQuery && !origin.toLowerCase().includes(originQuery)) return false;
+        if (dietFilter !== 'all') {
+          const diets = (r.diet || []).map((d) => d.toLowerCase());
+          const matchDiet = diets.includes(dietFilter) ||
+            (dietFilter === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
+          if (!matchDiet) return false;
+        }
         if (!q) return true;
         return (
           r.title.toLowerCase().includes(q) ||
@@ -3098,6 +8618,18 @@
 
       const tagBar = document.getElementById('tagBar');
       tagBar.innerHTML = '';
+      (found.diet || []).forEach((d) => {
+        const badge = document.createElement('button');
+        badge.type = 'button';
+        badge.className = 'diet-badge';
+        badge.textContent = d.replace(/-/g, ' ');
+        badge.title = 'Filter by this diet';
+        badge.onclick = () => {
+          document.getElementById('dietFilter').value = d;
+          renderList(document.getElementById('searchInput').value);
+        };
+        tagBar.appendChild(badge);
+      });
       (found.tags || []).forEach((t) => {
         const b = document.createElement('button');
         b.className = 'tag';
@@ -3217,6 +8749,7 @@
       populateOriginControls();
       renderList(document.getElementById('searchInput').value);
     });
+    document.getElementById('dietFilter').addEventListener('change', () => renderList(document.getElementById('searchInput').value));
     document.getElementById('originFilter').addEventListener('change', () => {
       populateOriginControls();
       renderList(document.getElementById('searchInput').value);
@@ -3365,7 +8898,7 @@
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 10,
+        schemaVersion: 11,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',

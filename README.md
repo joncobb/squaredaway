@@ -7,13 +7,13 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 - `bg-kitchen.png` — Cozy dark-mode bakery & kitchen food wallpaper pattern.
 - `hands-apple.png` — Top-bar graphic of hands holding a fresh red apple.
 - `manifest.json` — PWA install metadata.
-- `sw.js` — Offline service worker (`squared-away-v11`).
+- `sw.js` — Offline service worker (`squared-away-v12`).
 
 ## Quick Start
 1. Unzip the `squared-away` folder.
 2. Open `index.html` directly, or serve the folder locally (`python3 -m http.server 8080`) to enable offline PWA installation on phones and tablets.
 
-## Included Cuisines (23 Recipes)
+## Included Cuisines & Diet Categories (103 Recipes)
 - **Baking & Classics:** Espresso Brownies, Classic Chocolate Chip Cookies, Banana Bread
 - **American:** Classic Cheeseburger, Baked Mac and Cheese
 - **Chinese:** Kung Pao Chicken, Classic Fried Rice
@@ -42,3 +42,8 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 ## Editing & Deleting Any Card
 - Click **Edit Card** in the toolbar (or **+ New Card** in the sidebar) to open and focus the Wiki Editor for the active or new card.
 - Click **Delete** to remove any card—custom or built-in, even the last remaining card. Deleted built-in cards stay deleted across reloads.
+
+## Diet Characteristic Markers (80 Added Dishes)
+- Every recipe now includes a `diet` array of markers (e.g., `vegan`, `vegetarian`, `lacto-ovo-vegetarian`, `pescatarian`, `omnivore`, `high-protein`, `low-carb`, `gluten-free`, `whole-food`, `raw-vegan`, `carnivore`, `flexitarian`).
+- Added **10 dishes per category** across Vegan, Vegetarian, Pescatarian, Omnivore, High-Protein, Low-Carb / Keto, Gluten-Free, and Whole-Food / Mediterranean.
+- Filter the sidebar with the **All Diets** dropdown or click any diet badge under a recipe title.
