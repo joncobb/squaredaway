@@ -523,6 +523,7 @@
           <option value="1" selected>1&times;</option>
           <option value="2">2&times;</option>
         </select>
+        <button class="btn" id="editCardBtn">Edit Card</button>
         <button class="btn" id="downloadPngBtn">Download PNG</button>
         <button class="btn" id="printBtn">Print</button>
         <button class="btn" id="deleteBtn">Delete</button>
@@ -3117,13 +3118,45 @@
       renderIngredientSources(found);
     }
 
+    function showEmptyState() {
+      activeId = null;
+      document.getElementById('activeTitle').textContent = 'No recipes in wiki';
+      document.getElementById('tagBar').innerHTML = '';
+      document.getElementById('calorieReadout').textContent = '';
+      document.getElementById('writtenRecipe').innerHTML = '<h2>Empty Wiki</h2><p style="color:var(--muted);">Click <strong>+ New Card</strong> to create a recipe or <strong>Import DB (.zip)</strong> to load one.</p>';
+      document.getElementById('ingredientSources').innerHTML = '';
+      const canvas = document.getElementById('recipeCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = 480;
+      canvas.height = 140;
+      canvas.style.width = '480px';
+      canvas.style.height = '140px';
+      const theme = currentTheme();
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = theme.line;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(10, 10, 460, 120);
+      ctx.fillStyle = theme.text;
+      ctx.font = '600 16px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('No recipe cards yet — click + New Card', 240, 70);
+      renderList(document.getElementById('searchInput').value);
+    }
+
     async function init() {
       db = await openDB();
       recipes = await getAllRecipes();
+      let deletedIds = [];
+      try {
+        deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
+      } catch {}
+      const deletedSet = new Set(Array.isArray(deletedIds) ? deletedIds : []);
       const existingIds = new Set(recipes.map((r) => r.id));
       let seededAny = false;
       for (const r of SEED_RECIPES) {
-        if (!existingIds.has(r.id)) {
+        if (!existingIds.has(r.id) && !deletedSet.has(r.id)) {
           await saveRecipeToDB(r);
           seededAny = true;
         }
@@ -3140,7 +3173,11 @@
       }
       populateOriginControls();
       drawSpiral();
-      selectRecipe(recipes[0].id);
+      if (recipes.length) {
+        selectRecipe(recipes[0].id);
+      } else {
+        showEmptyState();
+      }
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -3231,6 +3268,13 @@
     });
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
+    document.getElementById('editCardBtn').addEventListener('click', () => {
+      const details = document.querySelector('details.builder');
+      details.open = true;
+      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('jsonEditor').focus();
+    });
+
     document.getElementById('newRecipeBtn').addEventListener('click', () => {
       const selOrigin = document.getElementById('editorOriginSelect').value;
       const customOrigin = document.getElementById('editorOriginCustom').value.trim();
@@ -3258,7 +3302,11 @@
         ]
       };
       document.getElementById('jsonEditor').value = JSON.stringify(blank, null, 2);
-      document.querySelector('details.builder').open = true;
+      const details = document.querySelector('details.builder');
+      details.open = true;
+      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('jsonEditor').focus();
+      setStatus('Drafting a new card — edit the JSON below and click Save Card to Local Wiki.');
     });
 
     document.getElementById('saveEditorBtn').addEventListener('click', async () => {
@@ -3277,6 +3325,12 @@
           parsed.origin = edSelVal;
         }
         await saveRecipeToDB(parsed);
+        try {
+          const deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
+          if (Array.isArray(deletedIds) && deletedIds.includes(parsed.id)) {
+            localStorage.setItem('squared_away_deleted_ids', JSON.stringify(deletedIds.filter((x) => x !== parsed.id)));
+          }
+        } catch {}
         recipes = await getAllRecipes();
         populateOriginControls();
         selectRecipe(parsed.id);
@@ -3287,18 +3341,31 @@
     });
 
     document.getElementById('deleteBtn').addEventListener('click', async () => {
-      if (!activeId || recipes.length <= 1) return;
-      if (!confirm('Delete this recipe card from your local wiki?')) return;
+      if (!activeId) return;
+      const cur = recipes.find((r) => r.id === activeId);
+      const label = cur ? `"${cur.title}"` : 'this recipe card';
+      if (!confirm(`Delete ${label} from your local wiki?`)) return;
       await deleteRecipeFromDB(activeId);
+      try {
+        const deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
+        const set = new Set(Array.isArray(deletedIds) ? deletedIds : []);
+        set.add(activeId);
+        localStorage.setItem('squared_away_deleted_ids', JSON.stringify(Array.from(set)));
+      } catch {}
       recipes = await getAllRecipes();
-      selectRecipe(recipes[0].id);
-      setStatus('Deleted recipe card from local wiki.');
+      populateOriginControls();
+      if (recipes.length) {
+        selectRecipe(recipes[0].id);
+      } else {
+        showEmptyState();
+      }
+      setStatus(`Deleted ${label} from local wiki.`);
     });
 
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 9,
+        schemaVersion: 10,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',

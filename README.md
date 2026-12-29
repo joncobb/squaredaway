@@ -7,7 +7,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 - `bg-kitchen.png` — Cozy dark-mode bakery & kitchen food wallpaper pattern.
 - `hands-apple.png` — Top-bar graphic of hands holding a fresh red apple.
 - `manifest.json` — PWA install metadata.
-- `sw.js` — Offline service worker (`squared-away-v10`).
+- `sw.js` — Offline service worker (`squared-away-v11`).
 
 ## Quick Start
 1. Unzip the `squared-away` folder.
@@ -38,3 +38,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 
 ## Search by Dish Origin
 - Use the **Search by origin** box in the sidebar to type any cuisine/origin (including custom imported ones), tap the quick-filter chips, or pick from the dropdown.
+
+## Editing & Deleting Any Card
+- Click **Edit Card** in the toolbar (or **+ New Card** in the sidebar) to open and focus the Wiki Editor for the active or new card.
+- Click **Delete** to remove any card—custom or built-in, even the last remaining card. Deleted built-in cards stay deleted across reloads.
