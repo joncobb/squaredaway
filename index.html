@@ -556,6 +556,40 @@
       gap: 0.4rem;
       margin-bottom: 0.65rem;
     }
+    .step-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 112px 92px 92px 1fr auto;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .step-row input, .step-row select {
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.84rem;
+    }
+    .step-col-head {
+      display: grid;
+      grid-template-columns: 112px 92px 92px 1fr auto;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 0 0.15rem;
+      margin-bottom: 0.25rem;
+    }
+    @media (max-width: 680px) {
+      .step-row { grid-template-columns: 1fr 1fr; }
+      .step-col-head { display: none; }
+    }
     .ing-row {
       display: grid;
       grid-template-columns: 84px 1fr 150px auto;
@@ -753,6 +787,22 @@
             <div id="edIngredientsList" class="ing-editor-list"></div>
             <div>
               <button type="button" class="btn" id="addIngRowBtn">+ Add Ingredient</button>
+            </div>
+          </div>
+
+          <div class="field-box" style="margin-top:0.75rem;">
+            <span>Fibonacci Canvas Blocks (Column, Start Row, Row Span, Block Label &mdash; use <code>\n</code> for line breaks)</span>
+            <div class="step-col-head">
+              <span>Column (0&ndash;4)</span>
+              <span>Start row</span>
+              <span>Span rows</span>
+              <span>Block label</span>
+              <span></span>
+            </div>
+            <div id="edStepsList" class="step-editor-list"></div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="btn" id="addStepRowBtn">+ Add Canvas Block</button>
+              <button type="button" class="btn" id="previewStepGridBtn">Preview on Canvas</button>
             </div>
           </div>
 
@@ -8873,6 +8923,31 @@
       list.appendChild(row);
     }
 
+    function addStepRow(step = { col: 0, start: 0, span: 1, label: 'prep' }) {
+      const list = document.getElementById('edStepsList');
+      const row = document.createElement('div');
+      row.className = 'step-row';
+      const labelEsc = String(step.label || '').replace(/\n/g, '\\n').replace(/"/g, '&quot;');
+      const colVal = Number.isInteger(step.col) ? step.col : 0;
+      row.innerHTML = `
+        <select class="step-col" aria-label="Column">
+          <option value="0" ${colVal === 0 ? 'selected' : ''}>Col 1 (prep)</option>
+          <option value="1" ${colVal === 1 ? 'selected' : ''}>Col 2 (mix)</option>
+          <option value="2" ${colVal === 2 ? 'selected' : ''}>Col 3 (combine)</option>
+          <option value="3" ${colVal === 3 ? 'selected' : ''}>Col 4 (fold/top)</option>
+          <option value="4" ${colVal === 4 ? 'selected' : ''}>Col 5 (cook/bake)</option>
+        </select>
+        <input type="number" min="0" max="50" step="1" class="step-start" value="${step.start ?? 0}" aria-label="Start row" />
+        <input type="number" min="1" max="50" step="1" class="step-span" value="${step.span ?? 1}" aria-label="Row span" />
+        <input type="text" class="step-label" value="${labelEsc}" placeholder="e.g. bake\n350°F" aria-label="Block label" />
+        <button type="button" class="btn step-remove" title="Remove block">✕</button>
+      `;
+      row.querySelector('.step-remove').onclick = () => {
+        if (list.children.length > 1) row.remove();
+      };
+      list.appendChild(row);
+    }
+
     function populateFormFromRecipe(recipe) {
       const originVal = inferOrigin(recipe);
       document.getElementById('edTitle').value = recipe.title || '';
@@ -8900,6 +8975,19 @@
       ingList.innerHTML = '';
       const ings = recipe.ingredients && recipe.ingredients.length ? recipe.ingredients : [{ qty: 1, unit: '', query: '' }];
       ings.forEach((i) => addIngredientRow(i));
+          const stepList = document.getElementById('edStepsList');
+      if (stepList) {
+        stepList.innerHTML = '';
+        const spanDef = Math.max(1, ings.length);
+        const stps = Array.isArray(recipe.steps) && recipe.steps.length
+          ? recipe.steps
+          : [
+              { col: 0, start: 0, span: Math.min(2, spanDef), label: 'prep' },
+              { col: 2, start: 0, span: spanDef, label: 'combine' },
+              { col: 4, start: 0, span: spanDef, label: 'cook &\nserve' }
+            ];
+        stps.forEach((s) => addStepRow(s));
+      }
     }
 
     function buildRecipeFromForm(existingRecipe = null) {
@@ -8925,13 +9013,21 @@
       });
 
       const span = Math.max(1, ingredients.length);
-      const steps = existingRecipe && Array.isArray(existingRecipe.steps) && existingRecipe.steps.length
-        ? existingRecipe.steps
-        : [
-            { col: 0, start: 0, span: Math.min(2, span), label: 'prep' },
-            { col: 2, start: 0, span, label: 'combine' },
-            { col: 4, start: 0, span, label: 'cook &\nserve' }
-          ];
+      const stepRows = Array.from(document.querySelectorAll('#edStepsList .step-row'));
+      const steps = stepRows.length
+        ? stepRows.map((row) => ({
+            col: Math.max(0, Math.min(4, parseInt(row.querySelector('.step-col').value, 10) || 0)),
+            start: Math.max(0, parseInt(row.querySelector('.step-start').value, 10) || 0),
+            span: Math.max(1, parseInt(row.querySelector('.step-span').value, 10) || 1),
+            label: (row.querySelector('.step-label').value || 'step').replace(/\\n/g, '\n')
+          }))
+        : (existingRecipe && Array.isArray(existingRecipe.steps) && existingRecipe.steps.length
+            ? existingRecipe.steps
+            : [
+                { col: 0, start: 0, span: Math.min(2, span), label: 'prep' },
+                { col: 2, start: 0, span, label: 'combine' },
+                { col: 4, start: 0, span, label: 'cook &\nserve' }
+              ]);
 
       return {
         id,
@@ -9136,6 +9232,18 @@
       document.getElementById('edOriginCustom').style.display = e.target.value === '__custom__' ? 'inline-block' : 'none';
     });
     document.getElementById('addIngRowBtn').addEventListener('click', () => addIngredientRow());
+    document.getElementById('addStepRowBtn').addEventListener('click', () => addStepRow({ col: 0, start: 0, span: 1, label: 'step' }));
+    document.getElementById('previewStepGridBtn').addEventListener('click', () => {
+      try {
+        const cur = recipes.find((r) => r.id === activeId) || null;
+        const preview = buildRecipeFromForm(cur);
+        drawRecipeCard(preview);
+        renderWrittenRecipe(preview);
+        setStatus('Previewing your canvas block layout (click Save Card to Local Wiki to keep changes).');
+      } catch (err) {
+        alert(err.message);
+      }
+    });
     document.getElementById('saveFormBtn').addEventListener('click', async () => {
       try {
         const cur = recipes.find((r) => r.id === activeId) || null;
@@ -9226,7 +9334,7 @@
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 12,
+        schemaVersion: 13,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
