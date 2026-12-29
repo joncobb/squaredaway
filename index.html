@@ -133,6 +133,31 @@
       color: var(--ink);
       margin-bottom: 0.75rem;
     }
+    .origin-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+    .origin-chip {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .origin-chip:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .origin-chip.active {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
     .group-header {
       font-size: 0.72rem;
       font-weight: 700;
@@ -479,6 +504,8 @@
   <main>
     <aside class="panel">
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
+      <input type="search" id="originSearchInput" class="origin-filter" placeholder="Search by origin (e.g. Italian, Polish)..." aria-label="Search by origin of dish" />
+      <div id="originChips" class="origin-chips" aria-label="Quick origin filters"></div>
       <select id="originFilter" class="origin-filter" aria-label="Filter by origin">
         <option value="all">All Origins</option>
       </select>
@@ -2949,6 +2976,8 @@
         origins.map((o) => `<option value="${o}">${o}</option>`).join('');
       filterEl.value = origins.includes(prevFilter) || prevFilter === 'all' ? prevFilter : 'all';
 
+      renderOriginChips(origins);
+
       const editorSel = document.getElementById('editorOriginSelect');
       const prevEd = editorSel.value || 'Baking & Classics';
       editorSel.innerHTML = origins.map((o) => `<option value="${o}">${o}</option>`).join('') +
@@ -2956,15 +2985,53 @@
       editorSel.value = origins.includes(prevEd) ? prevEd : origins[0];
     }
 
+    function renderOriginChips(origins) {
+      const chipsEl = document.getElementById('originChips');
+      if (!chipsEl) return;
+      const activeOrigin = document.getElementById('originFilter')?.value || 'all';
+      const originQuery = (document.getElementById('originSearchInput')?.value || '').trim().toLowerCase();
+      const visibleOrigins = originQuery
+        ? origins.filter((o) => o.toLowerCase().includes(originQuery))
+        : origins;
+
+      chipsEl.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'origin-chip' + (activeOrigin === 'all' ? ' active' : '');
+      allBtn.textContent = 'All';
+      allBtn.onclick = () => {
+        document.getElementById('originFilter').value = 'all';
+        renderOriginChips(origins);
+        renderList(document.getElementById('searchInput').value);
+      };
+      chipsEl.appendChild(allBtn);
+
+      visibleOrigins.forEach((o) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'origin-chip' + (activeOrigin === o ? ' active' : '');
+        btn.textContent = o;
+        btn.onclick = () => {
+          const sel = document.getElementById('originFilter');
+          sel.value = sel.value === o ? 'all' : o;
+          renderOriginChips(origins);
+          renderList(document.getElementById('searchInput').value);
+        };
+        chipsEl.appendChild(btn);
+      });
+    }
+
     function renderList(filter = '') {
       const list = document.getElementById('recipeList');
       list.innerHTML = '';
       const q = filter.replace(/\[\[|\]\]/g, '').trim().toLowerCase();
+      const originQuery = (document.getElementById('originSearchInput')?.value || '').trim().toLowerCase();
       const originFilter = (document.getElementById('originFilter')?.value || 'all');
 
       const filtered = recipes.filter((r) => {
         const origin = inferOrigin(r);
         if (originFilter !== 'all' && origin !== originFilter) return false;
+        if (originQuery && !origin.toLowerCase().includes(originQuery)) return false;
         if (!q) return true;
         return (
           r.title.toLowerCase().includes(q) ||
@@ -3109,7 +3176,14 @@
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => renderList(e.target.value));
-    document.getElementById('originFilter').addEventListener('change', () => renderList(document.getElementById('searchInput').value));
+    document.getElementById('originSearchInput').addEventListener('input', () => {
+      populateOriginControls();
+      renderList(document.getElementById('searchInput').value);
+    });
+    document.getElementById('originFilter').addEventListener('change', () => {
+      populateOriginControls();
+      renderList(document.getElementById('searchInput').value);
+    });
     document.getElementById('editorOriginSelect').addEventListener('change', (e) => {
       const customEl = document.getElementById('editorOriginCustom');
       customEl.style.display = e.target.value === '__custom__' ? 'inline-block' : 'none';
@@ -3224,7 +3298,7 @@
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 7,
+        schemaVersion: 9,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
@@ -3263,7 +3337,10 @@
         }
         await replaceAllRecipesInDB(incoming);
         recipes = await getAllRecipes();
-        if (parsed.location) {
+        // Preserve this device's local sourcing location instead of adopting the exporter's location.
+        // Only fall back to the imported location if the user has no saved local location yet.
+        const existingLocalLoc = (localStorage.getItem('squared_away_loc') || document.getElementById('locationInput').value || '').trim();
+        if (!existingLocalLoc && parsed.location) {
           document.getElementById('locationInput').value = parsed.location;
           localStorage.setItem('squared_away_loc', parsed.location);
         }
@@ -3277,7 +3354,8 @@
           drawSpiral();
         }
         selectRecipe(recipes[0].id);
-        setStatus(`Populated local wiki from ${file.name} (${recipes.length} recipes).`);
+        const activeLoc = document.getElementById('locationInput').value.trim() || 'your area';
+        setStatus(`Populated local wiki from ${file.name} (${recipes.length} recipes). Ingredient locator kept anchored to ${activeLoc}.`);
       } catch (err) {
         alert('ZIP import failed: ' + err.message);
       } finally {

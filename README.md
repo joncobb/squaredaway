@@ -7,7 +7,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 - `bg-kitchen.png` — Cozy dark-mode bakery & kitchen food wallpaper pattern.
 - `hands-apple.png` — Top-bar graphic of hands holding a fresh red apple.
 - `manifest.json` — PWA install metadata.
-- `sw.js` — Offline service worker (`squared-away-v8`).
+- `sw.js` — Offline service worker (`squared-away-v10`).
 
 ## Quick Start
 1. Unzip the `squared-away` folder.
@@ -32,3 +32,9 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 ## Dish Origin Categories
 - The sidebar groups all recipes by **origin category** (Baking & Classics, American, Chinese, Indian, Mexican, German, Italian, French, Russian, Polish, Swedish, plus any custom origins you add).
 - Use the **Origin dropdown** in the sidebar to filter, or pick/add an origin category in the **Wiki Editor** when creating or editing a card.
+
+## Local Ingredient Locator on Import
+- Importing a `.zip` database from someone else **preserves your own saved city, state, ZIP, or GPS coordinates** so ingredient sourcing links always search locally to your device rather than the exporter's location.
+
+## Search by Dish Origin
+- Use the **Search by origin** box in the sidebar to type any cuisine/origin (including custom imported ones), tap the quick-filter chips, or pick from the dropdown.
