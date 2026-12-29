@@ -1,0 +1,18 @@
+{
+  "name": "squared away — a Fibonacci guide to cooking",
+  "short_name": "squared away",
+  "description": "Local-first dark-mode architectural grid-flow recipe wiki drawn on HTML5 Canvas with .zip database portability and local ingredient links.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#141916",
+  "theme_color": "#2f6b3c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./hands-apple.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

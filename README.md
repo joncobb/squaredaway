@@ -1,0 +1,27 @@
+# squared away — a Fibonacci guide to cooking
+
+A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe cards on HTML5 `<canvas>`, paired with a full written recipe below every diagram.
+
+## What's Included
+- `index.html` — Dark-mode Canvas Fibonacci grid wiki with spelled-out recipes below the diagram, IndexedDB persistence, `.zip` database export/import, and local ingredient sourcing links.
+- `bg-kitchen.png` — Cozy dark-mode bakery & kitchen food wallpaper pattern.
+- `hands-apple.png` — Top-bar graphic of hands holding a fresh red apple.
+- `manifest.json` — PWA install metadata.
+- `sw.js` — Offline service worker (`squared-away-v6`).
+
+## Quick Start
+1. Unzip the `squared-away` folder.
+2. Open `index.html` directly, or serve the folder locally (`python3 -m http.server 8080`) to enable offline PWA installation on phones and tablets.
+
+## Included Cuisines (23 Recipes)
+- **Baking & Classics:** Espresso Brownies, Classic Chocolate Chip Cookies, Banana Bread
+- **American:** Classic Cheeseburger, Baked Mac and Cheese
+- **Chinese:** Kung Pao Chicken, Classic Fried Rice
+- **Indian:** Butter Chicken, Chana Masala
+- **Mexican:** Carne Asada Tacos, Classic Guacamole
+- **German:** Classic Schnitzel, Warm German Potato Salad
+- **Italian:** Spaghetti alla Carbonara, Margherita Pizza
+- **French:** Boeuf Bourguignon, French Onion Soup
+- **Russian:** Beef Stroganoff, Classic Beet Borscht
+- **Polish:** Potato & Cheese Pierogi, Polish Hunter's Stew (Bigos)
+- **Swedish:** Swedish Meatballs (Köttbullar), Gravlax Dill Sauce & Crisp Toast
