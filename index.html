@@ -57,52 +57,21 @@
       flex-wrap: wrap;
       backdrop-filter: blur(6px);
     }
-    .header-graphics {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
-    }
-    #spiralCanvas {
-      width: 68px;
-      height: 43px;
-      flex-shrink: 0;
-    }
-    .apple-badge {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-    }
-    .brand p {
-      margin: 0.1rem 0 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .header-actions {
-      margin-left: auto;
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .header-graphics { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+    #spiralCanvas { width: 68px; height: 43px; flex-shrink: 0; }
+    .apple-badge { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
+    .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--accent); }
+    .brand p { margin: 0.1rem 0 0; font-size: 0.84rem; color: var(--muted); }
+    .header-actions { margin-left: auto; display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
     main {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 1.25rem;
       display: grid;
-      grid-template-columns: 265px 1fr;
+      grid-template-columns: 280px 1fr;
       gap: 1.25rem;
     }
-    @media (max-width: 820px) {
-      main { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -111,54 +80,18 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(6px);
     }
-    .search-box, .loc-input {
-      padding: 0.48rem 0.68rem;
+    .search-box, .filter-select, .loc-input {
+      padding: 0.46rem 0.65rem;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       background: var(--surface-alt);
       color: var(--ink);
     }
-    .search-box::placeholder, .loc-input::placeholder {
-      color: var(--muted);
-    }
-    .search-box { width: 100%; margin-bottom: 0.55rem; }
-    .diet-filter {
-      width: 100%;
-      padding: 0.45rem 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      background: var(--surface-alt);
-      color: var(--ink);
-      margin-bottom: 0.6rem;
-    }
-    .diet-badge {
-      font-size: 0.72rem;
-      padding: 0.16rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(82, 183, 104, 0.18);
-      border: 1px solid var(--accent);
-      color: var(--ink);
-      font-weight: 600;
-      text-transform: capitalize;
-    }
-    .origin-filter {
-      width: 100%;
-      padding: 0.45rem 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      background: var(--surface-alt);
-      color: var(--ink);
-      margin-bottom: 0.75rem;
-    }
-    .origin-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-bottom: 0.7rem;
-    }
+    .search-box::placeholder, .filter-select::placeholder, .loc-input::placeholder { color: var(--muted); }
+    .search-box, .filter-select { width: 100%; margin-bottom: 0.55rem; }
+    .loc-input { width: 165px; }
+    .origin-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
     .origin-chip {
       font-size: 0.72rem;
       padding: 0.2rem 0.5rem;
@@ -168,15 +101,17 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .origin-chip:hover {
-      border-color: var(--accent);
-      color: var(--ink);
-    }
-    .origin-chip.active {
-      background: var(--accent-strong);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
+    .origin-chip:hover { border-color: var(--accent); color: var(--ink); }
+    .origin-chip.active { background: var(--accent-strong); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .recipe-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-height: 62vh;
+      overflow-y: auto;
     }
     .group-header {
       font-size: 0.72rem;
@@ -184,88 +119,38 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
-      padding: 0.55rem 0.4rem 0.2rem;
+      padding: 0.5rem 0.35rem 0.2rem;
       margin-top: 0.25rem;
       border-bottom: 1px solid var(--border);
-    }
-    .origin-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-      margin-bottom: 0.6rem;
-      padding: 0.55rem 0.7rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.84rem;
-    }
-    .origin-row label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--muted);
-    }
-    .origin-row select, .origin-row input {
-      padding: 0.32rem 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.84rem;
-    }
-    .loc-input { width: 165px; }
-    .recipe-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
     }
     .recipe-list button {
       width: 100%;
       text-align: left;
-      padding: 0.55rem 0.7rem;
+      padding: 0.48rem 0.65rem;
       border: 1px solid transparent;
       border-radius: 8px;
       background: transparent;
       color: var(--ink);
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
     }
     .recipe-list button:hover { background: var(--accent-soft); }
-    .recipe-list button.active {
-      background: var(--accent-strong);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-      margin-bottom: 0.85rem;
-    }
+    .recipe-list button.active { background: var(--accent-strong); border-color: var(--accent); color: #fff; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.75rem; }
     .calorie-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
       align-items: center;
       padding: 0.65rem 0.8rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
-    .calorie-bar label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--muted);
-    }
+    .calorie-bar label { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); }
     .calorie-bar input {
       width: 82px;
       padding: 0.32rem 0.5rem;
@@ -273,54 +158,36 @@
       border-radius: 7px;
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
-    .calorie-readout {
-      margin-left: auto;
-      font-weight: 600;
-      color: var(--accent);
-    }
+    .calorie-readout { margin-left: auto; font-weight: 600; color: var(--accent); }
     button.btn, select.btn {
       padding: 0.45rem 0.75rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--ink);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
-    button.btn:hover, select.btn:hover {
-      border-color: var(--accent);
-    }
-    button.btn.primary {
-      background: var(--accent-strong);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.85rem;
-    }
-    .tag {
-      font-size: 0.78rem;
-      padding: 0.2rem 0.58rem;
-      background: var(--accent-soft);
-      color: var(--accent);
+    button.btn:hover, select.btn:hover { border-color: var(--accent); }
+    button.btn.primary { background: var(--accent-strong); border-color: var(--accent); color: #fff; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.75rem; }
+    .tag, .diet-badge {
+      font-size: 0.75rem;
+      padding: 0.18rem 0.55rem;
       border-radius: 999px;
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.06);
     }
+    .tag { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(255,255,255,0.06); }
+    .diet-badge { background: rgba(82, 183, 104, 0.2); border: 1px solid var(--accent); color: var(--ink); font-weight: 600; text-transform: capitalize; }
     .canvas-wrap {
+      position: relative;
       overflow-x: auto;
       background: #141916;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.6rem;
-    }
-    .canvas-wrap {
-      position: relative;
       cursor: zoom-in;
     }
     .zoom-hint {
@@ -329,19 +196,13 @@
       right: 12px;
       font-size: 0.72rem;
       color: var(--muted);
-      background: rgba(20, 25, 22, 0.85);
+      background: rgba(20, 25, 22, 0.88);
       padding: 2px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
       pointer-events: none;
-      letter-spacing: 0.02em;
     }
-    canvas#recipeCanvas {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 0 auto;
-    }
+    canvas#recipeCanvas { display: block; max-width: 100%; height: auto; margin: 0 auto; }
     .zoom-modal {
       display: none;
       position: fixed;
@@ -354,18 +215,13 @@
       justify-content: center;
       cursor: zoom-out;
     }
-    .zoom-modal.open {
-      display: flex;
-    }
+    .zoom-modal.open { display: flex; }
     .zoom-modal img {
       max-width: none;
       max-height: none;
-      width: auto;
-      height: auto;
       min-width: 92vw;
       border: 2px solid var(--accent);
       border-radius: 10px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
       background: #141916;
     }
     .zoom-close-hint {
@@ -381,118 +237,38 @@
       pointer-events: none;
     }
     .written-recipe {
-      margin-top: 1.1rem;
+      margin-top: 1rem;
       padding: 1rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
     }
-    .written-recipe h2 {
-      margin: 0 0 0.65rem;
-      font-size: 1.05rem;
-      color: var(--accent);
-    }
-    .written-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 1.1rem;
-    }
-    @media (max-width: 720px) {
-      .written-grid { grid-template-columns: 1fr; }
-    }
-    .written-recipe h3 {
-      margin: 0 0 0.4rem;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    .written-recipe ul, .written-recipe ol {
-      margin: 0;
-      padding-left: 1.25rem;
-    }
-    .written-recipe li {
-      margin-bottom: 0.35rem;
-      font-size: 0.92rem;
-    }
-    .sources-panel {
-      margin-top: 1.1rem;
-      border-top: 1px solid var(--border);
-      padding-top: 0.9rem;
-    }
-    .sources-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-    .sources-head h2 {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--accent);
-    }
-    .ingredient-sources {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 0.55rem;
-    }
-    .source-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.6rem 0.7rem;
-      background: var(--surface-alt);
-      font-size: 0.84rem;
-    }
-    .source-card .ing-name {
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-    }
-    .source-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
+    .written-recipe h2 { margin: 0 0 0.65rem; font-size: 1.05rem; color: var(--accent); }
+    .written-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.1rem; }
+    @media (max-width: 720px) { .written-grid { grid-template-columns: 1fr; } }
+    .written-recipe h3 { margin: 0 0 0.4rem; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .written-recipe ul, .written-recipe ol { margin: 0; padding-left: 1.25rem; }
+    .written-recipe li { margin-bottom: 0.35rem; font-size: 0.92rem; }
+    .sources-panel { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+    .sources-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+    .sources-head h2 { margin: 0; font-size: 1rem; color: var(--accent); }
+    .ingredient-sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.55rem; }
+    .source-card { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.7rem; background: var(--surface-alt); font-size: 0.84rem; }
+    .source-card .ing-name { font-weight: 600; margin-bottom: 0.35rem; }
+    .source-links { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .source-links a {
       text-decoration: none;
       font-size: 0.76rem;
-      padding: 0.22rem 0.5rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--accent);
       font-weight: 500;
     }
-    .source-links a:hover {
-      background: var(--accent-soft);
-    }
-    .status-toast {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.55rem;
-    }
-    details.builder {
-      margin-top: 1rem;
-    }
-    textarea.json-editor {
-      width: 100%;
-      min-height: 190px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      padding: 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin: 0.5rem 0;
-      background: #101412;
-      color: #e4ede6;
-    }
-    .editor-tabs {
-      display: flex;
-      gap: 0.4rem;
-      margin: 0.65rem 0;
-      flex-wrap: wrap;
-    }
+    .status-toast { font-size: 0.8rem; color: var(--muted); margin-top: 0.55rem; }
+    details.builder { margin-top: 1rem; }
+    .editor-tabs { display: flex; gap: 0.4rem; margin: 0.65rem 0; flex-wrap: wrap; }
     .editor-tab {
       padding: 0.35rem 0.7rem;
       border-radius: 7px;
@@ -502,25 +278,9 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
-    .editor-tab.active {
-      background: var(--accent-strong);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.6rem;
-      margin-bottom: 0.65rem;
-    }
-    .field-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .editor-tab.active { background: var(--accent-strong); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.6rem; margin-bottom: 0.65rem; }
+    .field-box { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
     .field-box input, .field-box select, .field-box textarea {
       width: 100%;
       padding: 0.45rem 0.55rem;
@@ -542,73 +302,30 @@
       margin-bottom: 0.65rem;
       font-size: 0.8rem;
     }
-    .diet-checks label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      color: var(--ink);
-      cursor: pointer;
-      text-transform: capitalize;
-    }
-    .ing-editor-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 0.65rem;
-    }
-    .step-editor-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      margin-bottom: 0.65rem;
-    }
-    .step-row {
-      display: grid;
-      grid-template-columns: 112px 92px 92px 1fr auto;
-      gap: 0.4rem;
-      align-items: center;
-    }
-    .step-row input, .step-row select {
-      width: 100%;
-      padding: 0.4rem 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.84rem;
-    }
-    .step-col-head {
-      display: grid;
-      grid-template-columns: 112px 92px 92px 1fr auto;
-      gap: 0.4rem;
-      font-size: 0.72rem;
-      color: var(--muted);
-      padding: 0 0.15rem;
-      margin-bottom: 0.25rem;
-    }
+    .diet-checks label { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink); cursor: pointer; text-transform: capitalize; }
+    .ing-editor-list, .step-editor-list { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.65rem; }
+    .ing-row { display: grid; grid-template-columns: 84px 1fr 150px auto; gap: 0.4rem; align-items: center; }
+    .step-row { display: grid; grid-template-columns: 118px 88px 88px 1fr auto; gap: 0.4rem; align-items: center; }
+    .step-col-head { display: grid; grid-template-columns: 118px 88px 88px 1fr auto; gap: 0.4rem; font-size: 0.72rem; color: var(--muted); margin-bottom: 0.2rem; }
     @media (max-width: 680px) {
-      .step-row { grid-template-columns: 1fr 1fr; }
+      .ing-row, .step-row { grid-template-columns: 1fr 1fr; }
       .step-col-head { display: none; }
     }
-    .ing-row {
-      display: grid;
-      grid-template-columns: 84px 1fr 150px auto;
-      gap: 0.4rem;
-      align-items: center;
-    }
-    @media (max-width: 680px) {
-      .ing-row { grid-template-columns: 1fr 1fr; }
-    }
-    .editor-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-      margin-top: 0.5rem;
+    .editor-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+    textarea.json-editor {
+      width: 100%;
+      min-height: 200px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      padding: 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #101412;
+      color: #e4ede6;
     }
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      header, aside, .toolbar, .tags, .sources-panel, details.builder, .zoom-hint, .zoom-modal { display: none !important; }
+      header, aside, .toolbar, .calorie-bar, .tags, .sources-panel, details.builder, .zoom-hint, .zoom-modal { display: none !important; }
       main { display: block; padding: 0; }
       .panel, .canvas-wrap, .written-recipe { border: none; padding: 0; background: #fff !important; color: #000 !important; box-shadow: none; }
     }
@@ -625,14 +342,14 @@
       <p>a Fibonacci guide to cooking &mdash; dark-mode grid wiki &amp; portable .zip DB</p>
     </div>
     <div class="header-actions">
-      <input type="text" id="locationInput" class="loc-input" value="Douglasville, GA" aria-label="Local sourcing location" placeholder="City, State or ZIP" />
+      <input type="text" id="locationInput" class="loc-input" value="Hiram, GA" aria-label="Local sourcing location" placeholder="City, State or ZIP" />
       <select id="themeSelect" class="btn" aria-label="Theme">
         <option value="dark-green">Dark Forest</option>
         <option value="dark-blueprint">Dark Blueprint</option>
         <option value="dark-purple">Dark Plum</option>
         <option value="dark-charcoal">Dark Charcoal</option>
       </select>
-      <button class="btn primary" id="exportZipBtn">Export DB (.zip)</button>
+      <button class="btn primary" id="exportZipBtn" type="button">Export DB (.zip)</button>
       <label class="btn" style="display:inline-flex;align-items:center;">
         Import DB (.zip)
         <input type="file" id="importZipInput" accept=".zip" hidden />
@@ -643,12 +360,12 @@
   <main>
     <aside class="panel">
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
-      <input type="search" id="originSearchInput" class="origin-filter" placeholder="Search by origin (e.g. Italian, Polish)..." aria-label="Search by origin of dish" />
-      <div id="originChips" class="origin-chips" aria-label="Quick origin filters"></div>
-      <select id="originFilter" class="origin-filter" aria-label="Filter by origin">
+      <input type="search" id="originSearchInput" class="filter-select" placeholder="Search by origin (e.g. Italian)..." aria-label="Search by origin" />
+      <div id="originChips" class="origin-chips"></div>
+      <select id="originFilter" class="filter-select" aria-label="Filter by origin">
         <option value="all">All Origins</option>
       </select>
-      <select id="dietFilter" class="diet-filter" aria-label="Filter by diet">
+      <select id="dietFilter" class="filter-select" aria-label="Filter by diet">
         <option value="all">All Diets</option>
         <option value="vegan">Vegan</option>
         <option value="vegetarian">Vegetarian (Any)</option>
@@ -666,7 +383,7 @@
       </select>
       <ul class="recipe-list" id="recipeList"></ul>
       <div style="margin-top:0.85rem; display:flex; gap:0.4rem; flex-wrap:wrap;">
-        <button class="btn primary" id="newRecipeBtn" style="flex:1;">+ New Card</button>
+        <button class="btn primary" id="newRecipeBtn" type="button" style="flex:1;">+ New Card</button>
         <button class="btn" id="restoreDbBtn" type="button" title="Reload all 103 built-in recipes">Restore DB</button>
       </div>
     </aside>
@@ -679,14 +396,15 @@
           <option value="1" selected>1&times;</option>
           <option value="2">2&times;</option>
         </select>
-        <button class="btn" id="editCardBtn">Edit Card</button>
-        <button class="btn" id="downloadPngBtn">Download PNG</button>
-        <button class="btn" id="printBtn">Print</button>
-        <button class="btn" id="deleteBtn">Delete</button>
+        <button class="btn" id="editCardBtn" type="button">Edit Card</button>
+        <button class="btn" id="downloadPngBtn" type="button">Download PNG</button>
+        <button class="btn" id="printBtn" type="button">Print</button>
+        <button class="btn" id="deleteBtn" type="button">Delete</button>
       </div>
+
       <div class="tags" id="tagBar"></div>
 
-      <div class="calorie-bar" id="calorieBar">
+      <div class="calorie-bar">
         <label>Meal goal (kcal)
           <input type="number" id="calorieGoalInput" min="100" max="2500" step="25" value="650" />
         </label>
@@ -708,17 +426,17 @@
         <div class="sources-head">
           <h2>Best Local Ingredient Sources</h2>
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button class="btn" id="useGpsBtn">Use GPS</button>
-            <button class="btn" id="openAllMapsBtn">Open Recipe Groceries in Maps</button>
+            <button class="btn" id="useGpsBtn" type="button">Use GPS</button>
+            <button class="btn" id="openAllMapsBtn" type="button">Open Recipe Groceries in Maps</button>
           </div>
         </div>
         <div id="ingredientSources" class="ingredient-sources"></div>
-        <div id="statusToast" class="status-toast">Ready. Export DB (.zip) bundles database.json + meta.json for another instance.</div>
+        <div id="statusToast" class="status-toast">Ready.</div>
       </div>
 
-      <details class="builder">
-        <summary style="cursor:pointer; font-weight:600; color:var(--accent);">Edit / Add Recipe (Form &amp; JSON Wiki Editor)</summary>
-        <div class="editor-tabs" role="tablist">
+      <details class="builder" id="editorDetails">
+        <summary style="cursor:pointer; font-weight:600; color:var(--accent);">Edit / Add Recipe (Guided Form &amp; JSON Wiki Editor)</summary>
+        <div class="editor-tabs">
           <button type="button" class="editor-tab active" id="tabFormBtn">Guided Form</button>
           <button type="button" class="editor-tab" id="tabJsonBtn">Raw JSON</button>
         </div>
@@ -736,20 +454,7 @@
             <div class="field-box">
               <span>Origin Category</span>
               <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
-                <select id="edOriginSelect" style="flex:1; min-width:140px;">
-                  <option value="Baking & Classics">Baking & Classics</option>
-                  <option value="American">American</option>
-                  <option value="Chinese">Chinese</option>
-                  <option value="Indian">Indian</option>
-                  <option value="Mexican">Mexican</option>
-                  <option value="German">German</option>
-                  <option value="Italian">Italian</option>
-                  <option value="French">French</option>
-                  <option value="Russian">Russian</option>
-                  <option value="Polish">Polish</option>
-                  <option value="Swedish">Swedish</option>
-                  <option value="__custom__">+ Custom origin...</option>
-                </select>
+                <select id="edOriginSelect" style="flex:1; min-width:140px;"></select>
                 <input type="text" id="edOriginCustom" placeholder="New origin..." style="display:none; flex:1; min-width:130px;" />
               </div>
             </div>
@@ -775,24 +480,22 @@
           <div class="form-grid-2">
             <div class="field-box">
               <span>Prep Steps (one per line)</span>
-              <textarea id="edPrep" rows="3" placeholder="Preheat oven to 375°F&#10;Line pan with parchment"></textarea>
+              <textarea id="edPrep" rows="3"></textarea>
             </div>
             <div class="field-box">
               <span>Directions (one step per line)</span>
-              <textarea id="edDirections" rows="4" placeholder="Mix ingredients.&#10;Bake until golden."></textarea>
+              <textarea id="edDirections" rows="4"></textarea>
             </div>
           </div>
 
           <div class="field-box">
             <span>Ingredients (Qty, Unit &amp; Description, Local Search Term)</span>
             <div id="edIngredientsList" class="ing-editor-list"></div>
-            <div>
-              <button type="button" class="btn" id="addIngRowBtn">+ Add Ingredient</button>
-            </div>
+            <div><button type="button" class="btn" id="addIngRowBtn">+ Add Ingredient</button></div>
           </div>
 
           <div class="field-box" style="margin-top:0.75rem;">
-            <span>Fibonacci Canvas Blocks (Column, Start Row, Row Span, Block Label &mdash; use <code>\n</code> for line breaks)</span>
+            <span>Fibonacci Canvas Blocks (use <code>\n</code> for line breaks)</span>
             <div class="step-col-head">
               <span>Column (0&ndash;4)</span>
               <span>Start row</span>
@@ -835,6 +538,18 @@
       'dark-purple': { line: '#b78ae6', bg: '#181220', cellBg: '#221a2d', text: '#f2ecf8' },
       'dark-charcoal': { line: '#c4cac6', bg: '#151515', cellBg: '#1f1f1f', text: '#f0f0f0' }
     };
+
+    const KNOWN_ORIGINS = [
+      'Baking & Classics', 'American', 'Chinese', 'Indian', 'Mexican',
+      'German', 'Italian', 'French', 'Russian', 'Polish', 'Swedish',
+      'Mediterranean', 'Japanese'
+    ];
+
+    const DIET_OPTIONS = [
+      'vegan', 'vegetarian', 'lacto-ovo-vegetarian', 'lacto-vegetarian',
+      'pescatarian', 'omnivore', 'carnivore', 'flexitarian',
+      'high-protein', 'low-carb', 'keto', 'gluten-free', 'whole-food', 'raw-vegan'
+    ];
 
     const SEED_RECIPES = [
       {
@@ -8251,7 +7966,7 @@
       }
     ];
 
-    // Minimal pure-JS ZIP writer & reader
+    // Pure-JS ZIP writer/reader
     const CRC_TABLE = (() => {
       const tbl = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -8264,77 +7979,41 @@
 
     function crc32(bytes) {
       let c = 0xFFFFFFFF;
-      for (let i = 0; i < bytes.length; i++) {
-        c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
-      }
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
       return (c ^ 0xFFFFFFFF) >>> 0;
     }
 
     function buildZip(entries) {
       const enc = new TextEncoder();
-      const localParts = [];
-      const centralParts = [];
+      const localParts = [], centralParts = [];
       let offset = 0;
-
       for (const entry of entries) {
         const nameBytes = enc.encode(entry.name);
         const dataBytes = enc.encode(entry.content);
         const crc = crc32(dataBytes);
-
         const lh = new Uint8Array(30 + nameBytes.length);
         const lv = new DataView(lh.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0x21, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, dataBytes.length, true);
-        lv.setUint32(22, dataBytes.length, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        lh.set(nameBytes, 30);
-
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+        lv.setUint16(12, 0x21, true); lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true); lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true); lh.set(nameBytes, 30);
         localParts.push(lh, dataBytes);
 
         const ch = new Uint8Array(46 + nameBytes.length);
         const cv = new DataView(ch.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0x21, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, dataBytes.length, true);
-        cv.setUint32(24, dataBytes.length, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        ch.set(nameBytes, 46);
-
-        centralParts.push(ch);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true); cv.setUint16(14, 0x21, true); cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true); cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46); centralParts.push(ch);
         offset += lh.length + dataBytes.length;
       }
-
       const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
       const eocd = new Uint8Array(22);
       const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, entries.length, true);
-      ev.setUint16(10, entries.length, true);
-      ev.setUint32(12, centralSize, true);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true); ev.setUint32(12, centralSize, true);
       ev.setUint32(16, offset, true);
-      ev.setUint16(20, 0, true);
-
       return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
     }
 
@@ -8343,19 +8022,13 @@
       const view = new DataView(buf.buffer);
       const dec = new TextDecoder();
       const files = {};
-
       let eocdPos = -1;
       for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
-        if (view.getUint32(i, true) === 0x06054b50) {
-          eocdPos = i;
-          break;
-        }
+        if (view.getUint32(i, true) === 0x06054b50) { eocdPos = i; break; }
       }
       if (eocdPos === -1) throw new Error('Not a valid ZIP archive.');
-
       const entryCount = view.getUint16(eocdPos + 10, true);
       let cdOffset = view.getUint32(eocdPos + 16, true);
-
       for (let i = 0; i < entryCount; i++) {
         if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
         const method = view.getUint16(cdOffset + 10, true);
@@ -8364,203 +8037,165 @@
         const extraLen = view.getUint16(cdOffset + 30, true);
         const commentLen = view.getUint16(cdOffset + 32, true);
         const localOffset = view.getUint32(cdOffset + 42, true);
-
         const name = dec.decode(buf.slice(cdOffset + 46, cdOffset + 46 + nameLen));
         const localNameLen = view.getUint16(localOffset + 26, true);
         const localExtraLen = view.getUint16(localOffset + 28, true);
         const dataStart = localOffset + 30 + localNameLen + localExtraLen;
         const slice = buf.slice(dataStart, dataStart + compSize);
-
-        if (method === 0) {
-          files[name] = dec.decode(slice);
-        } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+        if (method === 0) files[name] = dec.decode(slice);
+        else if (method === 8 && typeof DecompressionStream !== 'undefined') {
           const ds = new DecompressionStream('raw');
-          const writer = ds.writable.getWriter();
-          writer.write(slice);
-          writer.close();
+          const w = ds.writable.getWriter(); w.write(slice); w.close();
           files[name] = await new Response(ds.readable).text();
-        } else {
-          throw new Error(`Unsupported ZIP compression method (${method}) in ${name}.`);
-        }
-
+        } else throw new Error(`Unsupported ZIP compression (${method}) in ${name}.`);
         cdOffset += 46 + nameLen + extraLen + commentLen;
       }
-
       return files;
     }
 
+    // Storage (IndexedDB with automatic in-memory fallback)
     const DB_NAME = 'SquaredAwayWikiDB';
     const STORE = 'recipes';
-    let db;
+    let db = null;
     let recipes = [];
     let activeId = null;
+    let goalScale = null;
 
     function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE)) {
-            database.createObjectStore(STORE, { keyPath: 'id' });
-          }
-        };
-        req.onsuccess = (e) => resolve(e.target.result);
-        req.onerror = (e) => reject(e.target.error);
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: 'id' });
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
       });
     }
 
     function getAllRecipes() {
+      if (!db) return Promise.resolve([...recipes]);
       return new Promise((resolve) => {
-        const tx = db.transaction(STORE, 'readonly');
-        const req = tx.objectStore(STORE).getAll();
-        req.onsuccess = () => resolve(req.result || []);
+        try {
+          const tx = db.transaction(STORE, 'readonly');
+          const req = tx.objectStore(STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch { resolve([]); }
       });
     }
 
-    function saveRecipeToDB(recipe) {
+    function saveRecipeToDB(r) {
+      if (!db) return Promise.resolve();
       return new Promise((resolve) => {
-        const tx = db.transaction(STORE, 'readwrite');
-        tx.objectStore(STORE).put(recipe);
-        tx.oncomplete = () => resolve();
+        try {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(r);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch { resolve(); }
       });
     }
 
     function replaceAllRecipesInDB(list) {
+      if (!db) { recipes = [...list]; return Promise.resolve(); }
       return new Promise((resolve) => {
-        const tx = db.transaction(STORE, 'readwrite');
-        const store = tx.objectStore(STORE);
-        store.clear();
-        for (const r of list) {
-          if (r && r.id && r.title) store.put(r);
-        }
-        tx.oncomplete = () => resolve();
+        try {
+          const tx = db.transaction(STORE, 'readwrite');
+          const store = tx.objectStore(STORE);
+          store.clear();
+          for (const r of list) if (r && r.id && r.title) store.put(r);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch { resolve(); }
       });
     }
 
     function deleteRecipeFromDB(id) {
+      if (!db) return Promise.resolve();
       return new Promise((resolve) => {
-        const tx = db.transaction(STORE, 'readwrite');
-        tx.objectStore(STORE).delete(id);
-        tx.oncomplete = () => resolve();
+        try {
+          const tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch { resolve(); }
       });
     }
 
-    function setStatus(msg) {
-      document.getElementById('statusToast').textContent = msg;
+    function setStatus(msg) { document.getElementById('statusToast').textContent = msg; }
+    function currentTheme() { return THEMES[document.documentElement.getAttribute('data-theme') || 'dark-green'] || THEMES['dark-green']; }
+    function formatQty(v) { return Number.isInteger(v) ? String(v) : Number(v.toFixed(2)).toString(); }
+    function getEffectiveScale() { return goalScale !== null ? goalScale : parseFloat(document.getElementById('scaleSelect').value || '1'); }
+
+    function inferOrigin(r) {
+      if (r.origin && r.origin.trim()) return r.origin.trim();
+      const tags = (r.tags || []).map((t) => String(t).toLowerCase());
+      for (const o of KNOWN_ORIGINS) if (tags.includes(o.toLowerCase())) return o;
+      if (tags.includes('baking') || tags.includes('cookies') || tags.includes('quick-bread')) return 'Baking & Classics';
+      return 'Other';
     }
 
-    let goalScale = null;
-
-    function getEffectiveScale(recipe) {
-      if (goalScale !== null) return goalScale;
-      return parseFloat(document.getElementById('scaleSelect').value || '1');
+    function drawSpiral() {
+      const c = document.getElementById('spiralCanvas');
+      const ctx = c.getContext('2d');
+      const t = currentTheme();
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = t.line; ctx.lineWidth = 2.5;
+      ctx.strokeRect(4, 4, 128, 78);
+      ctx.beginPath(); ctx.moveTo(84, 4); ctx.lineTo(84, 82); ctx.moveTo(84, 52); ctx.lineTo(132, 52); ctx.stroke();
+      ctx.beginPath(); ctx.arc(84, 82, 78, Math.PI, Math.PI * 1.5); ctx.arc(84, 52, 48, Math.PI * 1.5, Math.PI * 2); ctx.arc(102, 52, 30, 0, Math.PI * 0.5); ctx.stroke();
     }
 
     function updateCalorieUI(recipe) {
       if (!recipe) return;
       const goal = Math.max(50, parseFloat(document.getElementById('calorieGoalInput').value) || 650);
       const perServ = Math.max(10, parseFloat(document.getElementById('kcalPerServingInput').value) || recipe.kcalPerServing || 350);
-      const scale = getEffectiveScale(recipe);
-      const baseServ = recipe.defaultServings || 4;
-      const servings = +(baseServ * scale).toFixed(2);
+      const scale = getEffectiveScale();
+      const servings = +((recipe.defaultServings || 4) * scale).toFixed(2);
       const totalKcal = Math.round(perServ * servings);
       const delta = totalKcal - goal;
       const deltaLabel = delta === 0 ? 'on target' : (delta > 0 ? `+${delta} over` : `${delta} under`);
-      document.getElementById('calorieReadout').textContent =
-        `${servings} servings · ~${totalKcal} kcal total (${Math.round(perServ)}/srv · ${deltaLabel})`;
-    }
-
-    function formatQty(val) {
-      if (Number.isInteger(val)) return String(val);
-      return Number(val.toFixed(2)).toString();
-    }
-
-    function currentTheme() {
-      return THEMES[document.documentElement.getAttribute('data-theme') || 'dark-green'] || THEMES['dark-green'];
-    }
-
-    function drawSpiral() {
-      const c = document.getElementById('spiralCanvas');
-      const ctx = c.getContext('2d');
-      const theme = currentTheme();
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.strokeStyle = theme.line;
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(4, 4, 128, 78);
-      ctx.beginPath();
-      ctx.moveTo(84, 4); ctx.lineTo(84, 82);
-      ctx.moveTo(84, 52); ctx.lineTo(132, 52);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(84, 82, 78, Math.PI, Math.PI * 1.5);
-      ctx.arc(84, 52, 48, Math.PI * 1.5, Math.PI * 2);
-      ctx.arc(102, 52, 30, 0, Math.PI * 0.5);
-      ctx.stroke();
+      document.getElementById('calorieReadout').textContent = `${servings} servings · ~${totalKcal} kcal total (${Math.round(perServ)}/srv · ${deltaLabel})`;
     }
 
     function drawRecipeCard(recipe) {
       const canvas = document.getElementById('recipeCanvas');
-      const scale = getEffectiveScale(recipe);
+      const scale = getEffectiveScale();
       const theme = currentTheme();
-
-      const ingWidth = 340;
-      const colCount = 5;
-      const colW = 76;
-      const totalW = ingWidth + colCount * colW;
-      const headerRowH = 38;
-      const rowH = 44;
-      const prepRows = recipe.prep ? recipe.prep.length : 0;
-      const ingRows = recipe.ingredients.length;
-      const pad = 14;
-      const totalH = pad * 2 + prepRows * headerRowH + ingRows * rowH;
-
+      const ingWidth = 340, colCount = 5, colW = 76, totalW = ingWidth + colCount * colW;
+      const headerRowH = 38, rowH = 44, pad = 14;
+      const prepRows = (recipe.prep || []).length;
+      const ingRows = (recipe.ingredients || []).length;
+      const totalH = pad * 2 + prepRows * headerRowH + Math.max(1, ingRows) * rowH;
       const dpr = window.devicePixelRatio || 2;
-      canvas.width = totalW * dpr;
-      canvas.height = totalH * dpr;
-      canvas.style.width = totalW + 'px';
-      canvas.style.height = totalH + 'px';
-
+      canvas.width = totalW * dpr; canvas.height = totalH * dpr;
+      canvas.style.width = totalW + 'px'; canvas.style.height = totalH + 'px';
       const ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = theme.bg;
-      ctx.fillRect(0, 0, totalW, totalH);
-
-      const x0 = pad;
+      ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, totalW, totalH);
+      const x0 = pad, gridW = totalW - pad * 2, effColW = (gridW - ingWidth) / colCount;
       let y = pad;
-      const gridW = totalW - pad * 2;
-      const effColW = (gridW - ingWidth) / colCount;
 
-      ctx.strokeStyle = theme.line;
-      ctx.fillStyle = theme.text;
-      ctx.lineWidth = 2;
-
+      ctx.lineWidth = 2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       (recipe.prep || []).forEach((line) => {
-        ctx.fillStyle = theme.cellBg;
-        ctx.fillRect(x0, y, gridW, headerRowH);
-        ctx.strokeRect(x0, y, gridW, headerRowH);
-        ctx.fillStyle = theme.text;
-        ctx.font = '600 16px system-ui, -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+        ctx.fillStyle = theme.cellBg; ctx.fillRect(x0, y, gridW, headerRowH);
+        ctx.strokeStyle = theme.line; ctx.strokeRect(x0, y, gridW, headerRowH);
+        ctx.fillStyle = theme.text; ctx.font = '600 15px system-ui, sans-serif';
         ctx.fillText(line, x0 + gridW / 2, y + headerRowH / 2);
         y += headerRowH;
       });
-
       const bodyTop = y;
-
-      ctx.textAlign = 'left';
-      ctx.font = '15px system-ui, -apple-system, sans-serif';
-      recipe.ingredients.forEach((ing, i) => {
+      ctx.textAlign = 'left'; ctx.font = '14px system-ui, sans-serif';
+      (recipe.ingredients || []).forEach((ing, i) => {
         const ry = bodyTop + i * rowH;
-        ctx.fillStyle = theme.cellBg;
-        ctx.fillRect(x0, ry, ingWidth, rowH);
-        ctx.strokeStyle = theme.line;
-        ctx.strokeRect(x0, ry, ingWidth, rowH);
+        ctx.fillStyle = theme.cellBg; ctx.fillRect(x0, ry, ingWidth, rowH);
+        ctx.strokeStyle = theme.line; ctx.strokeRect(x0, ry, ingWidth, rowH);
         ctx.fillStyle = theme.text;
-        const text = `${formatQty(ing.qty * scale)} ${ing.unit}`;
-        ctx.fillText(text, x0 + 10, ry + rowH / 2);
+        ctx.fillText(`${formatQty((ing.qty || 1) * scale)} ${ing.unit || ''}`, x0 + 10, ry + rowH / 2);
       });
-
       ctx.lineWidth = 1;
       for (let c = 0; c < colCount; c++) {
         for (let r = 0; r < ingRows; r++) {
@@ -8568,205 +8203,125 @@
           ctx.strokeRect(x0 + ingWidth + c * effColW, bodyTop + r * rowH, effColW, rowH);
         }
       }
-
-      ctx.strokeStyle = theme.line;
-      ctx.lineWidth = 2;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.strokeStyle = theme.line; ctx.lineWidth = 2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       (recipe.steps || []).forEach((step) => {
-        const sx = x0 + ingWidth + step.col * effColW;
-        const sy = bodyTop + step.start * rowH;
-        const sh = step.span * rowH;
-        ctx.fillStyle = theme.cellBg;
-        ctx.fillRect(sx, sy, effColW, sh);
+        const sx = x0 + ingWidth + (step.col || 0) * effColW;
+        const sy = bodyTop + (step.start || 0) * rowH;
+        const sh = Math.max(1, step.span || 1) * rowH;
+        ctx.fillStyle = theme.cellBg; ctx.fillRect(sx, sy, effColW, sh);
         ctx.strokeRect(sx, sy, effColW, sh);
         ctx.fillStyle = theme.text;
-        ctx.font = step.col === colCount - 1 ? '600 14px system-ui, sans-serif' : '500 15px system-ui, sans-serif';
-        const lines = step.label.split('\n');
-        const lineH = 18;
-        const startY = sy + sh / 2 - ((lines.length - 1) * lineH) / 2;
+        ctx.font = step.col === colCount - 1 ? '600 13px system-ui, sans-serif' : '500 14px system-ui, sans-serif';
+        const lines = String(step.label || '').split('\n');
+        const lineH = 17, startY = sy + sh / 2 - ((lines.length - 1) * lineH) / 2;
         lines.forEach((ln, idx) => ctx.fillText(ln, sx + effColW / 2, startY + idx * lineH));
       });
     }
 
     function renderWrittenRecipe(recipe) {
-      const container = document.getElementById('writtenRecipe');
-      const scale = getEffectiveScale(recipe);
-      const ingItems = (recipe.ingredients || [])
-        .map((ing) => `<li><strong>${formatQty(ing.qty * scale)}</strong> ${ing.unit}</li>`)
-        .join('');
-
-      let stepList = recipe.directions;
-      if (!Array.isArray(stepList) || !stepList.length) {
-        const autoSteps = [];
-        (recipe.prep || []).forEach((p) => autoSteps.push(p));
-        (recipe.steps || []).forEach((s) => {
-          const slice = (recipe.ingredients || []).slice(s.start, s.start + s.span).map((i) => i.query || i.unit);
-          const action = s.label.replace(/\n/g, ' ');
-          autoSteps.push(`${action}: ${slice.join(', ')}`);
-        });
-        stepList = autoSteps;
-      }
-
-      const dirItems = stepList.map((d) => `<li>${d}</li>`).join('');
-      container.innerHTML = `
+      const scale = getEffectiveScale();
+      const ingItems = (recipe.ingredients || []).map((i) => `<li><strong>${formatQty((i.qty || 1) * scale)}</strong> ${i.unit}</li>`).join('');
+      const dirs = Array.isArray(recipe.directions) && recipe.directions.length
+        ? recipe.directions
+        : (recipe.prep || []).concat((recipe.steps || []).map((s) => String(s.label || '').replace(/\n/g, ' ')));
+      const dirItems = dirs.map((d) => `<li>${d}</li>`).join('');
+      document.getElementById('writtenRecipe').innerHTML = `
         <h2>Written Recipe &mdash; ${recipe.title} (${scale}&times;)</h2>
         <div class="written-grid">
-          <div>
-            <h3>Ingredients</h3>
-            <ul>${ingItems}</ul>
-          </div>
-          <div>
-            <h3>Instructions</h3>
-            <ol>${dirItems}</ol>
-          </div>
-        </div>
-      `;
+          <div><h3>Ingredients</h3><ul>${ingItems}</ul></div>
+          <div><h3>Instructions</h3><ol>${dirItems}</ol></div>
+        </div>`;
     }
 
     function cleanIngredientQuery(ing) {
-      if (ing.query) return ing.query;
-      return ing.unit
-        .replace(/\([^)]*\)/g, '')
-        .replace(/\b(unsalted|large|ripe|medium|fresh|packed|fine|table|melted|softened|beaten)\b/gi, '')
-        .trim();
+      return (ing.query || ing.unit || '').replace(/\([^)]*\)/g, '').trim();
     }
 
     function renderIngredientSources(recipe) {
       const container = document.getElementById('ingredientSources');
       const loc = (document.getElementById('locationInput').value || 'grocery store near me').trim();
       container.innerHTML = '';
-
       (recipe.ingredients || []).forEach((ing) => {
         const term = cleanIngredientQuery(ing);
-        const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(term + ' grocery near ' + loc)}`;
-        const instacartUrl = `https://www.instacart.com/store/s?k=${encodeURIComponent(term)}`;
-        const targetUrl = `https://www.target.com/s?searchTerm=${encodeURIComponent(term)}`;
-        const walmartUrl = `https://www.walmart.com/search?q=${encodeURIComponent(term)}`;
-
         const card = document.createElement('div');
         card.className = 'source-card';
         card.innerHTML = `
           <div class="ing-name">${ing.unit}</div>
           <div class="source-links">
-            <a href="${mapsUrl}" target="_blank" rel="noopener">Maps</a>
-            <a href="${instacartUrl}" target="_blank" rel="noopener">Instacart</a>
-            <a href="${targetUrl}" target="_blank" rel="noopener">Target</a>
-            <a href="${walmartUrl}" target="_blank" rel="noopener">Walmart</a>
-          </div>
-        `;
+            <a href="https://www.google.com/maps/search/${encodeURIComponent(term + ' grocery near ' + loc)}" target="_blank" rel="noopener">Maps</a>
+            <a href="https://www.instacart.com/store/s?k=${encodeURIComponent(term)}" target="_blank" rel="noopener">Instacart</a>
+            <a href="https://www.target.com/s?searchTerm=${encodeURIComponent(term)}" target="_blank" rel="noopener">Target</a>
+            <a href="https://www.walmart.com/search?q=${encodeURIComponent(term)}" target="_blank" rel="noopener">Walmart</a>
+          </div>`;
         container.appendChild(card);
       });
     }
 
-    const KNOWN_ORIGINS = [
-      'Baking & Classics', 'American', 'Chinese', 'Indian', 'Mexican',
-      'German', 'Italian', 'French', 'Russian', 'Polish', 'Swedish'
-    ];
-
-    function inferOrigin(r) {
-      if (r.origin && r.origin.trim()) return r.origin.trim();
-      const tags = (r.tags || []).map((t) => t.toLowerCase());
-      for (const o of KNOWN_ORIGINS) {
-        if (tags.includes(o.toLowerCase())) return o;
-      }
-      if (tags.includes('baking') || tags.includes('cookies') || tags.includes('quick-bread')) return 'Baking & Classics';
-      return 'Other';
-    }
-
     function populateOriginControls() {
       const origins = Array.from(new Set([...KNOWN_ORIGINS, ...recipes.map(inferOrigin)])).sort((a, b) => {
-        const ia = KNOWN_ORIGINS.indexOf(a);
-        const ib = KNOWN_ORIGINS.indexOf(b);
+        const ia = KNOWN_ORIGINS.indexOf(a), ib = KNOWN_ORIGINS.indexOf(b);
         if (ia !== -1 && ib !== -1) return ia - ib;
         if (ia !== -1) return -1;
         if (ib !== -1) return 1;
         return a.localeCompare(b);
       });
-
       const filterEl = document.getElementById('originFilter');
-      const prevFilter = filterEl.value || 'all';
-      filterEl.innerHTML = '<option value="all">All Origins</option>' +
-        origins.map((o) => `<option value="${o}">${o}</option>`).join('');
-      filterEl.value = origins.includes(prevFilter) || prevFilter === 'all' ? prevFilter : 'all';
+      const prev = filterEl.value || 'all';
+      filterEl.innerHTML = '<option value="all">All Origins</option>' + origins.map((o) => `<option value="${o}">${o}</option>`).join('');
+      filterEl.value = origins.includes(prev) || prev === 'all' ? prev : 'all';
+
+      const edSel = document.getElementById('edOriginSelect');
+      const prevEd = edSel.value || 'Baking & Classics';
+      edSel.innerHTML = origins.map((o) => `<option value="${o}">${o}</option>`).join('') + '<option value="__custom__">+ Custom origin...</option>';
+      edSel.value = origins.includes(prevEd) ? prevEd : origins[0];
 
       renderOriginChips(origins);
-
-      const edSel2 = document.getElementById('edOriginSelect');
-      if (edSel2) {
-        const prev2 = edSel2.value || 'Baking & Classics';
-        edSel2.innerHTML = origins.map((o) => `<option value="${o}">${o}</option>`).join('') +
-          '<option value="__custom__">+ Custom origin...</option>';
-        edSel2.value = origins.includes(prev2) ? prev2 : origins[0];
-      }
-      const editorSel = document.getElementById('editorOriginSelect');
-      const prevEd = editorSel.value || 'Baking & Classics';
-      editorSel.innerHTML = origins.map((o) => `<option value="${o}">${o}</option>`).join('') +
-        '<option value="__custom__">+ Custom origin...</option>';
-      editorSel.value = origins.includes(prevEd) ? prevEd : origins[0];
     }
 
     function renderOriginChips(origins) {
       const chipsEl = document.getElementById('originChips');
-      if (!chipsEl) return;
-      const activeOrigin = document.getElementById('originFilter')?.value || 'all';
-      const originQuery = (document.getElementById('originSearchInput')?.value || '').trim().toLowerCase();
-      const visibleOrigins = originQuery
-        ? origins.filter((o) => o.toLowerCase().includes(originQuery))
-        : origins;
-
+      const activeOrigin = document.getElementById('originFilter').value || 'all';
+      const q = (document.getElementById('originSearchInput').value || '').trim().toLowerCase();
+      const visible = q ? origins.filter((o) => o.toLowerCase().includes(q)) : origins;
       chipsEl.innerHTML = '';
-      const allBtn = document.createElement('button');
-      allBtn.type = 'button';
-      allBtn.className = 'origin-chip' + (activeOrigin === 'all' ? ' active' : '');
-      allBtn.textContent = 'All';
-      allBtn.onclick = () => {
-        document.getElementById('originFilter').value = 'all';
-        renderOriginChips(origins);
-        renderList(document.getElementById('searchInput').value);
-      };
-      chipsEl.appendChild(allBtn);
-
-      visibleOrigins.forEach((o) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'origin-chip' + (activeOrigin === o ? ' active' : '');
-        btn.textContent = o;
-        btn.onclick = () => {
+      const mkChip = (label, val) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'origin-chip' + (activeOrigin === val ? ' active' : '');
+        b.textContent = label;
+        b.onclick = () => {
           const sel = document.getElementById('originFilter');
-          sel.value = sel.value === o ? 'all' : o;
+          sel.value = sel.value === val ? 'all' : val;
           renderOriginChips(origins);
           renderList(document.getElementById('searchInput').value);
         };
-        chipsEl.appendChild(btn);
-      });
+        chipsEl.appendChild(b);
+      };
+      mkChip('All', 'all');
+      visible.forEach((o) => mkChip(o, o));
     }
 
     function renderList(filter = '') {
       const list = document.getElementById('recipeList');
       list.innerHTML = '';
       const q = filter.replace(/\[\[|\]\]/g, '').trim().toLowerCase();
-      const originQuery = (document.getElementById('originSearchInput')?.value || '').trim().toLowerCase();
-      const originFilter = (document.getElementById('originFilter')?.value || 'all');
+      const originQ = (document.getElementById('originSearchInput').value || '').trim().toLowerCase();
+      const originF = document.getElementById('originFilter').value || 'all';
+      const dietF = (document.getElementById('dietFilter').value || 'all').toLowerCase();
 
-      const dietFilter = (document.getElementById('dietFilter')?.value || 'all').toLowerCase();
       const filtered = recipes.filter((r) => {
         const origin = inferOrigin(r);
-        if (originFilter !== 'all' && origin !== originFilter) return false;
-        if (originQuery && !origin.toLowerCase().includes(originQuery)) return false;
-        if (dietFilter !== 'all') {
-          const diets = (r.diet || []).map((d) => d.toLowerCase());
-          const matchDiet = diets.includes(dietFilter) ||
-            (dietFilter === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
-          if (!matchDiet) return false;
+        if (originF !== 'all' && origin !== originF) return false;
+        if (originQ && !origin.toLowerCase().includes(originQ)) return false;
+        if (dietF !== 'all') {
+          const diets = (r.diet || []).map((d) => String(d).toLowerCase());
+          const ok = diets.includes(dietF) || (dietF === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
+          if (!ok) return false;
         }
         if (!q) return true;
-        return (
-          r.title.toLowerCase().includes(q) ||
-          origin.toLowerCase().includes(q) ||
-          (r.tags || []).some((t) => t.toLowerCase().includes(q)) ||
-          (r.ingredients || []).some((i) => i.unit.toLowerCase().includes(q))
-        );
+        return r.title.toLowerCase().includes(q) || origin.toLowerCase().includes(q) ||
+          (r.tags || []).some((t) => String(t).toLowerCase().includes(q)) ||
+          (r.ingredients || []).some((i) => String(i.unit || '').toLowerCase().includes(q));
       });
 
       const grouped = new Map();
@@ -8775,77 +8330,153 @@
         if (!grouped.has(o)) grouped.set(o, []);
         grouped.get(o).push(r);
       });
-
       const sortedOrigins = Array.from(grouped.keys()).sort((a, b) => {
-        const ia = KNOWN_ORIGINS.indexOf(a);
-        const ib = KNOWN_ORIGINS.indexOf(b);
+        const ia = KNOWN_ORIGINS.indexOf(a), ib = KNOWN_ORIGINS.indexOf(b);
         if (ia !== -1 && ib !== -1) return ia - ib;
         if (ia !== -1) return -1;
         if (ib !== -1) return 1;
         return a.localeCompare(b);
       });
-
       sortedOrigins.forEach((origin) => {
-        const header = document.createElement('li');
-        header.className = 'group-header';
-        header.textContent = origin;
-        list.appendChild(header);
-
+        const h = document.createElement('li'); h.className = 'group-header'; h.textContent = origin;
+        list.appendChild(h);
         grouped.get(origin).forEach((r) => {
           const li = document.createElement('li');
           const btn = document.createElement('button');
-          btn.textContent = r.title;
+          btn.type = 'button'; btn.textContent = r.title;
           if (r.id === activeId) btn.classList.add('active');
           btn.onclick = () => selectRecipe(r.id);
-          li.appendChild(btn);
-          list.appendChild(li);
+          li.appendChild(btn); list.appendChild(li);
         });
       });
     }
 
+    function renderDietCheckboxes(selected = []) {
+      const box = document.getElementById('edDietChecks');
+      const selSet = new Set((selected || []).map((d) => String(d).toLowerCase()));
+      box.innerHTML = '';
+      DIET_OPTIONS.forEach((d) => {
+        const lbl = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.value = d; cb.checked = selSet.has(d);
+        lbl.appendChild(cb); lbl.appendChild(document.createTextNode(d.replace(/-/g, ' ')));
+        box.appendChild(lbl);
+      });
+    }
+
+    function addIngredientRow(ing = { qty: 1, unit: '', query: '' }) {
+      const list = document.getElementById('edIngredientsList');
+      const row = document.createElement('div'); row.className = 'ing-row';
+      row.innerHTML = `
+        <input type="number" step="0.05" class="ing-qty" value="${ing.qty ?? 1}" />
+        <input type="text" class="ing-unit" value="${String(ing.unit || '').replace(/"/g, '&quot;')}" placeholder="e.g. cup chopped onion" />
+        <input type="text" class="ing-query" value="${String(ing.query || '').replace(/"/g, '&quot;')}" placeholder="Search term" />
+        <button type="button" class="btn ing-remove">✕</button>`;
+      row.querySelector('.ing-remove').onclick = () => { if (list.children.length > 1) row.remove(); };
+      list.appendChild(row);
+    }
+
+    function addStepRow(step = { col: 0, start: 0, span: 1, label: 'prep' }) {
+      const list = document.getElementById('edStepsList');
+      const row = document.createElement('div'); row.className = 'step-row';
+      const labelEsc = String(step.label || '').split('\n').join('\\n').replace(/"/g, '&quot;');
+      const colVal = Number.isInteger(step.col) ? step.col : 0;
+      row.innerHTML = `
+        <select class="step-col">
+          <option value="0" ${colVal === 0 ? 'selected' : ''}>Col 1 (prep)</option>
+          <option value="1" ${colVal === 1 ? 'selected' : ''}>Col 2 (mix)</option>
+          <option value="2" ${colVal === 2 ? 'selected' : ''}>Col 3 (combine)</option>
+          <option value="3" ${colVal === 3 ? 'selected' : ''}>Col 4 (fold/top)</option>
+          <option value="4" ${colVal === 4 ? 'selected' : ''}>Col 5 (cook/bake)</option>
+        </select>
+        <input type="number" min="0" max="50" step="1" class="step-start" value="${step.start ?? 0}" />
+        <input type="number" min="1" max="50" step="1" class="step-span" value="${step.span ?? 1}" />
+        <input type="text" class="step-label" value="${labelEsc}" placeholder="e.g. bake\\n350°F" />
+        <button type="button" class="btn step-remove">✕</button>`;
+      row.querySelector('.step-remove').onclick = () => { if (list.children.length > 1) row.remove(); };
+      list.appendChild(row);
+    }
+
+    function populateFormFromRecipe(recipe) {
+      const originVal = inferOrigin(recipe);
+      document.getElementById('edTitle').value = recipe.title || '';
+      document.getElementById('edId').value = recipe.id || '';
+      document.getElementById('edTags').value = (recipe.tags || []).join(', ');
+      document.getElementById('edKcal').value = recipe.kcalPerServing || 350;
+      document.getElementById('edServings').value = recipe.defaultServings || 4;
+      document.getElementById('edPrep').value = (recipe.prep || []).join('\n');
+      document.getElementById('edDirections').value = (recipe.directions || []).join('\n');
+
+      const sel = document.getElementById('edOriginSelect');
+      const custom = document.getElementById('edOriginCustom');
+      if (Array.from(sel.options).some((o) => o.value === originVal)) {
+        sel.value = originVal; custom.style.display = 'none'; custom.value = '';
+      } else {
+        sel.value = '__custom__'; custom.style.display = 'inline-block'; custom.value = originVal;
+      }
+      renderDietCheckboxes(recipe.diet || []);
+      const ingList = document.getElementById('edIngredientsList'); ingList.innerHTML = '';
+      const ings = (recipe.ingredients && recipe.ingredients.length) ? recipe.ingredients : [{ qty: 1, unit: '', query: '' }];
+      ings.forEach((i) => addIngredientRow(i));
+
+      const stepList = document.getElementById('edStepsList'); stepList.innerHTML = '';
+      const spanDef = Math.max(1, ings.length);
+      const stps = (Array.isArray(recipe.steps) && recipe.steps.length) ? recipe.steps : [
+        { col: 0, start: 0, span: Math.min(2, spanDef), label: 'prep' },
+        { col: 2, start: 0, span: spanDef, label: 'combine' },
+        { col: 4, start: 0, span: spanDef, label: 'cook &\nserve' }
+      ];
+      stps.forEach((s) => addStepRow(s));
+    }
+
+    function buildRecipeFromForm() {
+      const title = document.getElementById('edTitle').value.trim();
+      if (!title) throw new Error('Please enter a dish title.');
+      const rawId = document.getElementById('edId').value.trim();
+      const id = rawId || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('recipe-' + Date.now());
+      const selVal = document.getElementById('edOriginSelect').value;
+      const customVal = document.getElementById('edOriginCustom').value.trim();
+      const origin = selVal === '__custom__' ? (customVal || 'Custom') : selVal;
+      const tags = document.getElementById('edTags').value.split(',').map((t) => t.trim()).filter(Boolean);
+      const diet = Array.from(document.querySelectorAll('#edDietChecks input:checked')).map((cb) => cb.value);
+      const kcalPerServing = Math.max(10, parseFloat(document.getElementById('edKcal').value) || 350);
+      const defaultServings = Math.max(1, parseFloat(document.getElementById('edServings').value) || 4);
+      const prep = document.getElementById('edPrep').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const directions = document.getElementById('edDirections').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const ingredients = Array.from(document.querySelectorAll('#edIngredientsList .ing-row')).map((row) => ({
+        qty: Math.max(0.01, parseFloat(row.querySelector('.ing-qty').value) || 1),
+        unit: row.querySelector('.ing-unit').value.trim() || 'ingredient',
+        query: row.querySelector('.ing-query').value.trim() || row.querySelector('.ing-unit').value.trim()
+      }));
+      const steps = Array.from(document.querySelectorAll('#edStepsList .step-row')).map((row) => ({
+        col: Math.max(0, Math.min(4, parseInt(row.querySelector('.step-col').value, 10) || 0)),
+        start: Math.max(0, parseInt(row.querySelector('.step-start').value, 10) || 0),
+        span: Math.max(1, parseInt(row.querySelector('.step-span').value, 10) || 1),
+        label: String(row.querySelector('.step-label').value || 'step').split('\\n').join('\n')
+      }));
+      return { id, origin, diet, kcalPerServing, defaultServings, title, tags, prep, ingredients, steps, directions };
+    }
+
     function selectRecipe(id) {
       const found = recipes.find((r) => r.id === id) || recipes[0];
-      if (!found) return;
+      if (!found) return showEmptyState();
       activeId = found.id;
+      found.origin = inferOrigin(found);
       document.getElementById('activeTitle').textContent = found.title;
-      const originVal = inferOrigin(found);
-      found.origin = originVal;
       document.getElementById('jsonEditor').value = JSON.stringify(found, null, 2);
       populateFormFromRecipe(found);
-      const edSel = document.getElementById('editorOriginSelect');
-      const edCustom = document.getElementById('editorOriginCustom');
-      if (Array.from(edSel.options).some((opt) => opt.value === originVal)) {
-        edSel.value = originVal;
-        edCustom.style.display = 'none';
-        edCustom.value = '';
-      } else {
-        edSel.value = '__custom__';
-        edCustom.style.display = 'inline-block';
-        edCustom.value = originVal;
-      }
 
-      const tagBar = document.getElementById('tagBar');
-      tagBar.innerHTML = '';
+      const tagBar = document.getElementById('tagBar'); tagBar.innerHTML = '';
       (found.diet || []).forEach((d) => {
-        const badge = document.createElement('button');
-        badge.type = 'button';
-        badge.className = 'diet-badge';
-        badge.textContent = d.replace(/-/g, ' ');
-        badge.title = 'Filter by this diet';
-        badge.onclick = () => {
-          document.getElementById('dietFilter').value = d;
-          renderList(document.getElementById('searchInput').value);
-        };
-        tagBar.appendChild(badge);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'diet-badge';
+        b.textContent = String(d).replace(/-/g, ' ');
+        b.onclick = () => { document.getElementById('dietFilter').value = d; renderList(document.getElementById('searchInput').value); };
+        tagBar.appendChild(b);
       });
       (found.tags || []).forEach((t) => {
-        const b = document.createElement('button');
-        b.className = 'tag';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'tag';
         b.textContent = `[[${t}]]`;
-        b.onclick = () => {
-          document.getElementById('searchInput').value = t;
-          renderList(t);
-        };
+        b.onclick = () => { document.getElementById('searchInput').value = t; renderList(t); };
         tagBar.appendChild(b);
       });
 
@@ -8863,196 +8494,16 @@
       document.getElementById('activeTitle').textContent = 'No recipes in wiki';
       document.getElementById('tagBar').innerHTML = '';
       document.getElementById('calorieReadout').textContent = '';
-      document.getElementById('writtenRecipe').innerHTML = '<h2>Empty Wiki</h2><p style="color:var(--muted);">Click <strong>+ New Card</strong> to create a recipe or <strong>Import DB (.zip)</strong> to load one.</p>';
+      document.getElementById('writtenRecipe').innerHTML = '<h2>Empty Wiki</h2><p style="color:var(--muted);">Click <strong>Restore DB</strong> or <strong>+ New Card</strong> in the sidebar.</p>';
       document.getElementById('ingredientSources').innerHTML = '';
-      const canvas = document.getElementById('recipeCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = 480;
-      canvas.height = 140;
-      canvas.style.width = '480px';
-      canvas.style.height = '140px';
-      const theme = currentTheme();
-      ctx.fillStyle = theme.bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = theme.line;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(10, 10, 460, 120);
-      ctx.fillStyle = theme.text;
-      ctx.font = '600 16px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('No recipe cards yet — click + New Card', 240, 70);
       renderList(document.getElementById('searchInput').value);
-    }
-
-    const DIET_OPTIONS = [
-      'vegan', 'vegetarian', 'lacto-ovo-vegetarian', 'lacto-vegetarian',
-      'pescatarian', 'omnivore', 'carnivore', 'flexitarian',
-      'high-protein', 'low-carb', 'keto', 'gluten-free', 'whole-food', 'raw-vegan'
-    ];
-
-    function renderDietCheckboxes(selected = []) {
-      const box = document.getElementById('edDietChecks');
-      if (!box) return;
-      const selSet = new Set((selected || []).map((d) => String(d).toLowerCase()));
-      box.innerHTML = '';
-      DIET_OPTIONS.forEach((d) => {
-        const lbl = document.createElement('label');
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.value = d;
-        cb.checked = selSet.has(d);
-        lbl.appendChild(cb);
-        lbl.appendChild(document.createTextNode(d.replace(/-/g, ' ')));
-        box.appendChild(lbl);
-      });
-    }
-
-    function addIngredientRow(ing = { qty: 1, unit: '', query: '' }) {
-      const list = document.getElementById('edIngredientsList');
-      const row = document.createElement('div');
-      row.className = 'ing-row';
-      row.innerHTML = `
-        <input type="number" step="0.05" class="ing-qty" value="${ing.qty ?? 1}" aria-label="Quantity" />
-        <input type="text" class="ing-unit" value="${(ing.unit || '').replace(/"/g, '&quot;')}" placeholder="e.g. cup chopped onion" aria-label="Unit and ingredient" />
-        <input type="text" class="ing-query" value="${(ing.query || '').replace(/"/g, '&quot;')}" placeholder="Search term" aria-label="Search query" />
-        <button type="button" class="btn ing-remove" title="Remove">✕</button>
-      `;
-      row.querySelector('.ing-remove').onclick = () => {
-        if (list.children.length > 1) row.remove();
-      };
-      list.appendChild(row);
-    }
-
-    function addStepRow(step = { col: 0, start: 0, span: 1, label: 'prep' }) {
-      const list = document.getElementById('edStepsList');
-      const row = document.createElement('div');
-      row.className = 'step-row';
-      const labelEsc = String(step.label || '').replace(/\n/g, '\\n').replace(/"/g, '&quot;');
-      const colVal = Number.isInteger(step.col) ? step.col : 0;
-      row.innerHTML = `
-        <select class="step-col" aria-label="Column">
-          <option value="0" ${colVal === 0 ? 'selected' : ''}>Col 1 (prep)</option>
-          <option value="1" ${colVal === 1 ? 'selected' : ''}>Col 2 (mix)</option>
-          <option value="2" ${colVal === 2 ? 'selected' : ''}>Col 3 (combine)</option>
-          <option value="3" ${colVal === 3 ? 'selected' : ''}>Col 4 (fold/top)</option>
-          <option value="4" ${colVal === 4 ? 'selected' : ''}>Col 5 (cook/bake)</option>
-        </select>
-        <input type="number" min="0" max="50" step="1" class="step-start" value="${step.start ?? 0}" aria-label="Start row" />
-        <input type="number" min="1" max="50" step="1" class="step-span" value="${step.span ?? 1}" aria-label="Row span" />
-        <input type="text" class="step-label" value="${labelEsc}" placeholder="e.g. bake\n350°F" aria-label="Block label" />
-        <button type="button" class="btn step-remove" title="Remove block">✕</button>
-      `;
-      row.querySelector('.step-remove').onclick = () => {
-        if (list.children.length > 1) row.remove();
-      };
-      list.appendChild(row);
-    }
-
-    function populateFormFromRecipe(recipe) {
-      const originVal = inferOrigin(recipe);
-      document.getElementById('edTitle').value = recipe.title || '';
-      document.getElementById('edId').value = recipe.id || '';
-      document.getElementById('edTags').value = (recipe.tags || []).join(', ');
-      document.getElementById('edKcal').value = recipe.kcalPerServing || 350;
-      document.getElementById('edServings').value = recipe.defaultServings || 4;
-      document.getElementById('edPrep').value = (recipe.prep || []).join('\n');
-      document.getElementById('edDirections').value = (recipe.directions || []).join('\n');
-
-      const sel = document.getElementById('edOriginSelect');
-      const custom = document.getElementById('edOriginCustom');
-      if (Array.from(sel.options).some((o) => o.value === originVal)) {
-        sel.value = originVal;
-        custom.style.display = 'none';
-        custom.value = '';
-      } else {
-        sel.value = '__custom__';
-        custom.style.display = 'inline-block';
-        custom.value = originVal;
-      }
-
-      renderDietCheckboxes(recipe.diet || []);
-      const ingList = document.getElementById('edIngredientsList');
-      ingList.innerHTML = '';
-      const ings = recipe.ingredients && recipe.ingredients.length ? recipe.ingredients : [{ qty: 1, unit: '', query: '' }];
-      ings.forEach((i) => addIngredientRow(i));
-          const stepList = document.getElementById('edStepsList');
-      if (stepList) {
-        stepList.innerHTML = '';
-        const spanDef = Math.max(1, ings.length);
-        const stps = Array.isArray(recipe.steps) && recipe.steps.length
-          ? recipe.steps
-          : [
-              { col: 0, start: 0, span: Math.min(2, spanDef), label: 'prep' },
-              { col: 2, start: 0, span: spanDef, label: 'combine' },
-              { col: 4, start: 0, span: spanDef, label: 'cook &\nserve' }
-            ];
-        stps.forEach((s) => addStepRow(s));
-      }
-    }
-
-    function buildRecipeFromForm(existingRecipe = null) {
-      const title = document.getElementById('edTitle').value.trim();
-      if (!title) throw new Error('Please enter a dish title.');
-      const rawId = document.getElementById('edId').value.trim();
-      const id = rawId || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('recipe-' + Date.now());
-      const selVal = document.getElementById('edOriginSelect').value;
-      const customVal = document.getElementById('edOriginCustom').value.trim();
-      const origin = selVal === '__custom__' ? (customVal || 'Custom') : selVal;
-      const tags = document.getElementById('edTags').value.split(',').map((t) => t.trim()).filter(Boolean);
-      const diet = Array.from(document.querySelectorAll('#edDietChecks input:checked')).map((cb) => cb.value);
-      const kcalPerServing = Math.max(10, parseFloat(document.getElementById('edKcal').value) || 350);
-      const defaultServings = Math.max(1, parseFloat(document.getElementById('edServings').value) || 4);
-      const prep = document.getElementById('edPrep').value.split('\n').map((s) => s.trim()).filter(Boolean);
-      const directions = document.getElementById('edDirections').value.split('\n').map((s) => s.trim()).filter(Boolean);
-
-      const ingredients = Array.from(document.querySelectorAll('#edIngredientsList .ing-row')).map((row) => {
-        const qty = Math.max(0.01, parseFloat(row.querySelector('.ing-qty').value) || 1);
-        const unit = row.querySelector('.ing-unit').value.trim() || 'ingredient';
-        const query = row.querySelector('.ing-query').value.trim() || unit;
-        return { qty, unit, query };
-      });
-
-      const span = Math.max(1, ingredients.length);
-      const stepRows = Array.from(document.querySelectorAll('#edStepsList .step-row'));
-      const steps = stepRows.length
-        ? stepRows.map((row) => ({
-            col: Math.max(0, Math.min(4, parseInt(row.querySelector('.step-col').value, 10) || 0)),
-            start: Math.max(0, parseInt(row.querySelector('.step-start').value, 10) || 0),
-            span: Math.max(1, parseInt(row.querySelector('.step-span').value, 10) || 1),
-            label: (row.querySelector('.step-label').value || 'step').replace(/\\n/g, '\n')
-          }))
-        : (existingRecipe && Array.isArray(existingRecipe.steps) && existingRecipe.steps.length
-            ? existingRecipe.steps
-            : [
-                { col: 0, start: 0, span: Math.min(2, span), label: 'prep' },
-                { col: 2, start: 0, span, label: 'combine' },
-                { col: 4, start: 0, span, label: 'cook &\nserve' }
-              ]);
-
-      return {
-        id,
-        origin,
-        diet,
-        kcalPerServing,
-        defaultServings,
-        title,
-        tags,
-        prep,
-        ingredients,
-        steps,
-        directions
-      };
     }
 
     async function init() {
       db = await openDB();
       recipes = await getAllRecipes();
-      let deletedIds = [];
-      try {
-        deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
-      } catch {}
-      const deletedSet = new Set(Array.isArray(deletedIds) ? deletedIds : []);
+      let deletedSet = new Set();
+      try { deletedSet = new Set(JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]')); } catch {}
       const existingIds = new Set(recipes.map((r) => r.id));
       let seededAny = false;
       for (const r of SEED_RECIPES) {
@@ -9062,7 +8513,8 @@
         }
       }
       if (seededAny || !recipes.length) {
-        recipes = await getAllRecipes();
+        const fromDb = await getAllRecipes();
+        recipes = fromDb.length ? fromDb : SEED_RECIPES.slice();
       }
       const savedLoc = localStorage.getItem('squared_away_loc');
       if (savedLoc) document.getElementById('locationInput').value = savedLoc;
@@ -9073,17 +8525,13 @@
       }
       populateOriginControls();
       drawSpiral();
-      if (recipes.length) {
-        selectRecipe(recipes[0].id);
-      } else {
-        showEmptyState();
-      }
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      if (recipes.length) selectRecipe(recipes[0].id);
+      else showEmptyState();
+      setStatus(`Loaded ${recipes.length} recipes.`);
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    // Listeners
     document.getElementById('locationInput').addEventListener('change', (e) => {
       localStorage.setItem('squared_away_loc', e.target.value.trim());
       const cur = recipes.find((r) => r.id === activeId);
@@ -9091,157 +8539,85 @@
     });
     document.getElementById('useGpsBtn').addEventListener('click', () => {
       if (!navigator.geolocation) return setStatus('Geolocation is not supported in this browser.');
-      setStatus('Requesting GPS coordinates...');
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const coords = `${pos.coords.latitude.toFixed(3)},${pos.coords.longitude.toFixed(3)}`;
-          document.getElementById('locationInput').value = coords;
-          localStorage.setItem('squared_away_loc', coords);
-          const cur = recipes.find((r) => r.id === activeId);
-          if (cur) renderIngredientSources(cur);
-          setStatus(`Updated local sourcing anchor to ${coords}.`);
-        },
-        () => setStatus('Could not read GPS location; enter a city or ZIP manually.')
-      );
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const c = `${pos.coords.latitude.toFixed(3)},${pos.coords.longitude.toFixed(3)}`;
+        document.getElementById('locationInput').value = c;
+        localStorage.setItem('squared_away_loc', c);
+        const cur = recipes.find((r) => r.id === activeId);
+        if (cur) renderIngredientSources(cur);
+        setStatus(`Updated local sourcing anchor to ${c}.`);
+      }, () => setStatus('Could not read GPS location.'));
     });
     document.getElementById('openAllMapsBtn').addEventListener('click', () => {
-      const cur = recipes.find((r) => r.id === activeId);
-      if (!cur) return;
       const loc = (document.getElementById('locationInput').value || 'grocery store near me').trim();
-      const url = `https://www.google.com/maps/search/${encodeURIComponent('grocery stores near ' + loc)}`;
-      window.open(url, '_blank', 'noopener');
+      window.open(`https://www.google.com/maps/search/${encodeURIComponent('grocery stores near ' + loc)}`, '_blank', 'noopener');
     });
-
     document.getElementById('searchInput').addEventListener('input', (e) => renderList(e.target.value));
-    document.getElementById('originSearchInput').addEventListener('input', () => {
-      populateOriginControls();
-      renderList(document.getElementById('searchInput').value);
-    });
+    document.getElementById('originSearchInput').addEventListener('input', () => { populateOriginControls(); renderList(document.getElementById('searchInput').value); });
+    document.getElementById('originFilter').addEventListener('change', () => { populateOriginControls(); renderList(document.getElementById('searchInput').value); });
     document.getElementById('dietFilter').addEventListener('change', () => renderList(document.getElementById('searchInput').value));
-    document.getElementById('originFilter').addEventListener('change', () => {
-      populateOriginControls();
-      renderList(document.getElementById('searchInput').value);
-    });
-    document.getElementById('editorOriginSelect').addEventListener('change', (e) => {
-      const customEl = document.getElementById('editorOriginCustom');
-      customEl.style.display = e.target.value === '__custom__' ? 'inline-block' : 'none';
-    });
     document.getElementById('fitGoalBtn').addEventListener('click', () => {
-      const cur = recipes.find((r) => r.id === activeId);
-      if (!cur) return;
+      const cur = recipes.find((r) => r.id === activeId); if (!cur) return;
       const goal = Math.max(50, parseFloat(document.getElementById('calorieGoalInput').value) || 650);
       const perServ = Math.max(10, parseFloat(document.getElementById('kcalPerServingInput').value) || cur.kcalPerServing || 350);
-      const baseServ = cur.defaultServings || 4;
-      const targetServings = goal / perServ;
-      goalScale = Math.max(0.25, Math.min(4, +(targetServings / baseServ).toFixed(2)));
-      updateCalorieUI(cur);
-      drawRecipeCard(cur);
-      renderWrittenRecipe(cur);
-      setStatus(`Adjusted recipe scale to ${goalScale}× (~${Math.round(perServ * baseServ * goalScale)} kcal) for your ${goal} kcal goal.`);
+      goalScale = Math.max(0.25, Math.min(4, +((goal / perServ) / (cur.defaultServings || 4)).toFixed(2)));
+      updateCalorieUI(cur); drawRecipeCard(cur); renderWrittenRecipe(cur);
+      setStatus(`Adjusted recipe scale to ${goalScale}× for your ${goal} kcal goal.`);
     });
-    ['calorieGoalInput', 'kcalPerServingInput'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', () => {
-        const cur = recipes.find((r) => r.id === activeId);
-        if (cur) updateCalorieUI(cur);
-      });
-    });
+    ['calorieGoalInput', 'kcalPerServingInput'].forEach((id) => document.getElementById(id).addEventListener('input', () => {
+      const cur = recipes.find((r) => r.id === activeId); if (cur) updateCalorieUI(cur);
+    }));
     document.getElementById('scaleSelect').addEventListener('change', () => {
       goalScale = null;
       const cur = recipes.find((r) => r.id === activeId);
-      if (cur) {
-        updateCalorieUI(cur);
-        drawRecipeCard(cur);
-        renderWrittenRecipe(cur);
-      }
+      if (cur) { updateCalorieUI(cur); drawRecipeCard(cur); renderWrittenRecipe(cur); }
     });
     document.getElementById('themeSelect').addEventListener('change', (e) => {
       document.documentElement.setAttribute('data-theme', e.target.value);
       localStorage.setItem('squared_away_theme', e.target.value);
       drawSpiral();
-      const cur = recipes.find((r) => r.id === activeId);
-      if (cur) drawRecipeCard(cur);
+      const cur = recipes.find((r) => r.id === activeId); if (cur) drawRecipeCard(cur);
     });
     document.getElementById('downloadPngBtn').addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.download = `${activeId || 'recipe'}.png`;
-      link.href = document.getElementById('recipeCanvas').toDataURL('image/png');
-      link.click();
+      const a = document.createElement('a'); a.download = `${activeId || 'recipe'}.png`;
+      a.href = document.getElementById('recipeCanvas').toDataURL('image/png'); a.click();
     });
     document.getElementById('printBtn').addEventListener('click', () => window.print());
-
     document.getElementById('editCardBtn').addEventListener('click', () => {
-      const details = document.querySelector('details.builder');
-      details.open = true;
-      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('jsonEditor').focus();
+      const d = document.getElementById('editorDetails'); d.open = true; d.scrollIntoView({ behavior: 'smooth' });
     });
-
-    document.getElementById('restoreDbBtn').addEventListener('click', async () => {
-      if (!confirm('Restore all 103 built-in recipes into your local database? Your custom cards with unique IDs will be kept.')) return;
-      localStorage.removeItem('squared_away_deleted_ids');
-      for (const r of SEED_RECIPES) {
-        await saveRecipeToDB(r);
-      }
-      recipes = await getAllRecipes();
-      populateOriginControls();
-      if (recipes.length) {
-        selectRecipe(recipes[0].id);
-      }
-      setStatus(`Restored ${SEED_RECIPES.length} built-in recipes (${recipes.length} total in wiki).`);
-    });
-
     document.getElementById('newRecipeBtn').addEventListener('click', () => {
-      const selOrigin = document.getElementById('editorOriginSelect').value;
-      const customOrigin = document.getElementById('editorOriginCustom').value.trim();
-      const chosenOrigin = selOrigin === '__custom__' ? (customOrigin || 'Custom') : (selOrigin || 'Baking & Classics');
       const blank = {
-        id: 'recipe-' + Date.now(),
-        origin: chosenOrigin,
-        kcalPerServing: 350,
-        defaultServings: 4,
-        title: 'New Grid Recipe',
-        tags: ['custom'],
+        id: 'recipe-' + Date.now(), origin: 'Baking & Classics', diet: ['vegetarian'],
+        kcalPerServing: 350, defaultServings: 4, title: 'New Grid Recipe', tags: ['custom'],
         prep: ['Prep pan or station'],
-        ingredients: [
-          { qty: 1, unit: 'cup ingredient A', query: 'ingredient A' },
-          { qty: 2, unit: 'tbsp ingredient B', query: 'ingredient B' }
-        ],
-        steps: [
-          { col: 0, start: 0, span: 2, label: 'mix' },
-          { col: 4, start: 0, span: 2, label: 'cook' }
-        ],
-        directions: [
-          'Prep your pan or station.',
-          'Mix ingredient A and ingredient B together.',
-          'Cook until done.'
-        ]
+        ingredients: [{ qty: 1, unit: 'cup ingredient A', query: 'ingredient A' }, { qty: 2, unit: 'tbsp ingredient B', query: 'ingredient B' }],
+        steps: [{ col: 0, start: 0, span: 2, label: 'mix' }, { col: 4, start: 0, span: 2, label: 'cook' }],
+        directions: ['Prep your pan or station.', 'Mix and cook until done.']
       };
       document.getElementById('jsonEditor').value = JSON.stringify(blank, null, 2);
       populateFormFromRecipe(blank);
       document.getElementById('tabFormBtn').click();
-      const details = document.querySelector('details.builder');
-      details.open = true;
-      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('jsonEditor').focus();
-      setStatus('Drafting a new card — edit the JSON below and click Save Card to Local Wiki.');
+      const d = document.getElementById('editorDetails'); d.open = true; d.scrollIntoView({ behavior: 'smooth' });
     });
-
+    document.getElementById('restoreDbBtn').addEventListener('click', async () => {
+      if (!confirm('Restore all 103 built-in recipes into your local database?')) return;
+      localStorage.removeItem('squared_away_deleted_ids');
+      for (const r of SEED_RECIPES) await saveRecipeToDB(r);
+      const fromDb = await getAllRecipes();
+      recipes = fromDb.length ? fromDb : SEED_RECIPES.slice();
+      populateOriginControls();
+      if (recipes.length) selectRecipe(recipes[0].id);
+      setStatus(`Restored ${SEED_RECIPES.length} built-in recipes.`);
+    });
     document.getElementById('tabFormBtn').addEventListener('click', () => {
-      document.getElementById('tabFormBtn').classList.add('active');
-      document.getElementById('tabJsonBtn').classList.remove('active');
-      document.getElementById('formEditorPanel').style.display = 'block';
-      document.getElementById('jsonEditorPanel').style.display = 'none';
+      document.getElementById('tabFormBtn').classList.add('active'); document.getElementById('tabJsonBtn').classList.remove('active');
+      document.getElementById('formEditorPanel').style.display = 'block'; document.getElementById('jsonEditorPanel').style.display = 'none';
     });
     document.getElementById('tabJsonBtn').addEventListener('click', () => {
-      try {
-        const cur = recipes.find((r) => r.id === activeId) || null;
-        const built = buildRecipeFromForm(cur);
-        document.getElementById('jsonEditor').value = JSON.stringify(built, null, 2);
-      } catch {}
-      document.getElementById('tabJsonBtn').classList.add('active');
-      document.getElementById('tabFormBtn').classList.remove('active');
-      document.getElementById('formEditorPanel').style.display = 'none';
-      document.getElementById('jsonEditorPanel').style.display = 'block';
+      try { document.getElementById('jsonEditor').value = JSON.stringify(buildRecipeFromForm(), null, 2); } catch {}
+      document.getElementById('tabJsonBtn').classList.add('active'); document.getElementById('tabFormBtn').classList.remove('active');
+      document.getElementById('formEditorPanel').style.display = 'none'; document.getElementById('jsonEditorPanel').style.display = 'block';
     });
     document.getElementById('edOriginSelect').addEventListener('change', (e) => {
       document.getElementById('edOriginCustom').style.display = e.target.value === '__custom__' ? 'inline-block' : 'none';
@@ -9249,169 +8625,91 @@
     document.getElementById('addIngRowBtn').addEventListener('click', () => addIngredientRow());
     document.getElementById('addStepRowBtn').addEventListener('click', () => addStepRow({ col: 0, start: 0, span: 1, label: 'step' }));
     document.getElementById('previewStepGridBtn').addEventListener('click', () => {
-      try {
-        const cur = recipes.find((r) => r.id === activeId) || null;
-        const preview = buildRecipeFromForm(cur);
-        drawRecipeCard(preview);
-        renderWrittenRecipe(preview);
-        setStatus('Previewing your canvas block layout (click Save Card to Local Wiki to keep changes).');
-      } catch (err) {
-        alert(err.message);
-      }
+      try { const p = buildRecipeFromForm(); drawRecipeCard(p); renderWrittenRecipe(p); setStatus('Previewing canvas layout.'); }
+      catch (err) { alert(err.message); }
     });
     document.getElementById('saveFormBtn').addEventListener('click', async () => {
       try {
-        const cur = recipes.find((r) => r.id === activeId) || null;
-        const built = buildRecipeFromForm(cur);
+        const built = buildRecipeFromForm();
         await saveRecipeToDB(built);
-        try {
-          const deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
-          if (Array.isArray(deletedIds) && deletedIds.includes(built.id)) {
-            localStorage.setItem('squared_away_deleted_ids', JSON.stringify(deletedIds.filter((x) => x !== built.id)));
-          }
-        } catch {}
-        recipes = await getAllRecipes();
-        populateOriginControls();
-        selectRecipe(built.id);
-        setStatus(`Saved "${built.title}" to local wiki.`);
-      } catch (err) {
-        alert(err.message);
-      }
+        const idx = recipes.findIndex((r) => r.id === built.id);
+        if (idx >= 0) recipes[idx] = built; else recipes.push(built);
+        populateOriginControls(); selectRecipe(built.id);
+        setStatus(`Saved "${built.title}".`);
+      } catch (err) { alert(err.message); }
     });
     document.getElementById('duplicateCardBtn').addEventListener('click', async () => {
       try {
-        const cur = recipes.find((r) => r.id === activeId) || null;
-        const built = buildRecipeFromForm(cur);
+        const built = buildRecipeFromForm();
         built.id = built.id + '-copy-' + Date.now().toString().slice(-4);
         built.title = built.title + ' (Copy)';
-        await saveRecipeToDB(built);
-        recipes = await getAllRecipes();
-        populateOriginControls();
-        selectRecipe(built.id);
+        await saveRecipeToDB(built); recipes.push(built);
+        populateOriginControls(); selectRecipe(built.id);
         setStatus(`Created copy "${built.title}".`);
-      } catch (err) {
-        alert(err.message);
-      }
+      } catch (err) { alert(err.message); }
     });
     document.getElementById('saveEditorBtn').addEventListener('click', async () => {
       try {
         const parsed = JSON.parse(document.getElementById('jsonEditor').value);
-        if (!parsed.id || !parsed.title || !Array.isArray(parsed.ingredients)) {
-          throw new Error('Need id, title, and ingredients array.');
-        }
-        const edSelVal = document.getElementById('editorOriginSelect').value;
-        const edCustomVal = document.getElementById('editorOriginCustom').value.trim();
-        if (edSelVal === '__custom__' && edCustomVal) {
-          parsed.origin = edCustomVal;
-        } else if (!parsed.origin && edSelVal !== '__custom__') {
-          parsed.origin = edSelVal;
-        } else if (edSelVal !== '__custom__') {
-          parsed.origin = edSelVal;
-        }
+        if (!parsed.id || !parsed.title || !Array.isArray(parsed.ingredients)) throw new Error('Need id, title, and ingredients array.');
         await saveRecipeToDB(parsed);
-        try {
-          const deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
-          if (Array.isArray(deletedIds) && deletedIds.includes(parsed.id)) {
-            localStorage.setItem('squared_away_deleted_ids', JSON.stringify(deletedIds.filter((x) => x !== parsed.id)));
-          }
-        } catch {}
-        recipes = await getAllRecipes();
-        populateOriginControls();
-        selectRecipe(parsed.id);
-        setStatus(`Saved "${parsed.title}" to IndexedDB.`);
-      } catch (err) {
-        alert('Invalid recipe JSON: ' + err.message);
-      }
+        const idx = recipes.findIndex((r) => r.id === parsed.id);
+        if (idx >= 0) recipes[idx] = parsed; else recipes.push(parsed);
+        populateOriginControls(); selectRecipe(parsed.id);
+        setStatus(`Saved "${parsed.title}".`);
+      } catch (err) { alert('Invalid JSON: ' + err.message); }
     });
-
     document.getElementById('deleteBtn').addEventListener('click', async () => {
       if (!activeId) return;
       const cur = recipes.find((r) => r.id === activeId);
-      const label = cur ? `"${cur.title}"` : 'this recipe card';
+      const label = cur ? `"${cur.title}"` : 'this card';
       if (!confirm(`Delete ${label} from your local wiki?`)) return;
       await deleteRecipeFromDB(activeId);
+      recipes = recipes.filter((r) => r.id !== activeId);
       try {
-        const deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
-        const set = new Set(Array.isArray(deletedIds) ? deletedIds : []);
-        set.add(activeId);
-        localStorage.setItem('squared_away_deleted_ids', JSON.stringify(Array.from(set)));
+        const s = new Set(JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]'));
+        s.add(activeId); localStorage.setItem('squared_away_deleted_ids', JSON.stringify(Array.from(s)));
       } catch {}
-      recipes = await getAllRecipes();
       populateOriginControls();
-      if (recipes.length) {
-        selectRecipe(recipes[0].id);
-      } else {
-        showEmptyState();
-      }
-      setStatus(`Deleted ${label} from local wiki.`);
+      if (recipes.length) selectRecipe(recipes[0].id); else showEmptyState();
+      setStatus(`Deleted ${label}.`);
     });
-
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
-        app: 'squared-away',
-        schemaVersion: 14,
-        exportedAt: new Date().toISOString(),
+        app: 'squared-away', schemaVersion: 15, exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
-        calorieGoal: parseFloat(document.getElementById('calorieGoalInput').value) || 650,
-        recipes
+        calorieGoal: parseFloat(document.getElementById('calorieGoalInput').value) || 650, recipes
       };
-      const zipBlob = buildZip([
+      const blob = buildZip([
         { name: 'squared-away-db/database.json', content: JSON.stringify(payload, null, 2) },
-        {
-          name: 'squared-away-db/meta.json',
-          content: JSON.stringify({
-            app: 'squared-away',
-            recipeCount: recipes.length,
-            exportedAt: payload.exportedAt
-          }, null, 2)
-        }
+        { name: 'squared-away-db/meta.json', content: JSON.stringify({ app: 'squared-away', recipeCount: recipes.length, exportedAt: payload.exportedAt }, null, 2) }
       ]);
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(zipBlob);
-      a.download = `squared-away-db-${new Date().toISOString().slice(0, 10)}.zip`;
-      a.click();
-      setStatus(`Exported ${recipes.length} recipes to .zip database bundle.`);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `squared-away-db-${new Date().toISOString().slice(0, 10)}.zip`; a.click();
+      setStatus(`Exported ${recipes.length} recipes.`);
     });
-
     document.getElementById('importZipInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       try {
         const files = await extractZip(file);
         const dbKey = Object.keys(files).find((k) => k.endsWith('database.json'));
         if (!dbKey) throw new Error('database.json not found inside .zip.');
         const parsed = JSON.parse(files[dbKey]);
         const incoming = Array.isArray(parsed) ? parsed : parsed.recipes;
-        if (!Array.isArray(incoming) || !incoming.length) {
-          throw new Error('No recipes found in database.json.');
-        }
+        if (!Array.isArray(incoming) || !incoming.length) throw new Error('No recipes found in database.json.');
         await replaceAllRecipesInDB(incoming);
-        recipes = await getAllRecipes();
-        // Preserve this device's local sourcing location instead of adopting the exporter's location.
-        // Only fall back to the imported location if the user has no saved local location yet.
+        recipes = incoming.slice();
         const existingLocalLoc = (localStorage.getItem('squared_away_loc') || document.getElementById('locationInput').value || '').trim();
         if (!existingLocalLoc && parsed.location) {
           document.getElementById('locationInput').value = parsed.location;
           localStorage.setItem('squared_away_loc', parsed.location);
         }
-        if (parsed.calorieGoal) {
-          document.getElementById('calorieGoalInput').value = parsed.calorieGoal;
-        }
-        if (parsed.theme && THEMES[parsed.theme]) {
-          document.documentElement.setAttribute('data-theme', parsed.theme);
-          document.getElementById('themeSelect').value = parsed.theme;
-          localStorage.setItem('squared_away_theme', parsed.theme);
-          drawSpiral();
-        }
-        selectRecipe(recipes[0].id);
-        const activeLoc = document.getElementById('locationInput').value.trim() || 'your area';
-        setStatus(`Populated local wiki from ${file.name} (${recipes.length} recipes). Ingredient locator kept anchored to ${activeLoc}.`);
-      } catch (err) {
-        alert('ZIP import failed: ' + err.message);
-      } finally {
-        e.target.value = '';
-      }
+        if (parsed.calorieGoal) document.getElementById('calorieGoalInput').value = parsed.calorieGoal;
+        populateOriginControls(); selectRecipe(recipes[0].id);
+        setStatus(`Imported ${recipes.length} recipes. Locator stayed on ${document.getElementById('locationInput').value.trim()}.`);
+      } catch (err) { alert('ZIP import failed: ' + err.message); }
+      finally { e.target.value = ''; }
     });
 
     const zoomModal = document.getElementById('zoomModal');
@@ -9421,9 +8719,7 @@
       zoomModal.classList.add('open');
     });
     zoomModal.addEventListener('click', () => zoomModal.classList.remove('open'));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') zoomModal.classList.remove('open');
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoomModal.classList.remove('open'); });
 
     init();
   </script>
