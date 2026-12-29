@@ -329,6 +329,77 @@
       main { display: block; padding: 0; }
       .panel, .canvas-wrap, .written-recipe { border: none; padding: 0; background: #fff !important; color: #000 !important; box-shadow: none; }
     }
+  
+    .training-tab-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+    .training-tab-btn {
+      pointer-events: auto;
+      background: var(--accent-strong);
+      color: #fff;
+      border: 2px solid var(--accent);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 0.35rem 1.15rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .training-tab-btn:hover { filter: brightness(1.08); }
+    .training-drawer {
+      display: none;
+      max-width: 1200px;
+      margin: 0.45rem auto 0;
+      padding: 1rem 1.25rem;
+      background: rgba(18, 24, 21, 0.98);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .training-drawer.open { display: block; }
+    .training-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+    .training-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.85rem;
+    }
+    .training-card h3 { margin: 0 0 0.3rem; font-size: 0.92rem; color: var(--accent); }
+    .dish-hero-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    canvas#dishArtCanvas {
+      width: 180px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #121714;
+    }
+    .dish-hero-meta { font-size: 0.86rem; color: var(--muted); }
+    .dish-hero-meta strong { color: var(--ink); font-size: 1rem; display: block; margin-bottom: 0.15rem; }
+
   </style>
 </head>
 <body>
@@ -356,6 +427,37 @@
       </label>
     </div>
   </header>
+
+  <div class="training-tab-bar">
+    <button type="button" class="training-tab-btn" id="trainingTabBtn" aria-expanded="false">
+      Training: How the Block Chart Works
+    </button>
+  </div>
+  <div class="training-drawer" id="trainingDrawer" role="region" aria-label="Block chart training guide">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+      <strong style="color:var(--accent);font-size:1rem;">Fibonacci Block Chart Guide</strong>
+      <button type="button" class="btn" id="closeTrainingBtn">Hide Guide</button>
+    </div>
+    <div class="training-grid">
+      <div class="training-card">
+        <h3>1. Rows = Ingredients</h3>
+        Every ingredient sits on its own horizontal row on the left with scaled quantities.
+      </div>
+      <div class="training-card">
+        <h3>2. Columns = Time Flow</h3>
+        Read left to right across Columns 1–5: prep, mixing, combining, folding/topping, and cooking.
+      </div>
+      <div class="training-card">
+        <h3>3. Span = Merging</h3>
+        A taller block spans multiple ingredient rows to show items joining together at that stage.
+      </div>
+      <div class="training-card">
+        <h3>4. Edit &amp; Preview</h3>
+        Open <strong>Edit Card → Guided Form</strong>, add/adjust <strong>Fibonacci Canvas Blocks</strong>, click <strong>Preview on Canvas</strong>, then <strong>Save Card to Local Wiki</strong>.
+      </div>
+    </div>
+  </div>
+
 
   <main>
     <aside class="panel">
@@ -402,6 +504,10 @@
         <button class="btn" id="deleteBtn" type="button">Delete</button>
       </div>
 
+            <div class="dish-hero-wrap" id="dishHeroWrap">
+        <canvas id="dishArtCanvas" width="360" height="224"></canvas>
+        <div class="dish-hero-meta" id="dishHeroMeta"></div>
+      </div>
       <div class="tags" id="tagBar"></div>
 
       <div class="calorie-bar">
@@ -8457,6 +8563,101 @@
       return { id, origin, diet, kcalPerServing, defaultServings, title, tags, prep, ingredients, steps, directions };
     }
 
+    
+    function hashStr(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function drawDishPicture(recipe) {
+      const c = document.getElementById('dishArtCanvas');
+      if (!c || !recipe) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      const seed = hashStr((recipe.id || '') + (recipe.title || ''));
+      const tags = (recipe.tags || []).map((t) => String(t).toLowerCase());
+      const diets = (recipe.diet || []).map((d) => String(d).toLowerCase());
+      const theme = currentTheme();
+
+      // Background
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, theme.cellBg);
+      grad.addColorStop(1, theme.bg);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle decorative Fibonacci arcs
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(w * 0.82, h * 0.85, 62, Math.PI, Math.PI * 1.5);
+      ctx.stroke();
+
+      // Pick dish color palette
+      let plateColor = '#e6ece8';
+      let foodColor = theme.line;
+      let accentColor = '#f2b84b';
+      if (tags.includes('chocolate') || tags.includes('cookies') || tags.includes('baking')) {
+        foodColor = '#6e3f27'; accentColor = '#d49a6a';
+      } else if (tags.includes('salmon') || tags.includes('fish') || tags.includes('shrimp') || diets.includes('pescatarian')) {
+        foodColor = '#e07a5f'; accentColor = '#f2cc8f';
+      } else if (tags.includes('beef') || tags.includes('steak') || tags.includes('pork') || tags.includes('chicken')) {
+        foodColor = '#9e4736'; accentColor = '#e09f5a';
+      } else if (tags.includes('soup') || tags.includes('chili') || tags.includes('stew')) {
+        foodColor = '#c85a32'; accentColor = '#8ac926';
+      } else if (diets.includes('vegan') || tags.includes('salad')) {
+        foodColor = '#4ea85e'; accentColor = '#e76f51';
+      }
+
+      const cx = w * 0.5, cy = h * 0.58;
+      // Plate / bowl
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 12, 108, 44, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = plateColor;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 4, 104, 42, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = theme.line; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 4, 78, 28, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // Food mound / shape
+      ctx.fillStyle = foodColor;
+      if (tags.includes('pizza') || tags.includes('flatbread')) {
+        ctx.beginPath(); ctx.ellipse(cx, cy + 2, 74, 27, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (tags.includes('soup') || tags.includes('chili') || tags.includes('stew') || tags.includes('bowl')) {
+        ctx.beginPath(); ctx.ellipse(cx, cy + 4, 72, 24, 0, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.ellipse(cx, cy - 6, 66, 30, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Deterministic garnish dots & steam lines
+      for (let i = 0; i < 9; i++) {
+        const ang = ((seed + i * 73) % 360) * Math.PI / 180;
+        const radX = 14 + ((seed >> (i % 6)) % 42);
+        const radY = 5 + ((seed + i * 19) % 14);
+        ctx.fillStyle = i % 2 === 0 ? accentColor : '#eef3ef';
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * radX, cy - 4 + Math.sin(ang) * radY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(238,243,239,0.45)';
+      ctx.lineWidth = 2;
+      for (let s = 0; s < 3; s++) {
+        const sx = cx - 32 + s * 32;
+        ctx.beginPath();
+        ctx.moveTo(sx, cy - 44);
+        ctx.quadraticCurveTo(sx - 6, cy - 60, sx + 4, cy - 76);
+        ctx.stroke();
+      }
+
+      const origin = inferOrigin(recipe);
+      const dietTxt = (recipe.diet || []).map((d) => String(d).replace(/-/g, ' ')).join(', ') || 'general';
+      document.getElementById('dishHeroMeta').innerHTML =
+        `<strong>${recipe.title}</strong>Origin: ${origin} · Diet: ${dietTxt} · ~${recipe.kcalPerServing || 350} kcal/serving`;
+    }
+
     function selectRecipe(id) {
       const found = recipes.find((r) => r.id === id) || recipes[0];
       if (!found) return showEmptyState();
@@ -8484,6 +8685,7 @@
       document.getElementById('kcalPerServingInput').value = found.kcalPerServing || 350;
       updateCalorieUI(found);
       renderList(document.getElementById('searchInput').value);
+      drawDishPicture(found);
       drawRecipeCard(found);
       renderWrittenRecipe(found);
       renderIngredientSources(found);
@@ -8720,6 +8922,18 @@
     });
     zoomModal.addEventListener('click', () => zoomModal.classList.remove('open'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoomModal.classList.remove('open'); });
+
+    
+    const trainingBtn = document.getElementById('trainingTabBtn');
+    const trainingDrawer = document.getElementById('trainingDrawer');
+    trainingBtn.addEventListener('click', () => {
+      const open = trainingDrawer.classList.toggle('open');
+      trainingBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.getElementById('closeTrainingBtn').addEventListener('click', () => {
+      trainingDrawer.classList.remove('open');
+      trainingBtn.setAttribute('aria-expanded', 'false');
+    });
 
     init();
   </script>

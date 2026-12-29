@@ -1,4 +1,4 @@
-# squared away — a Fibonacci guide to cooking (`v16`)
+# squared away — a Fibonacci guide to cooking (`v17`)
 
 Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
 
@@ -9,3 +9,6 @@ Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdo
 - **Search by origin** (box + quick chips + dropdown), **diet filter**, and **calorie-goal scaling**
 - **Local-location-preserving `.zip` DB export/import** (default anchor: Hiram, GA)
 - **One-click `Restore DB`** button in the sidebar
+
+- Sticky top **Training** tab explaining how the Fibonacci block chart works
+- Per-dish illustrated header banner above every recipe card
