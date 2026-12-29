@@ -157,6 +157,38 @@
       align-items: center;
       margin-bottom: 0.85rem;
     }
+    .calorie-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+    .calorie-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+    }
+    .calorie-bar input {
+      width: 82px;
+      padding: 0.32rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+    }
+    .calorie-readout {
+      margin-left: auto;
+      font-weight: 600;
+      color: var(--accent);
+    }
     button.btn, select.btn {
       padding: 0.45rem 0.75rem;
       border-radius: 8px;
@@ -421,6 +453,17 @@
       </div>
       <div class="tags" id="tagBar"></div>
 
+      <div class="calorie-bar" id="calorieBar">
+        <label>Meal goal (kcal)
+          <input type="number" id="calorieGoalInput" min="100" max="2500" step="25" value="650" />
+        </label>
+        <label>Est. kcal / serving
+          <input type="number" id="kcalPerServingInput" min="20" max="2500" step="10" value="350" />
+        </label>
+        <button class="btn primary" id="fitGoalBtn" type="button">Fit to Goal</button>
+        <span class="calorie-readout" id="calorieReadout"></span>
+      </div>
+
       <div class="canvas-wrap" id="canvasWrap" title="Click to zoom diagram">
         <canvas id="recipeCanvas"></canvas>
         <span class="zoom-hint">click to zoom</span>
@@ -464,6 +507,8 @@
     const SEED_RECIPES = [
       {
         id: 'espresso-brownies',
+        "kcalPerServing": 310,
+        "defaultServings": 12,
         title: 'Espresso Brownies',
         tags: ['baking', 'chocolate', '8x8-pan'],
         prep: ['Butter and flour an 8x8-in pan', 'Preheat oven to 350°F (170°C)'],
@@ -496,6 +541,8 @@
       },
       {
         id: 'choc-chip-cookies',
+        "kcalPerServing": 220,
+        "defaultServings": 24,
         title: 'Classic Chocolate Chip Cookies',
         tags: ['baking', 'chocolate', 'cookies'],
         prep: ['Line two baking sheets with parchment', 'Preheat oven to 375°F (190°C)'],
@@ -529,6 +576,8 @@
       },
       {
         id: 'banana-bread',
+        "kcalPerServing": 240,
+        "defaultServings": 10,
         title: 'Banana Bread',
         tags: ['baking', 'quick-bread', 'breakfast'],
         prep: ['Grease a 9x5-in loaf pan', 'Preheat oven to 350°F (175°C)'],
@@ -561,6 +610,8 @@
       },
       {
         "id": "classic-cheeseburger",
+        "kcalPerServing": 540,
+        "defaultServings": 4,
         "title": "Classic Cheeseburger",
         "tags": [
           "american",
@@ -656,6 +707,8 @@
       },
       {
         "id": "mac-and-cheese",
+        "kcalPerServing": 480,
+        "defaultServings": 6,
         "title": "Baked Mac and Cheese",
         "tags": [
           "american",
@@ -753,6 +806,8 @@
       },
       {
         "id": "kung-pao-chicken",
+        "kcalPerServing": 420,
+        "defaultServings": 4,
         "title": "Kung Pao Chicken",
         "tags": [
           "chinese",
@@ -848,6 +903,8 @@
       },
       {
         "id": "yangzhou-fried-rice",
+        "kcalPerServing": 390,
+        "defaultServings": 4,
         "title": "Classic Fried Rice",
         "tags": [
           "chinese",
@@ -937,6 +994,8 @@
       },
       {
         "id": "butter-chicken",
+        "kcalPerServing": 490,
+        "defaultServings": 4,
         "title": "Butter Chicken (Murgh Makhani)",
         "tags": [
           "indian",
@@ -1038,6 +1097,8 @@
       },
       {
         "id": "chana-masala",
+        "kcalPerServing": 340,
+        "defaultServings": 4,
         "title": "Chana Masala",
         "tags": [
           "indian",
@@ -1128,6 +1189,8 @@
       },
       {
         "id": "carne-asada-tacos",
+        "kcalPerServing": 380,
+        "defaultServings": 4,
         "title": "Carne Asada Tacos",
         "tags": [
           "mexican",
@@ -1217,6 +1280,8 @@
       },
       {
         "id": "guacamole",
+        "kcalPerServing": 180,
+        "defaultServings": 6,
         "title": "Classic Guacamole",
         "tags": [
           "mexican",
@@ -1294,6 +1359,8 @@
       },
       {
         "id": "wiener-schnitzel",
+        "kcalPerServing": 520,
+        "defaultServings": 4,
         "title": "Classic Schnitzel",
         "tags": [
           "german",
@@ -1384,6 +1451,8 @@
       },
       {
         "id": "german-potato-salad",
+        "kcalPerServing": 290,
+        "defaultServings": 6,
         "title": "Warm German Potato Salad",
         "tags": [
           "german",
@@ -1473,6 +1542,8 @@
       },
       {
         "id": "spaghetti-carbonara",
+        "kcalPerServing": 560,
+        "defaultServings": 4,
         "title": "Spaghetti alla Carbonara",
         "tags": [
           "italian",
@@ -1553,6 +1624,8 @@
       },
       {
         "id": "margherita-pizza",
+        "kcalPerServing": 410,
+        "defaultServings": 4,
         "title": "Margherita Pizza",
         "tags": [
           "italian",
@@ -1638,6 +1711,8 @@
       },
       {
         "id": "boeuf-bourguignon",
+        "kcalPerServing": 510,
+        "defaultServings": 4,
         "title": "Boeuf Bourguignon",
         "tags": [
           "french",
@@ -1728,6 +1803,8 @@
       },
       {
         "id": "french-onion-soup",
+        "kcalPerServing": 360,
+        "defaultServings": 4,
         "title": "French Onion Soup",
         "tags": [
           "french",
@@ -1818,6 +1895,8 @@
       },
       {
         "id": "beef-stroganoff",
+        "kcalPerServing": 530,
+        "defaultServings": 4,
         "title": "Beef Stroganoff",
         "tags": [
           "russian",
@@ -1913,6 +1992,8 @@
       },
       {
         "id": "classic-borscht",
+        "kcalPerServing": 210,
+        "defaultServings": 6,
         "title": "Classic Beet Borscht",
         "tags": [
           "russian",
@@ -2002,6 +2083,8 @@
       },
       {
         "id": "pierogi-ruskie",
+        "kcalPerServing": 370,
+        "defaultServings": 4,
         "title": "Potato & Cheese Pierogi",
         "tags": [
           "polish",
@@ -2086,6 +2169,8 @@
       },
       {
         "id": "polish-bigos",
+        "kcalPerServing": 440,
+        "defaultServings": 6,
         "title": "Polish Hunter's Stew (Bigos)",
         "tags": [
           "polish",
@@ -2164,6 +2249,8 @@
       },
       {
         "id": "swedish-meatballs",
+        "kcalPerServing": 460,
+        "defaultServings": 4,
         "title": "Swedish Meatballs (Köttbullar)",
         "tags": [
           "swedish",
@@ -2253,6 +2340,8 @@
       },
       {
         "id": "swedish-gravad-lax",
+        "kcalPerServing": 320,
+        "defaultServings": 4,
         "title": "Gravlax Dill Sauce & Crisp Toast",
         "tags": [
           "swedish",
@@ -2528,6 +2617,27 @@
       document.getElementById('statusToast').textContent = msg;
     }
 
+    let goalScale = null;
+
+    function getEffectiveScale(recipe) {
+      if (goalScale !== null) return goalScale;
+      return parseFloat(document.getElementById('scaleSelect').value || '1');
+    }
+
+    function updateCalorieUI(recipe) {
+      if (!recipe) return;
+      const goal = Math.max(50, parseFloat(document.getElementById('calorieGoalInput').value) || 650);
+      const perServ = Math.max(10, parseFloat(document.getElementById('kcalPerServingInput').value) || recipe.kcalPerServing || 350);
+      const scale = getEffectiveScale(recipe);
+      const baseServ = recipe.defaultServings || 4;
+      const servings = +(baseServ * scale).toFixed(2);
+      const totalKcal = Math.round(perServ * servings);
+      const delta = totalKcal - goal;
+      const deltaLabel = delta === 0 ? 'on target' : (delta > 0 ? `+${delta} over` : `${delta} under`);
+      document.getElementById('calorieReadout').textContent =
+        `${servings} servings · ~${totalKcal} kcal total (${Math.round(perServ)}/srv · ${deltaLabel})`;
+    }
+
     function formatQty(val) {
       if (Number.isInteger(val)) return String(val);
       return Number(val.toFixed(2)).toString();
@@ -2558,7 +2668,7 @@
 
     function drawRecipeCard(recipe) {
       const canvas = document.getElementById('recipeCanvas');
-      const scale = parseFloat(document.getElementById('scaleSelect').value || '1');
+      const scale = getEffectiveScale(recipe);
       const theme = currentTheme();
 
       const ingWidth = 340;
@@ -2649,7 +2759,7 @@
 
     function renderWrittenRecipe(recipe) {
       const container = document.getElementById('writtenRecipe');
-      const scale = parseFloat(document.getElementById('scaleSelect').value || '1');
+      const scale = getEffectiveScale(recipe);
       const ingItems = (recipe.ingredients || [])
         .map((ing) => `<li><strong>${formatQty(ing.qty * scale)}</strong> ${ing.unit}</li>`)
         .join('');
@@ -2761,6 +2871,9 @@
         tagBar.appendChild(b);
       });
 
+      goalScale = null;
+      document.getElementById('kcalPerServingInput').value = found.kcalPerServing || 350;
+      updateCalorieUI(found);
       renderList(document.getElementById('searchInput').value);
       drawRecipeCard(found);
       renderWrittenRecipe(found);
@@ -2825,9 +2938,30 @@
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => renderList(e.target.value));
+    document.getElementById('fitGoalBtn').addEventListener('click', () => {
+      const cur = recipes.find((r) => r.id === activeId);
+      if (!cur) return;
+      const goal = Math.max(50, parseFloat(document.getElementById('calorieGoalInput').value) || 650);
+      const perServ = Math.max(10, parseFloat(document.getElementById('kcalPerServingInput').value) || cur.kcalPerServing || 350);
+      const baseServ = cur.defaultServings || 4;
+      const targetServings = goal / perServ;
+      goalScale = Math.max(0.25, Math.min(4, +(targetServings / baseServ).toFixed(2)));
+      updateCalorieUI(cur);
+      drawRecipeCard(cur);
+      renderWrittenRecipe(cur);
+      setStatus(`Adjusted recipe scale to ${goalScale}× (~${Math.round(perServ * baseServ * goalScale)} kcal) for your ${goal} kcal goal.`);
+    });
+    ['calorieGoalInput', 'kcalPerServingInput'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        const cur = recipes.find((r) => r.id === activeId);
+        if (cur) updateCalorieUI(cur);
+      });
+    });
     document.getElementById('scaleSelect').addEventListener('change', () => {
+      goalScale = null;
       const cur = recipes.find((r) => r.id === activeId);
       if (cur) {
+        updateCalorieUI(cur);
         drawRecipeCard(cur);
         renderWrittenRecipe(cur);
       }
@@ -2898,10 +3032,11 @@
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 5,
+        schemaVersion: 6,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
+        calorieGoal: parseFloat(document.getElementById('calorieGoalInput').value) || 650,
         recipes
       };
       const zipBlob = buildZip([
@@ -2939,6 +3074,9 @@
         if (parsed.location) {
           document.getElementById('locationInput').value = parsed.location;
           localStorage.setItem('squared_away_loc', parsed.location);
+        }
+        if (parsed.calorieGoal) {
+          document.getElementById('calorieGoalInput').value = parsed.calorieGoal;
         }
         if (parsed.theme && THEMES[parsed.theme]) {
           document.documentElement.setAttribute('data-theme', parsed.theme);
