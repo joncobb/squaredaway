@@ -625,6 +625,25 @@
       .view-pane.active { overflow: auto; }
     }
 
+  
+    .recipe-list button {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .dish-icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .dish-title-text {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body>
@@ -8671,6 +8690,103 @@
       visible.forEach((o) => mkChip(o, o));
     }
 
+    
+    function getDishShapeSvg(recipe) {
+      const title = String(recipe.title || '').toLowerCase();
+      const tags = (recipe.tags || []).map((t) => String(t).toLowerCase());
+      const diets = (recipe.diet || []).map((d) => String(d).toLowerCase());
+      const has = (...words) => words.some((w) => title.includes(w) || tags.includes(w));
+
+      let body = '';
+      // Burger / Sandwich / Panini / Club
+      if (has('burger', 'sandwich', 'panini', 'club')) {
+        body = `<rect x="4" y="6" width="16" height="4" rx="2" fill="#e0a458"/>
+                <rect x="3" y="11" width="18" height="2" rx="1" fill="#52b768"/>
+                <rect x="3.5" y="13.5" width="17" height="3" rx="1" fill="#8b4513"/>
+                <rect x="4" y="17" width="16" height="3" rx="1.2" fill="#d49345"/>`;
+      }
+      // Pizza / Flatbread
+      else if (has('pizza', 'flatbread')) {
+        body = `<polygon points="12,3 21,20 3,20" fill="#e0a458" stroke="#c85a32" stroke-width="1.2"/>
+                <circle cx="12" cy="11" r="1.7" fill="#d62828"/>
+                <circle cx="9" cy="16" r="1.7" fill="#d62828"/>
+                <circle cx="15" cy="15.5" r="1.6" fill="#d62828"/>`;
+      }
+      // Taco / Quesadilla / Wrap
+      else if (has('taco', 'quesadilla', 'fajita', 'wrap')) {
+        body = `<path d="M3 18 A9 9 0 0 1 21 18 Z" fill="#e9c46a" stroke="#b58328" stroke-width="1"/>
+                <path d="M6 16 Q12 10 18 16" fill="none" stroke="#52b768" stroke-width="2"/>
+                <circle cx="10" cy="15" r="1.2" fill="#e76f51"/>
+                <circle cx="14" cy="15" r="1.2" fill="#e76f51"/>`;
+      }
+      // Soup / Stew / Chili / Dal / Curry / Borscht / Bowl / Risotto / Oats / Pudding
+      else if (has('soup', 'stew', 'chili', 'dal', 'curry', 'borscht', 'bigos', 'bowl', 'risotto', 'kasha', 'oats', 'pudding', 'parfait', 'polenta')) {
+        const fill = has('chili', 'tomato', 'borscht') ? '#c84b31'
+                   : has('dal', 'curry', 'butter chicken') ? '#e09f3e'
+                   : has('oats', 'pudding', 'parfait', 'polenta') ? '#e6ccb2'
+                   : '#8ac926';
+        body = `<ellipse cx="12" cy="10" rx="8.5" ry="3" fill="${fill}"/>
+                <path d="M3.5 10 Q3.5 20 12 20 Q20.5 20 20.5 10 Z" fill="#d9e2dc" stroke="#6c757d" stroke-width="1"/>
+                <path d="M9 5 Q8 3 9 2 M15 5 Q14 3 15 2" stroke="#eef3ef" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+      }
+      // Salad
+      else if (has('salad', 'tabbouleh', 'boats')) {
+        body = `<circle cx="9" cy="10" r="3.5" fill="#52b768"/>
+                <circle cx="15" cy="10" r="3.5" fill="#40916c"/>
+                <circle cx="12" cy="8.5" r="3" fill="#74c69d"/>
+                <circle cx="12" cy="10.5" r="1.6" fill="#e76f51"/>
+                <path d="M3.5 11.5 Q4 20 12 20 Q20 20 20.5 11.5 Z" fill="#e9ecef" stroke="#6c757d" stroke-width="1"/>`;
+      }
+      // Pasta / Noodles / Spaghetti / Carbonara / Alfredo / Scampi / Pad Thai
+      else if (has('pasta', 'spaghetti', 'noodle', 'carbonara', 'alfredo', 'fettuccine', 'mac and cheese', 'pad thai', 'scampi', 'zoodle', 'stroganoff')) {
+        body = `<ellipse cx="12" cy="14" rx="9" ry="4.5" fill="#f1faee" stroke="#6c757d" stroke-width="1"/>
+                <path d="M6 13 Q12 8 18 13 M7 15 Q12 10 17 15" fill="none" stroke="#e9c46a" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="11" r="1.8" fill="#d62828"/>`;
+      }
+      // Cookies / Brownies / Banana Bread / Pancakes / Bites / Quiche / Toast
+      else if (has('brownie', 'cookie', 'bread', 'pancake', 'bites', 'quiche', 'toast')) {
+        if (has('brownie', 'bread', 'toast')) {
+          body = `<rect x="4" y="6" width="16" height="12" rx="2.5" fill="${has('brownie') ? '#5c3a21' : '#c68b59'}" stroke="#3e2723" stroke-width="1"/>
+                  <line x1="4" y1="12" x2="20" y2="12" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>`;
+        } else {
+          body = `<circle cx="12" cy="12" r="8" fill="#d4a373" stroke="#8d5524" stroke-width="1"/>
+                  <circle cx="9.5" cy="9.5" r="1.3" fill="#3e2723"/>
+                  <circle cx="15" cy="10.5" r="1.3" fill="#3e2723"/>
+                  <circle cx="11" cy="15" r="1.3" fill="#3e2723"/>
+                  <circle cx="15" cy="15.5" r="1" fill="#3e2723"/>`;
+        }
+      }
+      // Fish / Salmon / Cod / Tuna / Scallops / Mussels / Sardine / Gravlax
+      else if (has('salmon', 'fish', 'cod', 'tuna', 'scallop', 'mussel', 'sardine', 'gravlax', 'crab') || diets.includes('pescatarian')) {
+        body = `<ellipse cx="11" cy="12" rx="7.5" ry="4.5" fill="#e07a5f" stroke="#b5523b" stroke-width="1"/>
+                <polygon points="18,12 22,8.5 22,15.5" fill="#e07a5f"/>
+                <circle cx="7.5" cy="11" r="1" fill="#141916"/>`;
+      }
+      // Eggs / Shakshuka / Omelette / Frittata
+      else if (has('egg', 'shakshuka', 'omelette', 'frittata')) {
+        body = `<ellipse cx="12" cy="12" rx="8.5" ry="6.5" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1"/>
+                <circle cx="12" cy="12" r="3.4" fill="#ffb703"/>`;
+      }
+      // Steak / Chicken / Pork / Meatballs / Pierogi / Schnitzel / Default Plate
+      else if (has('steak', 'ribeye', 'pork', 'beef', 'chicken', 'schnitzel', 'meatball', 'carnitas', 'pierogi', 'sausage', 'kielbasa')) {
+        if (has('meatball', 'pierogi')) {
+          body = `<circle cx="8.5" cy="10.5" r="3.8" fill="#8b4513"/>
+                  <circle cx="15.5" cy="10.5" r="3.8" fill="#a0522d"/>
+                  <circle cx="12" cy="15.5" r="3.8" fill="#7f3d12"/>`;
+        } else {
+          body = `<ellipse cx="12" cy="12.5" rx="8.5" ry="5.5" fill="#9e4736" stroke="#6c2c20" stroke-width="1"/>
+                  <path d="M8 10 L10 15 M12 9 L14 15 M16 10 L17.5 14" stroke="#f2cc8f" stroke-width="1.2" opacity="0.7"/>`;
+        }
+      }
+      // Default veggie / plate
+      else {
+        body = `<circle cx="12" cy="12" r="8.5" fill="#e9ecef" stroke="#6c757d" stroke-width="1"/>
+                <circle cx="12" cy="12" r="5" fill="#52b768"/>`;
+      }
+
+      return `<svg class="dish-icon-svg" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+    }
+
     function renderList(filter = '') {
       const list = document.getElementById('recipeList');
       list.innerHTML = '';
@@ -8713,7 +8829,7 @@
         grouped.get(origin).forEach((r) => {
           const li = document.createElement('li');
           const btn = document.createElement('button');
-          btn.type = 'button'; btn.textContent = r.title;
+          btn.type = 'button'; btn.innerHTML = getDishShapeSvg(r) + `<span class="dish-title-text">${r.title}</span>`;
           if (r.id === activeId) btn.classList.add('active');
           btn.onclick = () => selectRecipe(r.id);
           li.appendChild(btn); list.appendChild(li);
@@ -8922,7 +9038,7 @@
       const origin = inferOrigin(recipe);
       const dietTxt = (recipe.diet || []).map((d) => String(d).replace(/-/g, ' ')).join(', ') || 'general';
       document.getElementById('dishHeroMeta').innerHTML =
-        `<strong>${recipe.title}</strong>Origin: ${origin} · Diet: ${dietTxt} · ~${recipe.kcalPerServing || 350} kcal/serving`;
+        `<strong style="display:flex;align-items:center;gap:0.4rem;">${getDishShapeSvg(recipe)}<span>${recipe.title}</span></strong>Origin: ${origin} · Diet: ${dietTxt} · ~${recipe.kcalPerServing || 350} kcal/serving`;
 
       // Always render the crisp local illustration immediately so nothing ever hangs
       renderFallbackDishArt(c, recipe);
