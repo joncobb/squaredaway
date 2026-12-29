@@ -7,7 +7,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 - `bg-kitchen.png` — Cozy dark-mode bakery & kitchen food wallpaper pattern.
 - `hands-apple.png` — Top-bar graphic of hands holding a fresh red apple.
 - `manifest.json` — PWA install metadata.
-- `sw.js` — Offline service worker (`squared-away-v14`).
+- `sw.js` — Offline service worker (`squared-away-v15`).
 
 ## Quick Start
 1. Unzip the `squared-away` folder.
@@ -54,3 +54,6 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 
 ## Visual Step-Grid Editor
 - Inside **Guided Form**, add, edit, or remove Fibonacci canvas blocks using column (`Col 1`–`Col 5`), start row, row span, and label fields (use `\n` for line breaks), and click **Preview on Canvas** before saving.
+
+## Database Recovery (`v15`)
+- Added a **Restore DB** button next to **+ New Card** in the sidebar to re-seed all 103 built-in recipes into IndexedDB anytime (clearing any stuck deleted-ID filters without wiping custom cards).

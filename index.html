@@ -665,8 +665,9 @@
         <option value="raw-vegan">Raw Vegan</option>
       </select>
       <ul class="recipe-list" id="recipeList"></ul>
-      <div style="margin-top:0.85rem; display:flex; gap:0.4rem;">
+      <div style="margin-top:0.85rem; display:flex; gap:0.4rem; flex-wrap:wrap;">
         <button class="btn primary" id="newRecipeBtn" style="flex:1;">+ New Card</button>
+        <button class="btn" id="restoreDbBtn" type="button" title="Reload all 103 built-in recipes">Restore DB</button>
       </div>
     </aside>
 
@@ -9175,6 +9176,20 @@
       document.getElementById('jsonEditor').focus();
     });
 
+    document.getElementById('restoreDbBtn').addEventListener('click', async () => {
+      if (!confirm('Restore all 103 built-in recipes into your local database? Your custom cards with unique IDs will be kept.')) return;
+      localStorage.removeItem('squared_away_deleted_ids');
+      for (const r of SEED_RECIPES) {
+        await saveRecipeToDB(r);
+      }
+      recipes = await getAllRecipes();
+      populateOriginControls();
+      if (recipes.length) {
+        selectRecipe(recipes[0].id);
+      }
+      setStatus(`Restored ${SEED_RECIPES.length} built-in recipes (${recipes.length} total in wiki).`);
+    });
+
     document.getElementById('newRecipeBtn').addEventListener('click', () => {
       const selOrigin = document.getElementById('editorOriginSelect').value;
       const customOrigin = document.getElementById('editorOriginCustom').value.trim();
@@ -9334,7 +9349,7 @@
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 13,
+        schemaVersion: 14,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
