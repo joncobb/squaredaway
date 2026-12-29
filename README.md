@@ -7,7 +7,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 - `bg-kitchen.png` — Cozy dark-mode bakery & kitchen food wallpaper pattern.
 - `hands-apple.png` — Top-bar graphic of hands holding a fresh red apple.
 - `manifest.json` — PWA install metadata.
-- `sw.js` — Offline service worker (`squared-away-v12`).
+- `sw.js` — Offline service worker (`squared-away-v13`).
 
 ## Quick Start
 1. Unzip the `squared-away` folder.
@@ -47,3 +47,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 - Every recipe now includes a `diet` array of markers (e.g., `vegan`, `vegetarian`, `lacto-ovo-vegetarian`, `pescatarian`, `omnivore`, `high-protein`, `low-carb`, `gluten-free`, `whole-food`, `raw-vegan`, `carnivore`, `flexitarian`).
 - Added **10 dishes per category** across Vegan, Vegetarian, Pescatarian, Omnivore, High-Protein, Low-Carb / Keto, Gluten-Free, and Whole-Food / Mediterranean.
 - Filter the sidebar with the **All Diets** dropdown or click any diet badge under a recipe title.
+
+## Guided Form & JSON Wiki Editor
+- Edit any card's title, origin category (or custom origin), tags, diet checkboxes, calories/servings, prep, directions, and ingredient rows directly in **Guided Form**, or switch to **Raw JSON**.
+- Use **Duplicate as New Card** to fork any recipe into a new editable card.

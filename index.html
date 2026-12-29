@@ -487,6 +487,91 @@
       background: #101412;
       color: #e4ede6;
     }
+    .editor-tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin: 0.65rem 0;
+      flex-wrap: wrap;
+    }
+    .editor-tab {
+      padding: 0.35rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .editor-tab.active {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .field-box input, .field-box select, .field-box textarea {
+      width: 100%;
+      padding: 0.45rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .diet-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.7rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      margin-bottom: 0.65rem;
+      font-size: 0.8rem;
+    }
+    .diet-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--ink);
+      cursor: pointer;
+      text-transform: capitalize;
+    }
+    .ing-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+    .ing-row {
+      display: grid;
+      grid-template-columns: 84px 1fr 150px auto;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .ing-row { grid-template-columns: 1fr 1fr; }
+    }
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
     @media print {
       body { background: #fff !important; color: #000 !important; }
       header, aside, .toolbar, .tags, .sources-panel, details.builder, .zoom-hint, .zoom-modal { display: none !important; }
@@ -597,28 +682,92 @@
       </div>
 
       <details class="builder">
-        <summary style="cursor:pointer; font-weight:600; color:var(--accent);">Edit / Add Recipe JSON (Wiki Editor)</summary>
-        <div class="origin-row">
-          <label>Origin category
-            <select id="editorOriginSelect">
-              <option value="Baking & Classics">Baking & Classics</option>
-              <option value="American">American</option>
-              <option value="Chinese">Chinese</option>
-              <option value="Indian">Indian</option>
-              <option value="Mexican">Mexican</option>
-              <option value="German">German</option>
-              <option value="Italian">Italian</option>
-              <option value="French">French</option>
-              <option value="Russian">Russian</option>
-              <option value="Polish">Polish</option>
-              <option value="Swedish">Swedish</option>
-              <option value="__custom__">+ Custom origin...</option>
-            </select>
-          </label>
-          <input type="text" id="editorOriginCustom" placeholder="Enter new origin (e.g. Japanese)" style="display:none; min-width:190px;" />
+        <summary style="cursor:pointer; font-weight:600; color:var(--accent);">Edit / Add Recipe (Form &amp; JSON Wiki Editor)</summary>
+        <div class="editor-tabs" role="tablist">
+          <button type="button" class="editor-tab active" id="tabFormBtn">Guided Form</button>
+          <button type="button" class="editor-tab" id="tabJsonBtn">Raw JSON</button>
         </div>
-        <textarea id="jsonEditor" class="json-editor"></textarea>
-        <button class="btn primary" id="saveEditorBtn">Save Card to Local Wiki</button>
+
+        <div id="formEditorPanel">
+          <div class="form-grid-2">
+            <div class="field-box">
+              <span>Dish Title</span>
+              <input type="text" id="edTitle" placeholder="e.g. Garlic Butter Salmon" />
+            </div>
+            <div class="field-box">
+              <span>Card ID (slug)</span>
+              <input type="text" id="edId" placeholder="auto-generated if blank" />
+            </div>
+            <div class="field-box">
+              <span>Origin Category</span>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                <select id="edOriginSelect" style="flex:1; min-width:140px;">
+                  <option value="Baking & Classics">Baking & Classics</option>
+                  <option value="American">American</option>
+                  <option value="Chinese">Chinese</option>
+                  <option value="Indian">Indian</option>
+                  <option value="Mexican">Mexican</option>
+                  <option value="German">German</option>
+                  <option value="Italian">Italian</option>
+                  <option value="French">French</option>
+                  <option value="Russian">Russian</option>
+                  <option value="Polish">Polish</option>
+                  <option value="Swedish">Swedish</option>
+                  <option value="__custom__">+ Custom origin...</option>
+                </select>
+                <input type="text" id="edOriginCustom" placeholder="New origin..." style="display:none; flex:1; min-width:130px;" />
+              </div>
+            </div>
+            <div class="field-box">
+              <span>Tags (comma separated)</span>
+              <input type="text" id="edTags" placeholder="dinner, quick, baking" />
+            </div>
+            <div class="field-box">
+              <span>Est. kcal / serving</span>
+              <input type="number" id="edKcal" min="10" max="3000" value="350" />
+            </div>
+            <div class="field-box">
+              <span>Default servings</span>
+              <input type="number" id="edServings" min="1" max="100" value="4" />
+            </div>
+          </div>
+
+          <div class="field-box" style="margin-bottom:0.55rem;">
+            <span>Diet Markers</span>
+            <div id="edDietChecks" class="diet-checks"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-box">
+              <span>Prep Steps (one per line)</span>
+              <textarea id="edPrep" rows="3" placeholder="Preheat oven to 375°F&#10;Line pan with parchment"></textarea>
+            </div>
+            <div class="field-box">
+              <span>Directions (one step per line)</span>
+              <textarea id="edDirections" rows="4" placeholder="Mix ingredients.&#10;Bake until golden."></textarea>
+            </div>
+          </div>
+
+          <div class="field-box">
+            <span>Ingredients (Qty, Unit &amp; Description, Local Search Term)</span>
+            <div id="edIngredientsList" class="ing-editor-list"></div>
+            <div>
+              <button type="button" class="btn" id="addIngRowBtn">+ Add Ingredient</button>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button class="btn primary" id="saveFormBtn" type="button">Save Card to Local Wiki</button>
+            <button class="btn" id="duplicateCardBtn" type="button">Duplicate as New Card</button>
+          </div>
+        </div>
+
+        <div id="jsonEditorPanel" style="display:none;">
+          <textarea id="jsonEditor" class="json-editor"></textarea>
+          <div class="editor-actions">
+            <button class="btn primary" id="saveEditorBtn" type="button">Save JSON to Local Wiki</button>
+          </div>
+        </div>
       </details>
     </section>
   </main>
@@ -8492,6 +8641,13 @@
 
       renderOriginChips(origins);
 
+      const edSel2 = document.getElementById('edOriginSelect');
+      if (edSel2) {
+        const prev2 = edSel2.value || 'Baking & Classics';
+        edSel2.innerHTML = origins.map((o) => `<option value="${o}">${o}</option>`).join('') +
+          '<option value="__custom__">+ Custom origin...</option>';
+        edSel2.value = origins.includes(prev2) ? prev2 : origins[0];
+      }
       const editorSel = document.getElementById('editorOriginSelect');
       const prevEd = editorSel.value || 'Baking & Classics';
       editorSel.innerHTML = origins.map((o) => `<option value="${o}">${o}</option>`).join('') +
@@ -8604,6 +8760,7 @@
       const originVal = inferOrigin(found);
       found.origin = originVal;
       document.getElementById('jsonEditor').value = JSON.stringify(found, null, 2);
+      populateFormFromRecipe(found);
       const edSel = document.getElementById('editorOriginSelect');
       const edCustom = document.getElementById('editorOriginCustom');
       if (Array.from(edSel.options).some((opt) => opt.value === originVal)) {
@@ -8675,6 +8832,120 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('No recipe cards yet — click + New Card', 240, 70);
       renderList(document.getElementById('searchInput').value);
+    }
+
+    const DIET_OPTIONS = [
+      'vegan', 'vegetarian', 'lacto-ovo-vegetarian', 'lacto-vegetarian',
+      'pescatarian', 'omnivore', 'carnivore', 'flexitarian',
+      'high-protein', 'low-carb', 'keto', 'gluten-free', 'whole-food', 'raw-vegan'
+    ];
+
+    function renderDietCheckboxes(selected = []) {
+      const box = document.getElementById('edDietChecks');
+      if (!box) return;
+      const selSet = new Set((selected || []).map((d) => String(d).toLowerCase()));
+      box.innerHTML = '';
+      DIET_OPTIONS.forEach((d) => {
+        const lbl = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = d;
+        cb.checked = selSet.has(d);
+        lbl.appendChild(cb);
+        lbl.appendChild(document.createTextNode(d.replace(/-/g, ' ')));
+        box.appendChild(lbl);
+      });
+    }
+
+    function addIngredientRow(ing = { qty: 1, unit: '', query: '' }) {
+      const list = document.getElementById('edIngredientsList');
+      const row = document.createElement('div');
+      row.className = 'ing-row';
+      row.innerHTML = `
+        <input type="number" step="0.05" class="ing-qty" value="${ing.qty ?? 1}" aria-label="Quantity" />
+        <input type="text" class="ing-unit" value="${(ing.unit || '').replace(/"/g, '&quot;')}" placeholder="e.g. cup chopped onion" aria-label="Unit and ingredient" />
+        <input type="text" class="ing-query" value="${(ing.query || '').replace(/"/g, '&quot;')}" placeholder="Search term" aria-label="Search query" />
+        <button type="button" class="btn ing-remove" title="Remove">✕</button>
+      `;
+      row.querySelector('.ing-remove').onclick = () => {
+        if (list.children.length > 1) row.remove();
+      };
+      list.appendChild(row);
+    }
+
+    function populateFormFromRecipe(recipe) {
+      const originVal = inferOrigin(recipe);
+      document.getElementById('edTitle').value = recipe.title || '';
+      document.getElementById('edId').value = recipe.id || '';
+      document.getElementById('edTags').value = (recipe.tags || []).join(', ');
+      document.getElementById('edKcal').value = recipe.kcalPerServing || 350;
+      document.getElementById('edServings').value = recipe.defaultServings || 4;
+      document.getElementById('edPrep').value = (recipe.prep || []).join('\n');
+      document.getElementById('edDirections').value = (recipe.directions || []).join('\n');
+
+      const sel = document.getElementById('edOriginSelect');
+      const custom = document.getElementById('edOriginCustom');
+      if (Array.from(sel.options).some((o) => o.value === originVal)) {
+        sel.value = originVal;
+        custom.style.display = 'none';
+        custom.value = '';
+      } else {
+        sel.value = '__custom__';
+        custom.style.display = 'inline-block';
+        custom.value = originVal;
+      }
+
+      renderDietCheckboxes(recipe.diet || []);
+      const ingList = document.getElementById('edIngredientsList');
+      ingList.innerHTML = '';
+      const ings = recipe.ingredients && recipe.ingredients.length ? recipe.ingredients : [{ qty: 1, unit: '', query: '' }];
+      ings.forEach((i) => addIngredientRow(i));
+    }
+
+    function buildRecipeFromForm(existingRecipe = null) {
+      const title = document.getElementById('edTitle').value.trim();
+      if (!title) throw new Error('Please enter a dish title.');
+      const rawId = document.getElementById('edId').value.trim();
+      const id = rawId || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('recipe-' + Date.now());
+      const selVal = document.getElementById('edOriginSelect').value;
+      const customVal = document.getElementById('edOriginCustom').value.trim();
+      const origin = selVal === '__custom__' ? (customVal || 'Custom') : selVal;
+      const tags = document.getElementById('edTags').value.split(',').map((t) => t.trim()).filter(Boolean);
+      const diet = Array.from(document.querySelectorAll('#edDietChecks input:checked')).map((cb) => cb.value);
+      const kcalPerServing = Math.max(10, parseFloat(document.getElementById('edKcal').value) || 350);
+      const defaultServings = Math.max(1, parseFloat(document.getElementById('edServings').value) || 4);
+      const prep = document.getElementById('edPrep').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const directions = document.getElementById('edDirections').value.split('\n').map((s) => s.trim()).filter(Boolean);
+
+      const ingredients = Array.from(document.querySelectorAll('#edIngredientsList .ing-row')).map((row) => {
+        const qty = Math.max(0.01, parseFloat(row.querySelector('.ing-qty').value) || 1);
+        const unit = row.querySelector('.ing-unit').value.trim() || 'ingredient';
+        const query = row.querySelector('.ing-query').value.trim() || unit;
+        return { qty, unit, query };
+      });
+
+      const span = Math.max(1, ingredients.length);
+      const steps = existingRecipe && Array.isArray(existingRecipe.steps) && existingRecipe.steps.length
+        ? existingRecipe.steps
+        : [
+            { col: 0, start: 0, span: Math.min(2, span), label: 'prep' },
+            { col: 2, start: 0, span, label: 'combine' },
+            { col: 4, start: 0, span, label: 'cook &\nserve' }
+          ];
+
+      return {
+        id,
+        origin,
+        diet,
+        kcalPerServing,
+        defaultServings,
+        title,
+        tags,
+        prep,
+        ingredients,
+        steps,
+        directions
+      };
     }
 
     async function init() {
@@ -8835,6 +9106,8 @@
         ]
       };
       document.getElementById('jsonEditor').value = JSON.stringify(blank, null, 2);
+      populateFormFromRecipe(blank);
+      document.getElementById('tabFormBtn').click();
       const details = document.querySelector('details.builder');
       details.open = true;
       details.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8842,6 +9115,61 @@
       setStatus('Drafting a new card — edit the JSON below and click Save Card to Local Wiki.');
     });
 
+    document.getElementById('tabFormBtn').addEventListener('click', () => {
+      document.getElementById('tabFormBtn').classList.add('active');
+      document.getElementById('tabJsonBtn').classList.remove('active');
+      document.getElementById('formEditorPanel').style.display = 'block';
+      document.getElementById('jsonEditorPanel').style.display = 'none';
+    });
+    document.getElementById('tabJsonBtn').addEventListener('click', () => {
+      try {
+        const cur = recipes.find((r) => r.id === activeId) || null;
+        const built = buildRecipeFromForm(cur);
+        document.getElementById('jsonEditor').value = JSON.stringify(built, null, 2);
+      } catch {}
+      document.getElementById('tabJsonBtn').classList.add('active');
+      document.getElementById('tabFormBtn').classList.remove('active');
+      document.getElementById('formEditorPanel').style.display = 'none';
+      document.getElementById('jsonEditorPanel').style.display = 'block';
+    });
+    document.getElementById('edOriginSelect').addEventListener('change', (e) => {
+      document.getElementById('edOriginCustom').style.display = e.target.value === '__custom__' ? 'inline-block' : 'none';
+    });
+    document.getElementById('addIngRowBtn').addEventListener('click', () => addIngredientRow());
+    document.getElementById('saveFormBtn').addEventListener('click', async () => {
+      try {
+        const cur = recipes.find((r) => r.id === activeId) || null;
+        const built = buildRecipeFromForm(cur);
+        await saveRecipeToDB(built);
+        try {
+          const deletedIds = JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]');
+          if (Array.isArray(deletedIds) && deletedIds.includes(built.id)) {
+            localStorage.setItem('squared_away_deleted_ids', JSON.stringify(deletedIds.filter((x) => x !== built.id)));
+          }
+        } catch {}
+        recipes = await getAllRecipes();
+        populateOriginControls();
+        selectRecipe(built.id);
+        setStatus(`Saved "${built.title}" to local wiki.`);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+    document.getElementById('duplicateCardBtn').addEventListener('click', async () => {
+      try {
+        const cur = recipes.find((r) => r.id === activeId) || null;
+        const built = buildRecipeFromForm(cur);
+        built.id = built.id + '-copy-' + Date.now().toString().slice(-4);
+        built.title = built.title + ' (Copy)';
+        await saveRecipeToDB(built);
+        recipes = await getAllRecipes();
+        populateOriginControls();
+        selectRecipe(built.id);
+        setStatus(`Created copy "${built.title}".`);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
     document.getElementById('saveEditorBtn').addEventListener('click', async () => {
       try {
         const parsed = JSON.parse(document.getElementById('jsonEditor').value);
@@ -8898,7 +9226,7 @@
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 11,
+        schemaVersion: 12,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
