@@ -122,7 +122,53 @@
     .search-box::placeholder, .loc-input::placeholder {
       color: var(--muted);
     }
-    .search-box { width: 100%; margin-bottom: 0.75rem; }
+    .search-box { width: 100%; margin-bottom: 0.55rem; }
+    .origin-filter {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: var(--surface-alt);
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .group-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      padding: 0.55rem 0.4rem 0.2rem;
+      margin-top: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .origin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+    .origin-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+    }
+    .origin-row select, .origin-row input {
+      padding: 0.32rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+    }
     .loc-input { width: 165px; }
     .recipe-list {
       list-style: none;
@@ -433,6 +479,9 @@
   <main>
     <aside class="panel">
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
+      <select id="originFilter" class="origin-filter" aria-label="Filter by origin">
+        <option value="all">All Origins</option>
+      </select>
       <ul class="recipe-list" id="recipeList"></ul>
       <div style="margin-top:0.85rem; display:flex; gap:0.4rem;">
         <button class="btn primary" id="newRecipeBtn" style="flex:1;">+ New Card</button>
@@ -485,6 +534,25 @@
 
       <details class="builder">
         <summary style="cursor:pointer; font-weight:600; color:var(--accent);">Edit / Add Recipe JSON (Wiki Editor)</summary>
+        <div class="origin-row">
+          <label>Origin category
+            <select id="editorOriginSelect">
+              <option value="Baking & Classics">Baking & Classics</option>
+              <option value="American">American</option>
+              <option value="Chinese">Chinese</option>
+              <option value="Indian">Indian</option>
+              <option value="Mexican">Mexican</option>
+              <option value="German">German</option>
+              <option value="Italian">Italian</option>
+              <option value="French">French</option>
+              <option value="Russian">Russian</option>
+              <option value="Polish">Polish</option>
+              <option value="Swedish">Swedish</option>
+              <option value="__custom__">+ Custom origin...</option>
+            </select>
+          </label>
+          <input type="text" id="editorOriginCustom" placeholder="Enter new origin (e.g. Japanese)" style="display:none; min-width:190px;" />
+        </div>
         <textarea id="jsonEditor" class="json-editor"></textarea>
         <button class="btn primary" id="saveEditorBtn">Save Card to Local Wiki</button>
       </details>
@@ -507,6 +575,7 @@
     const SEED_RECIPES = [
       {
         id: 'espresso-brownies',
+        "origin": "Baking & Classics",
         "kcalPerServing": 310,
         "defaultServings": 12,
         title: 'Espresso Brownies',
@@ -541,6 +610,7 @@
       },
       {
         id: 'choc-chip-cookies',
+        "origin": "Baking & Classics",
         "kcalPerServing": 220,
         "defaultServings": 24,
         title: 'Classic Chocolate Chip Cookies',
@@ -576,6 +646,7 @@
       },
       {
         id: 'banana-bread',
+        "origin": "Baking & Classics",
         "kcalPerServing": 240,
         "defaultServings": 10,
         title: 'Banana Bread',
@@ -610,6 +681,7 @@
       },
       {
         "id": "classic-cheeseburger",
+        "origin": "American",
         "kcalPerServing": 540,
         "defaultServings": 4,
         "title": "Classic Cheeseburger",
@@ -707,6 +779,7 @@
       },
       {
         "id": "mac-and-cheese",
+        "origin": "American",
         "kcalPerServing": 480,
         "defaultServings": 6,
         "title": "Baked Mac and Cheese",
@@ -806,6 +879,7 @@
       },
       {
         "id": "kung-pao-chicken",
+        "origin": "Chinese",
         "kcalPerServing": 420,
         "defaultServings": 4,
         "title": "Kung Pao Chicken",
@@ -903,6 +977,7 @@
       },
       {
         "id": "yangzhou-fried-rice",
+        "origin": "Chinese",
         "kcalPerServing": 390,
         "defaultServings": 4,
         "title": "Classic Fried Rice",
@@ -994,6 +1069,7 @@
       },
       {
         "id": "butter-chicken",
+        "origin": "Indian",
         "kcalPerServing": 490,
         "defaultServings": 4,
         "title": "Butter Chicken (Murgh Makhani)",
@@ -1097,6 +1173,7 @@
       },
       {
         "id": "chana-masala",
+        "origin": "Indian",
         "kcalPerServing": 340,
         "defaultServings": 4,
         "title": "Chana Masala",
@@ -1189,6 +1266,7 @@
       },
       {
         "id": "carne-asada-tacos",
+        "origin": "Mexican",
         "kcalPerServing": 380,
         "defaultServings": 4,
         "title": "Carne Asada Tacos",
@@ -1280,6 +1358,7 @@
       },
       {
         "id": "guacamole",
+        "origin": "Mexican",
         "kcalPerServing": 180,
         "defaultServings": 6,
         "title": "Classic Guacamole",
@@ -1359,6 +1438,7 @@
       },
       {
         "id": "wiener-schnitzel",
+        "origin": "German",
         "kcalPerServing": 520,
         "defaultServings": 4,
         "title": "Classic Schnitzel",
@@ -1451,6 +1531,7 @@
       },
       {
         "id": "german-potato-salad",
+        "origin": "German",
         "kcalPerServing": 290,
         "defaultServings": 6,
         "title": "Warm German Potato Salad",
@@ -1542,6 +1623,7 @@
       },
       {
         "id": "spaghetti-carbonara",
+        "origin": "Italian",
         "kcalPerServing": 560,
         "defaultServings": 4,
         "title": "Spaghetti alla Carbonara",
@@ -1624,6 +1706,7 @@
       },
       {
         "id": "margherita-pizza",
+        "origin": "Italian",
         "kcalPerServing": 410,
         "defaultServings": 4,
         "title": "Margherita Pizza",
@@ -1711,6 +1794,7 @@
       },
       {
         "id": "boeuf-bourguignon",
+        "origin": "French",
         "kcalPerServing": 510,
         "defaultServings": 4,
         "title": "Boeuf Bourguignon",
@@ -1803,6 +1887,7 @@
       },
       {
         "id": "french-onion-soup",
+        "origin": "French",
         "kcalPerServing": 360,
         "defaultServings": 4,
         "title": "French Onion Soup",
@@ -1895,6 +1980,7 @@
       },
       {
         "id": "beef-stroganoff",
+        "origin": "Russian",
         "kcalPerServing": 530,
         "defaultServings": 4,
         "title": "Beef Stroganoff",
@@ -1992,6 +2078,7 @@
       },
       {
         "id": "classic-borscht",
+        "origin": "Russian",
         "kcalPerServing": 210,
         "defaultServings": 6,
         "title": "Classic Beet Borscht",
@@ -2083,6 +2170,7 @@
       },
       {
         "id": "pierogi-ruskie",
+        "origin": "Polish",
         "kcalPerServing": 370,
         "defaultServings": 4,
         "title": "Potato & Cheese Pierogi",
@@ -2169,6 +2257,7 @@
       },
       {
         "id": "polish-bigos",
+        "origin": "Polish",
         "kcalPerServing": 440,
         "defaultServings": 6,
         "title": "Polish Hunter's Stew (Bigos)",
@@ -2249,6 +2338,7 @@
       },
       {
         "id": "swedish-meatballs",
+        "origin": "Swedish",
         "kcalPerServing": 460,
         "defaultServings": 4,
         "title": "Swedish Meatballs (Köttbullar)",
@@ -2340,6 +2430,7 @@
       },
       {
         "id": "swedish-gravad-lax",
+        "origin": "Swedish",
         "kcalPerServing": 320,
         "defaultServings": 4,
         "title": "Gravlax Dill Sauce & Crisp Toast",
@@ -2827,20 +2918,85 @@
       });
     }
 
+    const KNOWN_ORIGINS = [
+      'Baking & Classics', 'American', 'Chinese', 'Indian', 'Mexican',
+      'German', 'Italian', 'French', 'Russian', 'Polish', 'Swedish'
+    ];
+
+    function inferOrigin(r) {
+      if (r.origin && r.origin.trim()) return r.origin.trim();
+      const tags = (r.tags || []).map((t) => t.toLowerCase());
+      for (const o of KNOWN_ORIGINS) {
+        if (tags.includes(o.toLowerCase())) return o;
+      }
+      if (tags.includes('baking') || tags.includes('cookies') || tags.includes('quick-bread')) return 'Baking & Classics';
+      return 'Other';
+    }
+
+    function populateOriginControls() {
+      const origins = Array.from(new Set([...KNOWN_ORIGINS, ...recipes.map(inferOrigin)])).sort((a, b) => {
+        const ia = KNOWN_ORIGINS.indexOf(a);
+        const ib = KNOWN_ORIGINS.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      const filterEl = document.getElementById('originFilter');
+      const prevFilter = filterEl.value || 'all';
+      filterEl.innerHTML = '<option value="all">All Origins</option>' +
+        origins.map((o) => `<option value="${o}">${o}</option>`).join('');
+      filterEl.value = origins.includes(prevFilter) || prevFilter === 'all' ? prevFilter : 'all';
+
+      const editorSel = document.getElementById('editorOriginSelect');
+      const prevEd = editorSel.value || 'Baking & Classics';
+      editorSel.innerHTML = origins.map((o) => `<option value="${o}">${o}</option>`).join('') +
+        '<option value="__custom__">+ Custom origin...</option>';
+      editorSel.value = origins.includes(prevEd) ? prevEd : origins[0];
+    }
+
     function renderList(filter = '') {
       const list = document.getElementById('recipeList');
       list.innerHTML = '';
       const q = filter.replace(/\[\[|\]\]/g, '').trim().toLowerCase();
-      recipes
-        .filter((r) => {
-          if (!q) return true;
-          return (
-            r.title.toLowerCase().includes(q) ||
-            (r.tags || []).some((t) => t.toLowerCase().includes(q)) ||
-            (r.ingredients || []).some((i) => i.unit.toLowerCase().includes(q))
-          );
-        })
-        .forEach((r) => {
+      const originFilter = (document.getElementById('originFilter')?.value || 'all');
+
+      const filtered = recipes.filter((r) => {
+        const origin = inferOrigin(r);
+        if (originFilter !== 'all' && origin !== originFilter) return false;
+        if (!q) return true;
+        return (
+          r.title.toLowerCase().includes(q) ||
+          origin.toLowerCase().includes(q) ||
+          (r.tags || []).some((t) => t.toLowerCase().includes(q)) ||
+          (r.ingredients || []).some((i) => i.unit.toLowerCase().includes(q))
+        );
+      });
+
+      const grouped = new Map();
+      filtered.forEach((r) => {
+        const o = inferOrigin(r);
+        if (!grouped.has(o)) grouped.set(o, []);
+        grouped.get(o).push(r);
+      });
+
+      const sortedOrigins = Array.from(grouped.keys()).sort((a, b) => {
+        const ia = KNOWN_ORIGINS.indexOf(a);
+        const ib = KNOWN_ORIGINS.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      sortedOrigins.forEach((origin) => {
+        const header = document.createElement('li');
+        header.className = 'group-header';
+        header.textContent = origin;
+        list.appendChild(header);
+
+        grouped.get(origin).forEach((r) => {
           const li = document.createElement('li');
           const btn = document.createElement('button');
           btn.textContent = r.title;
@@ -2849,6 +3005,7 @@
           li.appendChild(btn);
           list.appendChild(li);
         });
+      });
     }
 
     function selectRecipe(id) {
@@ -2856,7 +3013,20 @@
       if (!found) return;
       activeId = found.id;
       document.getElementById('activeTitle').textContent = found.title;
+      const originVal = inferOrigin(found);
+      found.origin = originVal;
       document.getElementById('jsonEditor').value = JSON.stringify(found, null, 2);
+      const edSel = document.getElementById('editorOriginSelect');
+      const edCustom = document.getElementById('editorOriginCustom');
+      if (Array.from(edSel.options).some((opt) => opt.value === originVal)) {
+        edSel.value = originVal;
+        edCustom.style.display = 'none';
+        edCustom.value = '';
+      } else {
+        edSel.value = '__custom__';
+        edCustom.style.display = 'inline-block';
+        edCustom.value = originVal;
+      }
 
       const tagBar = document.getElementById('tagBar');
       tagBar.innerHTML = '';
@@ -2901,6 +3071,7 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
         document.getElementById('themeSelect').value = savedTheme;
       }
+      populateOriginControls();
       drawSpiral();
       selectRecipe(recipes[0].id);
 
@@ -2938,6 +3109,11 @@
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => renderList(e.target.value));
+    document.getElementById('originFilter').addEventListener('change', () => renderList(document.getElementById('searchInput').value));
+    document.getElementById('editorOriginSelect').addEventListener('change', (e) => {
+      const customEl = document.getElementById('editorOriginCustom');
+      customEl.style.display = e.target.value === '__custom__' ? 'inline-block' : 'none';
+    });
     document.getElementById('fitGoalBtn').addEventListener('click', () => {
       const cur = recipes.find((r) => r.id === activeId);
       if (!cur) return;
@@ -2982,8 +3158,14 @@
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
     document.getElementById('newRecipeBtn').addEventListener('click', () => {
+      const selOrigin = document.getElementById('editorOriginSelect').value;
+      const customOrigin = document.getElementById('editorOriginCustom').value.trim();
+      const chosenOrigin = selOrigin === '__custom__' ? (customOrigin || 'Custom') : (selOrigin || 'Baking & Classics');
       const blank = {
         id: 'recipe-' + Date.now(),
+        origin: chosenOrigin,
+        kcalPerServing: 350,
+        defaultServings: 4,
         title: 'New Grid Recipe',
         tags: ['custom'],
         prep: ['Prep pan or station'],
@@ -3011,8 +3193,18 @@
         if (!parsed.id || !parsed.title || !Array.isArray(parsed.ingredients)) {
           throw new Error('Need id, title, and ingredients array.');
         }
+        const edSelVal = document.getElementById('editorOriginSelect').value;
+        const edCustomVal = document.getElementById('editorOriginCustom').value.trim();
+        if (edSelVal === '__custom__' && edCustomVal) {
+          parsed.origin = edCustomVal;
+        } else if (!parsed.origin && edSelVal !== '__custom__') {
+          parsed.origin = edSelVal;
+        } else if (edSelVal !== '__custom__') {
+          parsed.origin = edSelVal;
+        }
         await saveRecipeToDB(parsed);
         recipes = await getAllRecipes();
+        populateOriginControls();
         selectRecipe(parsed.id);
         setStatus(`Saved "${parsed.title}" to IndexedDB.`);
       } catch (err) {
@@ -3032,7 +3224,7 @@
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away',
-        schemaVersion: 6,
+        schemaVersion: 7,
         exportedAt: new Date().toISOString(),
         location: document.getElementById('locationInput').value.trim(),
         theme: document.documentElement.getAttribute('data-theme') || 'dark-green',

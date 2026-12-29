@@ -7,7 +7,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 - `bg-kitchen.png` — Cozy dark-mode bakery & kitchen food wallpaper pattern.
 - `hands-apple.png` — Top-bar graphic of hands holding a fresh red apple.
 - `manifest.json` — PWA install metadata.
-- `sw.js` — Offline service worker (`squared-away-v7`).
+- `sw.js` — Offline service worker (`squared-away-v8`).
 
 ## Quick Start
 1. Unzip the `squared-away` folder.
@@ -28,3 +28,7 @@ A local-first, dark-mode recipe wiki that draws architectural grid-flow recipe c
 
 ## Calorie & Serving Goal Adjustment
 - Set your **Meal goal (kcal)** (defaults to 650 kcal) and **Est. kcal / serving**, then click **Fit to Goal** to rescale ingredients, the `<canvas>` diagram, and the written instructions automatically.
+
+## Dish Origin Categories
+- The sidebar groups all recipes by **origin category** (Baking & Classics, American, Chinese, Indian, Mexican, German, Italian, French, Russian, Polish, Swedish, plus any custom origins you add).
+- Use the **Origin dropdown** in the sidebar to filter, or pick/add an origin category in the **Wiki Editor** when creating or editing a card.
