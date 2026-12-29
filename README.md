@@ -1,4 +1,4 @@
-# squared away — a Fibonacci guide to cooking (`v18`)
+# squared away — a Fibonacci guide to cooking (`v19`)
 
 Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
 
@@ -14,3 +14,5 @@ Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdo
 - Per-dish illustrated header banner above every recipe card
 
 - Live dish photo lookup for the `180x112` thumbnail slot (fitted with `object-fit: cover`) with automatic offline canvas fallback
+
+- Removed stalled live CORS image fetch; added instant local dish illustration + per-card offline image upload (`imageData`) and optional `photoUrl` inside Guided Form

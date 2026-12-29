@@ -589,6 +589,21 @@
             </div>
           </div>
 
+          <div class="form-grid-2">
+            <div class="field-box">
+              <span>Dish Photo URL (optional)</span>
+              <input type="url" id="edPhotoUrl" placeholder="https://... or leave blank for local art" />
+            </div>
+            <div class="field-box">
+              <span>Upload Local Image (saved offline in card)</span>
+              <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+                <input type="file" id="edImageFile" accept="image/*" style="flex:1;" />
+                <button type="button" class="btn" id="clearImageBtn">Clear</button>
+              </div>
+              <input type="hidden" id="edImageData" />
+            </div>
+          </div>
+
           <div class="field-box" style="margin-bottom:0.55rem;">
             <span>Diet Markers</span>
             <div id="edDietChecks" class="diet-checks"></div>
@@ -8523,6 +8538,8 @@
       document.getElementById('edServings').value = recipe.defaultServings || 4;
       document.getElementById('edPrep').value = (recipe.prep || []).join('\n');
       document.getElementById('edDirections').value = (recipe.directions || []).join('\n');
+      document.getElementById('edPhotoUrl').value = recipe.photoUrl || '';
+      document.getElementById('edImageData').value = recipe.imageData || '';
 
       const sel = document.getElementById('edOriginSelect');
       const custom = document.getElementById('edOriginCustom');
@@ -8571,7 +8588,12 @@
         span: Math.max(1, parseInt(row.querySelector('.step-span').value, 10) || 1),
         label: String(row.querySelector('.step-label').value || 'step').split('\\n').join('\n')
       }));
-      return { id, origin, diet, kcalPerServing, defaultServings, title, tags, prep, ingredients, steps, directions };
+      const photoUrl = (document.getElementById('edPhotoUrl')?.value || '').trim();
+      const imageData = (document.getElementById('edImageData')?.value || '').trim();
+      const out = { id, origin, diet, kcalPerServing, defaultServings, title, tags, prep, ingredients, steps, directions };
+      if (photoUrl) out.photoUrl = photoUrl;
+      if (imageData) out.imageData = imageData;
+      return out;
     }
 
     
@@ -8584,43 +8606,74 @@
       return h >>> 0;
     }
 
-    const dishPhotoCache = new Map();
+    function renderFallbackDishArt(c, recipe) {
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      const seed = hashStr((recipe.id || '') + (recipe.title || ''));
+      const tags = (recipe.tags || []).map((t) => String(t).toLowerCase());
+      const diets = (recipe.diet || []).map((d) => String(d).toLowerCase());
+      const theme = currentTheme();
 
-    async function fetchDishPhotoUrl(recipe) {
-      const key = (recipe.id || recipe.title || '').toLowerCase();
-      if (dishPhotoCache.has(key)) return dishPhotoCache.get(key);
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, theme.cellBg);
+      grad.addColorStop(1, theme.bg);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
 
-      const cleanTitle = (recipe.title || '')
-        .replace(/\([^)]*\)/g, '')
-        .replace(/\b(Classic|Authentic|Homemade|Warm|Crispy|Loaded|No-Bake|Hearty|Simple)\b/gi, '')
-        .trim();
-      const variants = [
-        cleanTitle + ' food',
-        recipe.title + ' dish',
-        (recipe.origin ? recipe.origin + ' ' : '') + cleanTitle
-      ];
-      const pickIdx = hashStr(key) % 5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(w * 0.82, h * 0.85, 62, Math.PI, Math.PI * 1.5);
+      ctx.stroke();
 
-      // Query Wikimedia Commons API for real dish photos matching the dish name
-      for (const q of variants) {
-        try {
-          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q + ' filetype:bitmap')}&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json&origin=*`;
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-          const candidates = pages
-            .map((p) => p.imageinfo && p.imageinfo[0] && (p.imageinfo[0].thumburl || p.imageinfo[0].url))
-            .filter((u) => u && !/\.svg$/i.test(u));
-          if (candidates.length) {
-            const chosen = candidates[pickIdx % candidates.length];
-            dishPhotoCache.set(key, chosen);
-            return chosen;
-          }
-        } catch {}
+      let plateColor = '#e6ece8';
+      let foodColor = theme.line;
+      let accentColor = '#f2b84b';
+      if (tags.includes('chocolate') || tags.includes('cookies') || tags.includes('baking')) {
+        foodColor = '#6e3f27'; accentColor = '#d49a6a';
+      } else if (tags.includes('salmon') || tags.includes('fish') || tags.includes('shrimp') || diets.includes('pescatarian')) {
+        foodColor = '#e07a5f'; accentColor = '#f2cc8f';
+      } else if (tags.includes('beef') || tags.includes('steak') || tags.includes('pork') || tags.includes('chicken')) {
+        foodColor = '#9e4736'; accentColor = '#e09f5a';
+      } else if (tags.includes('soup') || tags.includes('chili') || tags.includes('stew')) {
+        foodColor = '#c85a32'; accentColor = '#8ac926';
+      } else if (diets.includes('vegan') || tags.includes('salad')) {
+        foodColor = '#4ea85e'; accentColor = '#e76f51';
       }
-      dishPhotoCache.set(key, null);
-      return null;
+
+      const cx = w * 0.5, cy = h * 0.58;
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 12, 108, 44, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = plateColor;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 4, 104, 42, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = theme.line; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy + 4, 78, 28, 0, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.fillStyle = foodColor;
+      ctx.beginPath();
+      if (tags.includes('pizza') || tags.includes('flatbread')) ctx.ellipse(cx, cy + 2, 74, 27, 0, 0, Math.PI * 2);
+      else if (tags.includes('soup') || tags.includes('chili') || tags.includes('stew') || tags.includes('bowl')) ctx.ellipse(cx, cy + 4, 72, 24, 0, 0, Math.PI * 2);
+      else ctx.ellipse(cx, cy - 6, 66, 30, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let i = 0; i < 9; i++) {
+        const ang = ((seed + i * 73) % 360) * Math.PI / 180;
+        const radX = 14 + ((seed >> (i % 6)) % 42);
+        const radY = 5 + ((seed + i * 19) % 14);
+        ctx.fillStyle = i % 2 === 0 ? accentColor : '#eef3ef';
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * radX, cy - 4 + Math.sin(ang) * radY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = 'rgba(238,243,239,0.45)';
+      ctx.lineWidth = 2;
+      for (let s = 0; s < 3; s++) {
+        const sx = cx - 32 + s * 32;
+        ctx.beginPath();
+        ctx.moveTo(sx, cy - 44);
+        ctx.quadraticCurveTo(sx - 6, cy - 60, sx + 4, cy - 76);
+        ctx.stroke();
+      }
     }
 
     function drawDishPicture(recipe) {
@@ -8633,58 +8686,28 @@
       document.getElementById('dishHeroMeta').innerHTML =
         `<strong>${recipe.title}</strong>Origin: ${origin} · Diet: ${dietTxt} · ~${recipe.kcalPerServing || 350} kcal/serving`;
 
-      // Render fallback canvas first so there is never an empty box while loading
-      const ctx = c.getContext('2d');
-      const w = c.width, h = c.height;
-      const seed = hashStr((recipe.id || '') + (recipe.title || ''));
-      const theme = currentTheme();
-      ctx.fillStyle = theme.cellBg;
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = theme.text;
-      ctx.font = '600 14px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Loading photo...', w / 2, h / 2);
+      // Always render the crisp local illustration immediately so nothing ever hangs
+      renderFallbackDishArt(c, recipe);
 
-      // If cached photo already exists, use it immediately
-      const cacheKey = (recipe.id || recipe.title || '').toLowerCase();
-      if (dishPhotoCache.has(cacheKey) && dishPhotoCache.get(cacheKey)) {
-        img.src = dishPhotoCache.get(cacheKey);
-        img.style.display = 'block';
-        c.style.display = 'none';
+      const customSrc = (recipe.imageData || recipe.photoUrl || '').trim();
+      if (!customSrc) {
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        c.style.display = 'block';
         return;
       }
 
-      img.style.display = 'none';
-      c.style.display = 'block';
-
       const currentRecipeId = recipe.id;
-      fetchDishPhotoUrl(recipe).then((photoUrl) => {
-        if (activeId !== currentRecipeId) return;
-        if (!photoUrl) {
-          // Keep canvas fallback visible if offline or no image returned
-          const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, theme.cellBg);
-          grad.addColorStop(1, theme.bg);
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = theme.line;
-          ctx.beginPath(); ctx.arc(w / 2, h * 0.58, 42, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = theme.text;
-          ctx.font = '600 13px system-ui, sans-serif';
-          ctx.fillText(recipe.title.slice(0, 26), w / 2, h * 0.9);
-          return;
-        }
-        img.onload = () => {
-          if (activeId !== currentRecipeId) return;
-          c.style.display = 'none';
-          img.style.display = 'block';
-        };
-        img.onerror = () => {
-          img.style.display = 'none';
-          c.style.display = 'block';
-        };
-        img.src = photoUrl;
-      });
+      img.onload = () => {
+        if (activeId !== currentRecipeId || !img.naturalWidth) return;
+        c.style.display = 'none';
+        img.style.display = 'block';
+      };
+      img.onerror = () => {
+        img.style.display = 'none';
+        c.style.display = 'block';
+      };
+      img.src = customSrc;
     }
 
     function selectRecipe(id) {
@@ -8852,6 +8875,39 @@
     });
     document.getElementById('edOriginSelect').addEventListener('change', (e) => {
       document.getElementById('edOriginCustom').style.display = e.target.value === '__custom__' ? 'inline-block' : 'none';
+    });
+    
+    document.getElementById('edImageFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const tmp = new Image();
+        tmp.onload = () => {
+          const maxW = 480;
+          const scale = Math.min(1, maxW / tmp.width);
+          const cw = Math.round(tmp.width * scale);
+          const ch = Math.round(tmp.height * scale);
+          const off = document.createElement('canvas');
+          off.width = cw; off.height = ch;
+          off.getContext('2d').drawImage(tmp, 0, 0, cw, ch);
+          const dataUrl = off.toDataURL('image/jpeg', 0.82);
+          document.getElementById('edImageData').value = dataUrl;
+          const cur = recipes.find((r) => r.id === activeId);
+          if (cur) drawDishPicture({ ...cur, imageData: dataUrl });
+          setStatus('Image attached! Click Save Card to Local Wiki to store it offline.');
+        };
+        tmp.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('clearImageBtn').addEventListener('click', () => {
+      document.getElementById('edImageData').value = '';
+      document.getElementById('edPhotoUrl').value = '';
+      document.getElementById('edImageFile').value = '';
+      const cur = recipes.find((r) => r.id === activeId);
+      if (cur) drawDishPicture({ ...cur, imageData: '', photoUrl: '' });
+      setStatus('Cleared custom image. Click Save Card to Local Wiki to apply.');
     });
     document.getElementById('addIngRowBtn').addEventListener('click', () => addIngredientRow());
     document.getElementById('addStepRowBtn').addEventListener('click', () => addStepRow({ col: 0, start: 0, span: 1, label: 'step' }));
