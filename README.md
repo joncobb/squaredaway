@@ -1,4 +1,4 @@
-# squared away — a Fibonacci guide to cooking (`v25`)
+# squared away — a Fibonacci guide to cooking (`v26`)
 
 Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
 
@@ -33,3 +33,7 @@ Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdo
 ## Fridge & Shelf Matcher
 - Added a **Fridge & Shelf** tab to enter your current **protein, vegetable, starch, toppings, sauces** and check off shelf staples (**sugar, flour, baking powder, baking soda, salt, pepper, vanilla, cocoa, chocolate chips, oats, plus other ingredients**).
 - Filters all recipes live by match percentage (`Any Match`, `50%+`, `75%+`, or `100% Ready Now`) and lists what each dish is missing.
+
+## Standalone App Naming & Icon (`v26`)
+- Renamed the offline export button to **Save Standalone App (SquaredAway)**, saving as `SquaredAway.html`.
+- Added `hands-apple.png` as the favicon and `apple-touch-icon` (and inlined it into exported `SquaredAway.html` files) with `short_name` set to `SquaredAway` in `manifest.json`.

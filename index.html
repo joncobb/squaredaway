@@ -6,6 +6,9 @@
   <title>squared away — a Fibonacci guide to cooking.</title>
   <meta name="theme-color" content="#1c2420" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./hands-apple.png" />
+  <link rel="apple-touch-icon" href="./hands-apple.png" />
+  <meta name="apple-mobile-web-app-title" content="SquaredAway" />
   <style>
     :root {
       --bg-overlay: rgba(16, 20, 18, 0.72);
@@ -1028,7 +1031,7 @@
         <option value="dark-purple">Dark Plum</option>
         <option value="dark-charcoal">Dark Charcoal</option>
       </select>
-      <button class="btn" id="saveOfflineAppBtn" type="button" title="Download a single self-contained index.html with all your recipes and assets to run offline">Save App (index.html)</button>
+      <button class="btn" id="saveOfflineAppBtn" type="button" title="Save a standalone offline SquaredAway app on your device with the apple-with-hands icon">Save Standalone App (SquaredAway)</button>
       <button class="btn primary" id="exportZipBtn" type="button">Export DB (.zip)</button>
       <label class="btn" style="display:inline-flex;align-items:center;">
         Import DB (.zip)
@@ -9983,7 +9986,7 @@
     }
 
     document.getElementById('saveOfflineAppBtn').addEventListener('click', async () => {
-      setStatus('Packaging self-contained offline index.html...');
+      setStatus('Packaging standalone SquaredAway app...');
       try {
         // Clone current document HTML safely by fetching clean index.html if hosted, otherwise using documentElement
         let htmlText = '';
@@ -10001,7 +10004,10 @@
           inlineImageAsDataUrl('./hands-apple.png')
         ]);
         if (bgData) htmlText = htmlText.replace(/url\(['"]?\.\/bg-kitchen\.png['"]?\)/g, `url('${bgData}')`);
-        if (appleData) htmlText = htmlText.replace(/src=['"]\.\/hands-apple\.png['"]/g, `src="${appleData}"`);
+        if (appleData) {
+          htmlText = htmlText.replace(/src=['"]\.\/hands-apple\.png['"]/g, `src="${appleData}"`);
+          htmlText = htmlText.replace(/href=['"]\.\/hands-apple\.png['"]/g, `href="${appleData}"`);
+        }
 
         // Bake the user's current recipes, theme, location, and calorie goal into the standalone file
         const snapshot = {
@@ -10023,12 +10029,12 @@
         const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'index.html';
+        a.download = 'SquaredAway.html';
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        setStatus(`Saved standalone offline index.html with ${recipes.length} recipes! Open it directly on any device.`);
+        setStatus(`Saved standalone SquaredAway app (${recipes.length} recipes) with the apple-with-hands icon! Open SquaredAway.html on any device.`);
       } catch (err) {
         alert('Could not save offline app: ' + err.message);
         setStatus('Offline save failed.');

@@ -1,6 +1,6 @@
 {
   "name": "squared away — a Fibonacci guide to cooking",
-  "short_name": "squared away",
+  "short_name": "SquaredAway",
   "description": "Local-first dark-mode architectural grid-flow recipe wiki drawn on HTML5 Canvas.",
   "start_url": "./index.html",
   "display": "standalone",
