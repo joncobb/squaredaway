@@ -1,4 +1,4 @@
-# squared away — a Fibonacci guide to cooking (`v32`)
+# squared away — a Fibonacci guide to cooking (`v33`)
 
 Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
 
@@ -34,30 +34,34 @@ Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdo
 - Added a **Fridge & Shelf** tab to enter your current **protein, vegetable, starch, toppings, sauces** and check off shelf staples (**sugar, flour, baking powder, baking soda, salt, pepper, vanilla, cocoa, chocolate chips, oats, plus other ingredients**).
 - Filters all recipes live by match percentage (`Any Match`, `50%+`, `75%+`, or `100% Ready Now`) and lists what each dish is missing.
 
-## Standalone App Naming & Icon (`v32`)
+## Standalone App Naming & Icon (`v33`)
 - Renamed the offline export button to **Save Standalone App (SquaredAway)**, saving as `SquaredAway.html`.
 - Added `hands-apple.png` as the favicon and `apple-touch-icon` (and inlined it into exported `SquaredAway.html` files) with `short_name` set to `SquaredAway` in `manifest.json`.
 
-## My Fridge/Shelf Form (`v32`)
+## My Fridge/Shelf Form (`v33`)
 - Renamed the tab to **My Fridge/Shelf** and wrapped all fridge/shelf inputs inside a semantic `<form id="kitchenForm">` with a **See What I Can Make** submit button.
 
-## First-Use Local Profile & One-Stop Store (`v32`)
+## First-Use Local Profile & One-Stop Store (`v33`)
 - Prompts new visitors once with a **Save Your Local Profile** modal (stored strictly in `localStorage`) for optional name, local city/ZIP, preferred one-stop store (**Walmart, Target, Instacart, Kroger, Publix**), default calorie goal, and default diet filter.
 - Reopen anytime from the **Profile** button in the top bar.
 - Added a **One-Stop Shopping** banner inside **Local Sources** to find the nearest preferred store, jump straight to its search, and copy the full recipe shopping list so all ingredients can be bought from one place.
 
-## MyFridge Starting Point (`v32`)
+## MyFridge Starting Point (`v33`)
 - Added a **🧊 MyFridge — What Can I Make?** button directly under the Recipes sidebar controls (with a live database match badge) that opens a quick matcher modal synced with your inventory.
 - Promoted **My Fridge/Shelf** to the first workspace tab so visitors can start there and see what they can make from the active database.
 
-## Show All + MyFridge Narrowing (`v32`)
+## Show All + MyFridge Narrowing (`v33`)
 - Every recipe in the sidebar now displays a live MyFridge match percentage badge and ranks best-matches first when inventory items are entered.
 - Added **All Recipes (MyFridge Off)** toggle + threshold selector (`All + Rank`, `25%+`, `50%+`, `75%+`, `100%`) in the Recipes column, and set **Show All Recipes (Rank by MyFridge)** as the default in **My Fridge/Shelf**.
 
-## 1,000 World Recipes Database (`v32`)
+## 1,000 World Recipes Database (`v33`)
 - Expanded the built-in `SEED_RECIPES` database from 103 to **1,000 world dishes** built around common fridge and pantry staples so **MyFridge** meal planning immediately matches against a rich global catalog.
 
-## Favorites Star, Last-Loaded Dish & MyFridge Off by Default (`v32`)
+## Favorites Star, Last-Loaded Dish & MyFridge Off by Default (`v33`)
 - Added a **☆ Favorite** star button pinned to the upper edge of the screen to toggle favorites on the active dish.
 - Added a **Favorites** tab to browse and open saved favorite dishes.
 - Starts on the **Block Chart** tab with the last-loaded dish, and keeps **MyFridge** off by default until you fill out the form and click **See What I Can Make**.
+
+## MyFridge Off-Switch Fix (`v33`)
+- Added an explicit `myFridgeEnabled` state (always `false` on load even when `localStorage` has saved fridge items).
+- Added **Show All Recipes (Turn Off MyFridge)** inside the **My Fridge/Shelf** form and ensured **Clear All** also resets the filter.

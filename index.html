@@ -10684,8 +10684,7 @@
       const originF = document.getElementById('originFilter').value || 'all';
       const dietF = (document.getElementById('dietFilter').value || 'all').toLowerCase();
 
-      const fridgeActive = !!window.__MYFRIDGE_ACTIVE__;
-      const fridgeTerms = (fridgeActive && typeof getKitchenTerms === 'function') ? getKitchenTerms() : [];
+      const fridgeTerms = (myFridgeEnabled && typeof getKitchenTerms === 'function') ? getKitchenTerms() : [];
       const narrowActive = !!document.getElementById('sidebarNarrowBtn')?.classList.contains('active');
       const threshVal = parseFloat(document.getElementById('sidebarMatchThreshold')?.value || '0');
 
@@ -11523,9 +11522,14 @@
         renderKitchenMatches();
       });
     });
-    document.getElementById('kitchenForm').addEventListener('submit', (e) => { e.preventDefault(); window.__MYFRIDGE_ACTIVE__ = true;
+    document.getElementById('kitchenForm').addEventListener('submit', (e) => { e.preventDefault(); setMyFridgeEnabled(true);
       saveKitchenState();
-      renderKitchenMatches();
+      setMyFridgeEnabled(false);
+      const statsEl = document.getElementById('kitchenStats');
+      const resEl = document.getElementById('kitchenResults');
+      if (statsEl) statsEl.textContent = `Cleared. Showing all ${recipes.length} recipes.`;
+      if (resEl) resEl.innerHTML = '';
+      renderList(document.getElementById('searchInput').value);
     });
     document.getElementById('kitchenMinMatch').addEventListener('change', renderKitchenMatches);
     document.getElementById('kitchenClearBtn').addEventListener('click', () => {
@@ -11694,8 +11698,18 @@
     const sidebarThreshSel = document.getElementById('sidebarMatchThreshold');
     if (sidebarNarrowBtn) {
       sidebarNarrowBtn.addEventListener('click', () => {
+        const terms = typeof getKitchenTerms === 'function' ? getKitchenTerms() : [];
+        if (!myFridgeEnabled && !terms.length) {
+          setStatus('Enter fridge/shelf items in My Fridge/Shelf and click "See What I Can Make" first.');
+          return;
+        }
+        if (!myFridgeEnabled) setMyFridgeEnabled(true);
         const isNarrow = sidebarNarrowBtn.classList.toggle('active');
-        sidebarNarrowBtn.textContent = isNarrow ? 'Narrowed by MyFridge (Click for All)' : 'All Recipes (MyFridge Off)';
+        if (!isNarrow) {
+          setMyFridgeEnabled(false);
+        } else {
+          sidebarNarrowBtn.textContent = 'Narrowed by MyFridge (Click for All)';
+        }
         renderList(document.getElementById('searchInput').value);
       });
     }
@@ -11705,7 +11719,46 @@
       });
     }
 
-    window.__MYFRIDGE_ACTIVE__ = false;
+    let myFridgeEnabled = false;
+
+    function setMyFridgeEnabled(enabled) {
+      myFridgeEnabled = Boolean(enabled);
+      window.__MYFRIDGE_ACTIVE__ = myFridgeEnabled;
+      const badge = document.getElementById('myFridgeMatchCount');
+      const narrowBtn = document.getElementById('sidebarNarrowBtn');
+      if (!myFridgeEnabled) {
+        if (narrowBtn) {
+          narrowBtn.classList.remove('active');
+          narrowBtn.textContent = 'All Recipes (MyFridge Off)';
+        }
+        if (badge) badge.textContent = `${recipes.length} DB`;
+      }
+    }
+
+    function addResetFridgeButton() {
+      const actions = document.querySelector('.kitchen-actions');
+      if (!actions || document.getElementById('kitchenResetFilterBtn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn';
+      btn.id = 'kitchenResetFilterBtn';
+      btn.textContent = 'Show All Recipes (Turn Off MyFridge)';
+      btn.addEventListener('click', () => {
+        setMyFridgeEnabled(false);
+        const sel = document.getElementById('kitchenMinMatch');
+        if (sel) sel.value = 'all';
+        const statsEl = document.getElementById('kitchenStats');
+        const resEl = document.getElementById('kitchenResults');
+        if (statsEl) statsEl.textContent = `MyFridge filter is OFF — showing all ${recipes.length} recipes.`;
+        if (resEl) resEl.innerHTML = '';
+        renderList(document.getElementById('searchInput').value);
+        setStatus('MyFridge turned off; showing all recipes.');
+      });
+      actions.insertBefore(btn, document.getElementById('kitchenClearBtn'));
+    }
+
+    addResetFridgeButton();
+    setMyFridgeEnabled(false);
     init();
   </script>
 
