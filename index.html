@@ -917,6 +917,7 @@
         <option value="dark-purple">Dark Plum</option>
         <option value="dark-charcoal">Dark Charcoal</option>
       </select>
+      <button class="btn" id="saveOfflineAppBtn" type="button" title="Download a single self-contained index.html with all your recipes and assets to run offline">Save App (index.html)</button>
       <button class="btn primary" id="exportZipBtn" type="button">Export DB (.zip)</button>
       <label class="btn" style="display:inline-flex;align-items:center;">
         Import DB (.zip)
@@ -9472,6 +9473,20 @@
     async function init() {
       db = await openDB();
       recipes = await getAllRecipes();
+      if (!recipes.length && window.__SQUARED_AWAY_SNAPSHOT__ && Array.isArray(window.__SQUARED_AWAY_SNAPSHOT__.recipes)) {
+        const snap = window.__SQUARED_AWAY_SNAPSHOT__;
+        for (const r of snap.recipes) await saveRecipeToDB(r);
+        recipes = snap.recipes.slice();
+        if (snap.location && !localStorage.getItem('squared_away_loc')) {
+          localStorage.setItem('squared_away_loc', snap.location);
+        }
+        if (snap.theme && !localStorage.getItem('squared_away_theme')) {
+          localStorage.setItem('squared_away_theme', snap.theme);
+        }
+        if (snap.calorieGoal) {
+          document.getElementById('calorieGoalInput').value = snap.calorieGoal;
+        }
+      }
       let deletedSet = new Set();
       try { deletedSet = new Set(JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]')); } catch {}
       const existingIds = new Set(recipes.map((r) => r.id));
@@ -9498,7 +9513,7 @@
       if (recipes.length) selectRecipe(recipes[0].id);
       else showEmptyState();
       setStatus(`Loaded ${recipes.length} recipes.`);
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
     // Listeners
@@ -9675,6 +9690,77 @@
       if (recipes.length) selectRecipe(recipes[0].id); else showEmptyState();
       setStatus(`Deleted ${label}.`);
     });
+    
+    // Helper to inline a relative image URL as a data URL when exporting a standalone offline index.html
+    async function inlineImageAsDataUrl(url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(blob);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    document.getElementById('saveOfflineAppBtn').addEventListener('click', async () => {
+      setStatus('Packaging self-contained offline index.html...');
+      try {
+        // Clone current document HTML safely by fetching clean index.html if hosted, otherwise using documentElement
+        let htmlText = '';
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+          const res = await fetch(location.href.split('#')[0].split('?')[0]);
+          if (res.ok) htmlText = await res.text();
+        }
+        if (!htmlText) {
+          htmlText = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        }
+
+        // Inline bg-kitchen.png and hands-apple.png so the single file works from file:// on any device
+        const [bgData, appleData] = await Promise.all([
+          inlineImageAsDataUrl('./bg-kitchen.png'),
+          inlineImageAsDataUrl('./hands-apple.png')
+        ]);
+        if (bgData) htmlText = htmlText.replace(/url\(['"]?\.\/bg-kitchen\.png['"]?\)/g, `url('${bgData}')`);
+        if (appleData) htmlText = htmlText.replace(/src=['"]\.\/hands-apple\.png['"]/g, `src="${appleData}"`);
+
+        // Bake the user's current recipes, theme, location, and calorie goal into the standalone file
+        const snapshot = {
+          app: 'squared-away',
+          savedAt: new Date().toISOString(),
+          location: document.getElementById('locationInput').value.trim(),
+          theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
+          calorieGoal: parseFloat(document.getElementById('calorieGoalInput').value) || 650,
+          recipes
+        };
+        const snapJson = JSON.stringify(snapshot).replace(/<\/script/gi, '<\\/script');
+        const snapTag = `<script>window.__SQUARED_AWAY_SNAPSHOT__ = ${snapJson};<\/script>\n`;
+        if (htmlText.includes('</head>')) {
+          htmlText = htmlText.replace('</head>', snapTag + '</head>');
+        } else {
+          htmlText = snapTag + htmlText;
+        }
+
+        const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        setStatus(`Saved standalone offline index.html with ${recipes.length} recipes! Open it directly on any device.`);
+      } catch (err) {
+        alert('Could not save offline app: ' + err.message);
+        setStatus('Offline save failed.');
+      }
+    });
+
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away', schemaVersion: 15, exportedAt: new Date().toISOString(),

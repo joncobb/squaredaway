@@ -1,4 +1,4 @@
-# squared away — a Fibonacci guide to cooking (`v23`)
+# squared away — a Fibonacci guide to cooking (`v24`)
 
 Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
 
@@ -25,3 +25,7 @@ Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdo
 - Responsive phone (`<=768px` slide-out **☰ Recipes** drawer, `100dvh` layout, horizontal tab bar) and tablet (`769px–1024px` compact sidebar) layouts
 
 - Added dynamic **Base Ingredients** tab that aggregates every ingredient across all recipes and automatically updates what each ingredient can be used for whenever a card is added, edited, deleted, or imported
+
+## Save Standalone Offline App (`index.html`)
+- Click **Save App (index.html)** in the top bar to download a single, self-contained `index.html` file with your current recipes, theme, location, calorie goal, and embedded graphics (`bg-kitchen.png` & `hands-apple.png`).
+- Double-click that downloaded `index.html` on any phone, tablet, or computer—it opens and runs offline with no web server needed.
