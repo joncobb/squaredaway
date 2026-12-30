@@ -17,3 +17,5 @@ Restored from the clean `v39` (`v22` UI + **1,000 world dishes**) baseline in `v
 - `v56`: Hardened `#langToggleBtn` click binding, added `<option>`/`title`/`aria-label` restoration, and added a debounced `MutationObserver` so dynamically re-rendered recipe lists and cards stay in German when `DE` is active.
 
 - `v57`: Added high-contrast styled scrollbar, dynamic top/bottom fade gradients, and a clickable `More below ↓` pill on the left sidebar recipe list whenever there is more content to scroll.
+
+- `v58`: Trimmed tablet and phone headroom (`100dvh`, compact header/badges, hidden subtitle on <=1024px, tighter workspace padding) and kept the main workspace and recipe list filling the viewport without dead vertical space.
