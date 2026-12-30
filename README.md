@@ -6,7 +6,7 @@ No accounts, no backend servers, and no tracking. Every visitor gets their own p
 
 ---
 
-## Features Added Since First Conception (through `v35`)
+## Features Added Since First Conception (through `v36`)
 
 ### 1. 1,000-Recipe World Database
 * Expanded from the original baking and classic starters (103 recipes) to **1,000 built-in world dishes** spanning 18 cuisines: **Italian, Mexican, Chinese, Japanese, Korean, Thai, Indian, Mediterranean, Greek, French, German, Polish, Spanish, Moroccan, Middle Eastern, American, Caribbean, and Vietnamese** (plus Baking & Classics).
@@ -72,10 +72,10 @@ No accounts, no backend servers, and no tracking. Every visitor gets their own p
 
 ## Deploying to GitHub Pages
 
-1. Unzip the latest release (`squared-away-git-v35.zip`) so all 9 files sit flat at the repository root:
+1. Unzip the latest release (`squared-away-git-v36.zip`) so all 9 files sit flat at the repository root:
    * `index.html`, `sw.js`, `manifest.json`, `README.md`, `bg-kitchen.png`, `hands-apple.png`, `LICENSE`, `.gitignore`, `.nojekyll`
 2. Upload and commit them to the `main` branch of `https://github.com/joncobb/squaredaway`.
-3. After GitHub Pages finishes deploying (~1 minute), hard-refresh `https://joncobb.github.io/squaredaway/` (`Ctrl+Shift+R` / `Cmd+Shift+R`) so the `squared-away-v35` Service Worker replaces any older cached version.
+3. After GitHub Pages finishes deploying (~1 minute), hard-refresh `https://joncobb.github.io/squaredaway/` (`Ctrl+Shift+R` / `Cmd+Shift+R`) so the `squared-away-v36` Service Worker replaces any older cached version.
 
 ## Local Storage & Data Keys
 * **IndexedDB:** `SquaredAwayWikiDB` (`recipes` store)
@@ -86,11 +86,17 @@ No accounts, no backend servers, and no tracking. Every visitor gets their own p
 * `v13–v16`: Guided Form editor, visual Fibonacci step-grid editor, and clean `v16` rewrite fixing `#editorOriginSelect` crash + **Restore DB** button.
 * `v17–v22`: Sticky **Training** tab, basic-shape SVG dish icons, offline per-card image upload (`imageData`) / `photoUrl`, full-screen no-scroll shell, and responsive phone/tablet layouts.
 * `v23–v27`: Dynamic **Base Ingredients** tab, standalone **Save Standalone App (SquaredAway)** (`SquaredAway.html` with `hands-apple.png` icon), and **My Fridge/Shelf** form.
-* `v28–v35`: First-use local profile + **One-Stop Shopping** banner, **MyFridge** sidebar launcher, 1,000 world recipes, upper-edge **Favorite** star + **Favorites** tab, last-loaded dish startup, and explicit `myFridgeEnabled` off-by-default fix.
+* `v28–v36`: First-use local profile + **One-Stop Shopping** banner, **MyFridge** sidebar launcher, 1,000 world recipes, upper-edge **Favorite** star + **Favorites** tab, last-loaded dish startup, and explicit `myFridgeEnabled` off-by-default fix.
 
-## `v35` Update
+## `v36` Update
 - **MyFridge** is strictly optional: on every load, all filters reset to **All Recipes** and `myFridgeEnabled` starts `false` so all 1,000 recipes are always visible by default.
 
-## `v35` Update
+## `v36` Update
 - Decoupled the Recipes sidebar from **MyFridge** completely so all recipes in the database are always shown.
 - **MyFridge** now acts strictly as a tab/page launcher that opens the **My Fridge/Shelf** matcher form to see what you can make against the database.
+
+## `v36` Update
+- Completely removed the `MyFridge (Optional)` button from the Recipes sidebar and its quick modal so the sidebar is strictly for browsing all 1,000 recipes.
+- Added a live `Showing X of 1000 recipes` counter right above the sidebar list.
+- **My Fridge/Shelf** remains in the main workspace tab bar to match what you have against the database.
+- Switched `sw.js` to a **network-first** strategy for HTML pages so new GitHub Pages uploads appear immediately instead of getting stuck on stale cache.

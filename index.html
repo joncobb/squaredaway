@@ -1359,7 +1359,7 @@
       <div class="sidebar-controls">
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
       <input type="search" id="originSearchInput" class="filter-select" placeholder="Search by origin (e.g. Italian)..." aria-label="Search by origin" />
-      <button type="button" class="myfridge-sidebar-btn" id="sidebarMyFridgeBtn" title="Start here: enter what you have to see what you can make in this database"><span>🧊 MyFridge (Optional)</span><span class="myfridge-badge" id="myFridgeMatchCount">All DB</span></button>
+      
 
       <div id="originChips" class="origin-chips"></div>
       <select id="originFilter" class="filter-select" aria-label="Filter by origin">
@@ -1382,6 +1382,7 @@
         <option value="raw-vegan">Raw Vegan</option>
       </select>
       </div>
+      <div id="sidebarRecipeCount" style="font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem;flex-shrink:0;">Loading recipes...</div>
       <ul class="recipe-list" id="recipeList"></ul>
       <div class="sidebar-footer">
         <button class="btn primary" id="newRecipeBtn" type="button" style="flex:1;">+ New Card</button>
@@ -10579,8 +10580,6 @@
       }).sort((a, b) => b.ratio - a.ratio || b.matched.length - a.matched.length || a.recipe.title.localeCompare(b.recipe.title));
 
       statsEl.textContent = `Checking ${terms.length} items across ${recipes.length} recipes — ${scored.length} matches.`;
-      const badge = document.getElementById('myFridgeMatchCount');
-      if (badge) badge.textContent = `${scored.length} match`;
 
       if (!scored.length) {
         resultsEl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">No recipes meet that match threshold yet. Try lowering the filter or adding a few more items.</div>';
@@ -10684,8 +10683,6 @@
       const dietF = (document.getElementById('dietFilter').value || 'all').toLowerCase();
 
       const fridgeTerms = [];
-      const narrowActive = !!document.getElementById('sidebarNarrowBtn')?.classList.contains('active');
-      const threshVal = parseFloat(document.getElementById('sidebarMatchThreshold')?.value || '0');
 
       const scoredList = recipes.map((r) => {
         const ings = r.ingredients || [];
@@ -10714,6 +10711,8 @@
           (r.ingredients || []).some((i) => String(i.unit || '').toLowerCase().includes(q));
       });
 
+      const countLabel = document.getElementById('sidebarRecipeCount');
+      if (countLabel) countLabel.textContent = `Showing ${filtered.length} of ${recipes.length} recipes`;
       const grouped = new Map();
       filtered.forEach((entry) => {
         const o = inferOrigin(entry.recipe);
@@ -11594,102 +11593,7 @@
     }, 350);
 
     
-    const myFridgeModal = document.getElementById('myFridgeQuickModal');
-    function syncQuickFridgeFromMain() {
-      const map = [
-        ['quickInvProtein', 'invProtein'],
-        ['quickInvVeg', 'invVeg'],
-        ['quickInvStarch', 'invStarch'],
-        ['quickInvOther', 'invOther']
-      ];
-      map.forEach(([qId, mId]) => {
-        const qEl = document.getElementById(qId);
-        const mEl = document.getElementById(mId);
-        if (qEl && mEl) qEl.value = mEl.value;
-      });
-    }
-    function syncMainFridgeFromQuick() {
-      const map = [
-        ['quickInvProtein', 'invProtein'],
-        ['quickInvVeg', 'invVeg'],
-        ['quickInvStarch', 'invStarch'],
-        ['quickInvOther', 'invOther']
-      ];
-      map.forEach(([qId, mId]) => {
-        const qEl = document.getElementById(qId);
-        const mEl = document.getElementById(mId);
-        if (qEl && mEl) mEl.value = qEl.value;
-      });
-      saveKitchenState();
-    }
-    function renderQuickFridgeModal() {
-      const terms = getKitchenTerms();
-      const badge = document.getElementById('myFridgeMatchCount');
-      const statsEl = document.getElementById('myFridgeModalStats');
-      const resEl = document.getElementById('myFridgeModalResults');
-      if (!resEl || !statsEl) return;
-
-      const scored = recipes.map((r) => {
-        const ings = r.ingredients || [];
-        let matched = 0;
-        const missing = [];
-        ings.forEach((ing) => {
-          const hay = (String(ing.query || '') + ' ' + String(ing.unit || '')).toLowerCase();
-          if (terms.some((t) => hay.includes(t))) matched++;
-          else missing.push(ing.query || ing.unit);
         });
-        const total = Math.max(1, ings.length);
-        return { recipe: r, matched, missing, total, ratio: matched / total };
-      }).filter((x) => terms.length ? x.matched >= 1 : true)
-        .sort((a, b) => b.ratio - a.ratio || b.matched - a.matched || a.recipe.title.localeCompare(b.recipe.title));
-
-      const readyCount = scored.filter((x) => x.ratio >= 0.5 && terms.length).length;
-      if (badge) badge.textContent = terms.length ? `${readyCount} match` : `${recipes.length} DB`;
-      statsEl.textContent = terms.length
-        ? `Matched ${scored.length} of ${recipes.length} recipes in your current database (${readyCount} at 50%+).`
-        : `Type what you have in your fridge or pantry above to see what you can make from ${recipes.length} recipes in this database.`;
-
-      resEl.innerHTML = '';
-      scored.slice(0, 24).forEach((item) => {
-        const pct = Math.round(item.ratio * 100);
-        const card = document.createElement('div');
-        card.className = 'match-card' + (pct === 100 ? ' ready' : '');
-        card.innerHTML = `
-          <div class="match-card-top">
-            <strong>${item.recipe.title}</strong>
-            <span class="match-pct">${pct}% (${item.matched}/${item.total})</span>
-          </div>
-          <div class="match-meta">${inferOrigin(item.recipe)} · ~${item.recipe.kcalPerServing || 350} kcal/srv</div>
-          ${item.missing.length ? `<div class="match-missing">Missing: ${item.missing.slice(0, 3).join(', ')}</div>` : '<div class="match-meta" style="color:var(--accent);font-weight:600;">Ready to make!</div>'}
-          <div style="margin-top:0.2rem;"><button type="button" class="btn" style="padding:0.22rem 0.5rem;font-size:0.74rem;">Open Card</button></div>
-        `;
-        card.querySelector('button').onclick = () => {
-          selectRecipe(item.recipe.id);
-          myFridgeModal.classList.remove('open');
-          switchPane('paneDiagram');
-        };
-        resEl.appendChild(card);
-      });
-    }
-
-    document.getElementById('sidebarMyFridgeBtn').addEventListener('click', () => {
-      switchPane('paneKitchen');
-      if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
-    });
-    document.getElementById('closeMyFridgeModalBtn').addEventListener('click', () => myFridgeModal.classList.remove('open'));
-    myFridgeModal.addEventListener('click', (e) => { if (e.target === myFridgeModal) myFridgeModal.classList.remove('open'); });
-    document.getElementById('openFullKitchenTabBtn').addEventListener('click', () => {
-      myFridgeModal.classList.remove('open');
-      switchPane('paneKitchen');
-      renderKitchenMatches();
-    });
-    ['quickInvProtein', 'quickInvVeg', 'quickInvStarch', 'quickInvOther'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', () => {
-        syncMainFridgeFromQuick();
-        renderKitchenMatches();
-        renderQuickFridgeModal();
-      });
-    });
 
     
 
@@ -11760,35 +11664,5 @@
   </div>
 
 
-  <div class="myfridge-quick-modal" id="myFridgeQuickModal" role="dialog" aria-modal="true" aria-labelledby="myFridgeModalTitle">
-    <div class="myfridge-quick-card">
-      <div class="myfridge-quick-head">
-        <h2 id="myFridgeModalTitle">MyFridge (Optional) — See What You Can Make</h2>
-        <div style="display:flex;gap:0.4rem;">
-          <button type="button" class="btn" id="openFullKitchenTabBtn">Open Full Tab</button>
-          <button type="button" class="btn" id="closeMyFridgeModalBtn">✕</button>
-        </div>
-      </div>
-      <div class="myfridge-quick-body">
-        <div class="myfridge-quick-inputs">
-          <label>Proteins (fridge)
-            <input type="text" id="quickInvProtein" placeholder="chicken, eggs, beef, salmon, tofu" />
-          </label>
-          <label>Vegetables (fridge)
-            <input type="text" id="quickInvVeg" placeholder="onion, garlic, spinach, broccoli" />
-          </label>
-          <label>Starches (fridge)
-            <input type="text" id="quickInvStarch" placeholder="rice, pasta, potatoes, tortillas" />
-          </label>
-          <label>Shelf / Pantry Staples
-            <input type="text" id="quickInvOther" placeholder="flour, sugar, olive oil, soy sauce" />
-          </label>
-        </div>
-        <div id="myFridgeModalStats" style="font-size:0.8rem;color:var(--muted);"></div>
-        <div class="kitchen-results" id="myFridgeModalResults"></div>
-      </div>
-    </div>
-  </div>
-
-</body>
+  </body>
 </html>
