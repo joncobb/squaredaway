@@ -1195,6 +1195,7 @@
     </div>
     <div class="header-actions">
       <input type="text" id="locationInput" class="loc-input" value="Hiram, GA" aria-label="Local sourcing location" placeholder="City, State or ZIP" />
+      <button type="button" class="btn" id="langToggleBtn" aria-pressed="false" title="Switch language between English and German">EN / DE</button>
       <select id="themeSelect" class="btn" aria-label="Theme">
         <option value="dark-green">Dark Forest</option>
         <option value="dark-blueprint">Dark Blueprint</option>
@@ -11561,7 +11562,92 @@
       if (typeof setStatus === 'function') setStatus(`Downloaded .ics for Windows Calendar / Outlook (${plan.length} days). Double-click to import.`);
     });
 
-    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
+    
+    const LANG_KEY = 'squared_away_lang';
+    const DE_TEXT = {
+      'Profile': 'Profil',
+      'Save Standalone App (SquaredAway)': 'Eigenständige App speichern (SquaredAway)',
+      'Export DB (.zip)': 'DB exportieren (.zip)',
+      'Import DB (.zip)': 'DB importieren (.zip)',
+      'Restore DB': 'DB wiederherstellen',
+      'Block Chart': 'Blockdiagramm',
+      'Favorites': 'Favoriten',
+      'Recipe Steps': 'Schritte',
+      'Local Sources': 'Lokale Quellen',
+      'Base Ingredients': 'Grundzutaten',
+      'My Fridge/Shelf': 'Mein Kühlschrank/Regal',
+      'Meal Planner': 'Mahlzeitenplaner',
+      'Edit Card': 'Karte bearbeiten',
+      'Surprise Me': 'Überrasch mich',
+      'See What I Can Make': 'Zeigen, was ich kochen kann',
+      'Clear': 'Löschen',
+      'Copy List': 'Liste kopieren',
+      'Shuffle Meals': 'Mahlzeiten mischen',
+      'Calculate & Build Daily Plan': 'Berechnen & Tagesplan erstellen',
+      'Apply Meal Target to App': 'Mahlzeitenziel übernehmen',
+      'Expand to Calendar (15 Days)': 'In Kalender übernehmen (15 Tage)',
+      '15 Days': '15 Tage',
+      '30 Days': '30 Tage',
+      '60 Days': '60 Tage',
+      '90 Days': '90 Tage',
+      'Copy Checklist': 'Checkliste kopieren',
+      'Done': 'Fertig',
+      'Favorite Dishes': 'Lieblingsgerichte',
+      'Suggested Daily Meal Plan': 'Vorgeschlagener Tagesplan',
+      'Add 15, 30, 60, or 90 Days to Your Calendar?': '15, 30, 60 oder 90 Tage in den Kalender übernehmen?',
+      'Pick or Filter': 'Wählen oder filtern',
+      'Check Block Chart / Steps': 'Diagramm / Schritte prüfen',
+      'Match Fridge or Shop': 'Vorrat prüfen oder einkaufen',
+      'a Fibonacci guide to cooking': 'ein Fibonacci-Kochbuch',
+      'Save Your Local Profile': 'Lokales Profil speichern',
+      'Skip for Now': 'Vorerst überspringen',
+      'Save Local Profile': 'Lokales Profil speichern'
+    };
+
+    const EN_TEXT = {};
+    Object.entries(DE_TEXT).forEach(([en, de]) => { EN_TEXT[de] = en; });
+
+    function applyLanguage(lang) {
+      const target = lang === 'de' ? 'de' : 'en';
+      document.documentElement.lang = target;
+      try { localStorage.setItem(LANG_KEY, target); } catch {}
+
+      const toggle = document.getElementById('langToggleBtn');
+      if (toggle) {
+        toggle.textContent = target === 'de' ? 'DE / EN' : 'EN / DE';
+        toggle.setAttribute('aria-pressed', String(target === 'de'));
+        toggle.title = target === 'de' ? 'Auf Englisch umschalten' : 'Auf Deutsch umschalten';
+      }
+
+      const dict = target === 'de' ? DE_TEXT : EN_TEXT;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        const parent = n.parentElement;
+        if (!parent || ['SCRIPT', 'STYLE', 'TEXTAREA'].includes(parent.tagName)) continue;
+        const raw = n.nodeValue;
+        if (!raw) continue;
+        const trimmed = raw.trim();
+        if (dict[trimmed]) {
+          nodes.push([n, raw.replace(trimmed, dict[trimmed])]);
+        }
+      }
+      nodes.forEach(([node, nextVal]) => { node.nodeValue = nextVal; });
+
+      // Translate key placeholders & titles
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.placeholder = target === 'de' ? 'Rezepte suchen...' : 'Search recipes...';
+      const pantryEl = document.getElementById('pantrySearchInput');
+      if (pantryEl) pantryEl.placeholder = target === 'de' ? 'Grundzutaten filtern...' : 'Filter base ingredients...';
+    }
+
+    document.getElementById('langToggleBtn')?.addEventListener('click', () => {
+      const cur = (localStorage.getItem(LANG_KEY) || 'en') === 'de' ? 'de' : 'en';
+      applyLanguage(cur === 'de' ? 'en' : 'de');
+    });
+
+    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en'; applyLanguage(savedLang); });
   </script>
 
   <div class="cal-export-modal" id="calExportModal" role="dialog" aria-modal="true" aria-labelledby="calExportTitle">
