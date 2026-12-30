@@ -5,3 +5,5 @@ Restored from the clean `v39` (`v22` UI + **1,000 world dishes**) baseline in `v
 - Inline favorite star next to the recipe title
 - **Meal Planner** (Mifflin-St Jeor BMR/TDEE + 15/30/60/90-day `.ics` export with meals and on-hand supplies for Google, iPhone/iPad, and Windows)
 - Top-bar **EN / DE** toggle with German block-chart rendering
+
+- `v52`: Fixed calendar start-date bug, multi-line RFC 5545 folding, DTEND + Day 0 stock-up event, and direct download link.

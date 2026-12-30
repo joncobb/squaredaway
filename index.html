@@ -10899,8 +10899,8 @@
     function buildPlanV51(days) {
       const { target } = computeNeedsV51();
       const startVal = document.getElementById('calStartDate')?.value;
-      const base = new Date(); base.setDate(base.getDate() + 1);
-      if (startVal) { const [y, m, d] = startVal.split('-').map(Number); if (y && m && d) Object.assign(base, new Date(y, m - 1, d)); }
+      let base = new Date(); base.setDate(base.getDate() + 1);
+      if (startVal) { const [y, m, d] = startVal.split('-').map(Number); if (y && m && d) base = new Date(y, m - 1, d); }
       const plan = [];
       for (let i = 0; i < days; i++) {
         const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
@@ -10935,29 +10935,94 @@
     }
 
     function foldIcs(lines) {
-      return lines.map((l) => l.length <= 74 ? l : (l.slice(0, 74) + '\r\n ' + l.slice(74))).join('\r\n');
+      const out = [];
+      lines.forEach((l) => {
+        if (l.length <= 74) { out.push(l); return; }
+        let i = 0;
+        while (i < l.length) {
+          const chunk = i === 0 ? l.slice(0, 74) : ' ' + l.slice(i, i + 73);
+          out.push(chunk);
+          i += i === 0 ? 74 : 73;
+        }
+      });
+      return out.join('\r\n');
     }
 
     function exportIcsV51(days, label) {
       const plan = buildPlanV51(days);
+      if (!plan.length) return;
+      const timeVal = (document.getElementById('calEventTime')?.value || '08:00').split(':');
+      const hh = String(Math.max(0, Math.min(23, parseInt(timeVal[0], 10) || 8))).padStart(2, '0');
+      const mm = String(Math.max(0, Math.min(59, parseInt(timeVal[1], 10) || 0))).padStart(2, '0');
+      const endHh = String((parseInt(hh, 10) + 1) % 24).padStart(2, '0');
+
       const supplies = new Set();
       plan.forEach((d) => d.slots.forEach((s) => (s.recipe?.ingredients || []).forEach((i) => supplies.add(i.query || i.unit || ''))));
-      const supList = Array.from(supplies).filter(Boolean).slice(0, 50).join(', ');
+      const supList = Array.from(supplies).filter(Boolean).slice(0, 80).join(', ');
       const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
       const pad = (n) => String(n).padStart(2, '0');
-      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SquaredAway//v51//EN'];
+      const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//SquaredAway//v52//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH'
+      ];
+
+      // Day 0 Stock-Up Reminder
+      const prepDt = new Date(plan[0].date.getFullYear(), plan[0].date.getMonth(), plan[0].date.getDate() - 1);
+      const prepStr = `${prepDt.getFullYear()}${pad(prepDt.getMonth() + 1)}${pad(prepDt.getDate())}T180000`;
+      const prepEnd = `${prepDt.getFullYear()}${pad(prepDt.getMonth() + 1)}${pad(prepDt.getDate())}T183000`;
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:sq52-prep-${days}-${stamp}@local`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${prepStr}`,
+        `DTEND:${prepEnd}`,
+        `SUMMARY:${esc(`SquaredAway: Stock Up for ${days} Days`)}`,
+        `DESCRIPTION:${esc(`Make sure you have these supplies on hand: ${supList}`)}`,
+        'END:VEVENT'
+      );
+
       plan.forEach((d) => {
-        const dtStr = `${d.date.getFullYear()}${pad(d.date.getMonth() + 1)}${pad(d.date.getDate())}T080000`;
-        const desc = d.slots.map((s) => `${s.label} (${s.kcal} kcal): ${s.recipe?.title || ''}`).join(' | ') + ' || On hand: ' + supList;
-        lines.push('BEGIN:VEVENT', `UID:sq51-d${d.day}-${stamp}`, `DTSTAMP:${stamp}`, `DTSTART:${dtStr}`, `SUMMARY:SquaredAway Day ${d.day}/${days}`, `DESCRIPTION:${desc.replace(/[,;]/g, ' ')}`, 'END:VEVENT');
+        const ymd = `${d.date.getFullYear()}${pad(d.date.getMonth() + 1)}${pad(d.date.getDate())}`;
+        const mealBlocks = d.slots.map((s) => {
+          const r = s.recipe || {};
+          const ings = (r.ingredients || []).map((i) => `${i.qty || ''} ${i.unit || ''}`.trim()).join(', ');
+          return `${s.label} (${s.kcal} kcal): ${r.title || ''} — Ingredients: ${ings}`;
+        }).join(' \n ');
+        const desc = `${mealBlocks} \n On hand: ${supList}`;
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:sq52-d${d.day}-${days}-${stamp}@local`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${ymd}T${hh}${mm}00`,
+          `DTEND:${ymd}T${endHh}${mm}00`,
+          `SUMMARY:${esc(`Meal Plan Day ${d.day}/${days} (${d.target} kcal)`)}`,
+          `DESCRIPTION:${esc(desc)}`,
+          'END:VEVENT'
+        );
       });
       lines.push('END:VCALENDAR');
+
+      const fname = `SquaredAway-${days}d-${label}.ics`;
       const blob = new Blob([foldIcs(lines)], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `SquaredAway-${days}d-${label}.ics`; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
       const box = document.getElementById('calPreviewBox');
-      if (box) box.textContent = `Downloaded SquaredAway-${days}d-${label}.ics (${days} days + supplies checklist).`;
+      if (box) {
+        box.innerHTML = `Generated <strong>${fname}</strong> (${days} days + Stock-Up reminder + ingredients).<br><a href="${url}" download="${fname}" style="color:var(--accent);font-weight:700;">Tap / Click here to download ${fname}</a>`;
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 120000);
     }
 
     document.getElementById('plannerForm')?.addEventListener('submit', (e) => { e.preventDefault(); renderPlannerV51(); });
@@ -10965,6 +11030,8 @@
     document.querySelectorAll('.cal-days-trigger').forEach((b) => b.addEventListener('click', () => {
       const d = parseInt(b.getAttribute('data-days'), 10) || 15;
       document.getElementById('calDaysSelect').value = String(d);
+      const sd = document.getElementById('calStartDate');
+      if (sd && !sd.value) { const t = new Date(); t.setDate(t.getDate() + 1); sd.value = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; }
       document.getElementById('calExportModal').classList.add('open');
       document.getElementById('calPreviewBox').textContent = `Ready to export ${d}-day plan + supplies.`;
     }));
