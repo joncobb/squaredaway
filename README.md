@@ -1,67 +1,89 @@
-# squared away — a Fibonacci guide to cooking (`v33`)
+# squared away — a Fibonacci guide to cooking
 
-Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
+A local-first, offline-capable dark-mode recipe wiki and meal-planning app rendered on HTML5 `<canvas>` and hosted as a static site on GitHub Pages (`https://joncobb.github.io/squaredaway/`).
 
-## Included
-- **103 recipes** with `origin` categories, `diet` markers, `kcalPerServing`, and `defaultServings`
-- **Click-to-zoom** HTML5 `<canvas>` Fibonacci grid diagram
-- **Guided Form + Visual Step-Grid Editor + Raw JSON** tabs
-- **Search by origin** (box + quick chips + dropdown), **diet filter**, and **calorie-goal scaling**
-- **Local-location-preserving `.zip` DB export/import** (default anchor: Hiram, GA)
-- **One-click `Restore DB`** button in the sidebar
+No accounts, no backend servers, and no tracking. Every visitor gets their own private copy stored in their browser's IndexedDB (`SquaredAwayWikiDB`) and `localStorage`.
 
-- Sticky top **Training** tab explaining how the Fibonacci block chart works
-- Per-dish illustrated header banner above every recipe card
+---
 
-- Live dish photo lookup for the `180x112` thumbnail slot (fitted with `object-fit: cover`) with automatic offline canvas fallback
+## Features Added Since First Conception (through `v33`)
 
-- Removed stalled live CORS image fetch; added instant local dish illustration + per-card offline image upload (`imageData`) and optional `photoUrl` inside Guided Form
+### 1. 1,000-Recipe World Database
+* Expanded from the original baking and classic starters (103 recipes) to **1,000 built-in world dishes** spanning 18 cuisines: **Italian, Mexican, Chinese, Japanese, Korean, Thai, Indian, Mediterranean, Greek, French, German, Polish, Spanish, Moroccan, Middle Eastern, American, Caribbean, and Vietnamese** (plus Baking & Classics).
+* Built around common fridge and pantry staples (proteins, vegetables, starches, aromatics, and sauces) so meal planning matches easily against what you already have on hand.
+* Every recipe includes structured `origin`, `diet` markers, `kcalPerServing`, `defaultServings`, `tags`, `prep`, `ingredients` (with clean `query` terms), Fibonacci `steps` blocks, and written `directions`.
+* **Restore DB** button in the sidebar re-seeds all 1,000 built-in recipes anytime without wiping custom cards with unique IDs.
 
-- Full-screen `100vh` app-shell layout with zero page scrolling; inner tabs switch between **Block Chart**, **Recipe Steps**, **Local Sources**, and **Edit Card**
+### 2. Fibonacci Block-Chart Canvas & Training Guide
+* Interactive HTML5 `<canvas>` diagram mapping **rows (ingredients)** left-to-right across **5 time-flow columns**: `Col 1 (prep)`, `Col 2 (mix)`, `Col 3 (combine)`, `Col 4 (fold/top)`, and `Col 5 (cook/bake)`.
+* Tall blocks span multiple rows to visually show ingredients joining together at each stage.
+* **Click-to-zoom** full-screen diagram modal (`Esc` or click anywhere to close), plus **Download PNG** and print-friendly stylesheet (`@media print`).
+* Sticky top **Training: How the Block Chart Works** tab toggling a 4-card guide explaining rows, columns, spans, and editing.
 
-- Added inline SVG basic-shape dish icons for every recipe in the sidebar list and dish header banner
+### 3. Visual Guided Form, Step-Grid Editor & Raw JSON
+* Switch seamlessly between **Guided Form** and **Raw JSON** inside the **Edit Card** tab:
+  * **Dish metadata:** Title, ID/slug, origin category (with `+ Custom origin...`), comma-separated tags, kcal/serving, default servings, diet checkboxes, prep steps, and directions.
+  * **Ingredient rows:** Add/remove quantity, unit/description, and local search query.
+  * **Visual Step-Grid Editor (`#edStepsList`):** Customize Fibonacci canvas blocks by selecting column (`Col 1`–`Col 5`), start row, row span, and label (supports `\n` for line breaks), with a live **Preview on Canvas** button before saving.
+  * **Per-card images:** Upload a local JPG/PNG photo (auto-resized to max `480px` JPEG Data URL and saved offline inside IndexedDB and `.zip` backups), link an optional external `photoUrl`, or clear back to the default dish icon.
+  * Full **Edit Card**, **Duplicate as New Card**, and permanent **Delete** support.
 
-- Default dish header now shows the custom basic-shape SVG icon whenever no jpg/png photo is attached; user-uploaded/linked photos automatically replace it
-- Responsive phone (`<=768px` slide-out **☰ Recipes** drawer, `100dvh` layout, horizontal tab bar) and tablet (`769px–1024px` compact sidebar) layouts
+### 4. Dish Icons & Hero Banner
+* Lightweight inline SVG **basic-shape dish icons** for every recipe category (burgers/sandwiches, pizza/flatbread, tacos/wraps, steaming bowls/soups/stews, salads, pasta/noodles, brownies/bread/cookies, fish/seafood, eggs/shakshuka, steaks/cuts/dumplings).
+* Shown next to every recipe in the sidebar and scaled up inside the top dish header whenever no custom JPG/PNG photo is attached.
 
-- Added dynamic **Base Ingredients** tab that aggregates every ingredient across all recipes and automatically updates what each ingredient can be used for whenever a card is added, edited, deleted, or imported
+### 5. MyFridge / Shelf Matcher (Off by Default)
+* Dedicated **My Fridge/Shelf** tab with a semantic `<form>` for:
+  * **In My Fridge:** Protein, Vegetable, and Starch (comma separated).
+  * **Toppings & Sauces:** Toppings, sauces, and fats.
+  * **On My Shelf (Dry & Baking):** One-tap checkboxes for Sugar, Flour, Baking Powder, Baking Soda, Salt, Black Pepper, Vanilla Extract, Cocoa Powder, Chocolate Chips, and Oats, plus an **Other shelf ingredients** field.
+* **Recipes sidebar launcher:** **MyFridge — What Can I Make?** button with a live match badge opening a synced quick-matcher modal.
+* **Explicit off-by-default state (`myFridgeEnabled`):** Starts `false` on every load so all 1,000 recipes remain visible until you submit **See What I Can Make**.
+* Live sidebar match-percentage pills, **All Recipes (MyFridge Off)** narrowing toggle (`All + Rank`, `25%+`, `50%+`, `75%+`, `100%`), **Show All Recipes (Turn Off MyFridge)** reset button, and **Clear All**.
+* Automatically persists fridge/shelf entries in `localStorage` (`squared_away_kitchen`).
 
-## Save Standalone Offline App (`index.html`)
-- Click **Save App (index.html)** in the top bar to download a single, self-contained `index.html` file with your current recipes, theme, location, calorie goal, and embedded graphics (`bg-kitchen.png` & `hands-apple.png`).
-- Double-click that downloaded `index.html` on any phone, tablet, or computer—it opens and runs offline with no web server needed.
+### 6. Dynamic Base Ingredients (Master Pantry)
+* **Base Ingredients** tab automatically aggregates and normalizes every ingredient across all recipes in the active database.
+* Updates live whenever any card is added, edited, duplicated, deleted, or imported.
+* Filter by ingredient or recipe name, sort by **Most Used First**, **A – Z**, or **Single-Dish Only**, click any dish chip to open its block chart, or **Copy List** to the clipboard.
 
-## Fridge & Shelf Matcher
-- Added a **Fridge & Shelf** tab to enter your current **protein, vegetable, starch, toppings, sauces** and check off shelf staples (**sugar, flour, baking powder, baking soda, salt, pepper, vanilla, cocoa, chocolate chips, oats, plus other ingredients**).
-- Filters all recipes live by match percentage (`Any Match`, `50%+`, `75%+`, or `100% Ready Now`) and lists what each dish is missing.
+### 7. Favorites & Last-Loaded Dish
+* Upper-edge **☆ Favorite / ★ Favorite** star button pinned at the top right of the screen to toggle favorites for the active dish.
+* Dedicated **Favorites** tab to browse, open, or remove saved dishes.
+* Automatically remembers the last-loaded recipe (`squared_away_last_recipe_id`) and opens straight to its **Block Chart** on reload.
 
-## Standalone App Naming & Icon (`v33`)
-- Renamed the offline export button to **Save Standalone App (SquaredAway)**, saving as `SquaredAway.html`.
-- Added `hands-apple.png` as the favicon and `apple-touch-icon` (and inlined it into exported `SquaredAway.html` files) with `short_name` set to `SquaredAway` in `manifest.json`.
+### 8. Local Profile, Calorie Scaling & One-Stop Sourcing
+* **First-Use Local Profile modal** (reopenable anytime via **Profile** in the top bar) saving optional name, local city/ZIP, preferred one-stop store (**Walmart, Target, Instacart, Kroger, Publix**), default meal calorie goal, and default diet filter in `localStorage`.
+* **Calorie-goal scaling bar:** Set a target meal calorie goal (kcal) and estimated kcal/serving, then click **Fit to Goal** to automatically rescale all ingredient quantities and block-chart amounts.
+* **One-Stop Shopping banner** inside **Local Sources:** Find your nearest preferred store on Google Maps, jump directly to its search, and copy the full recipe shopping list so all ingredients can be bought from one place—plus per-ingredient links for Maps, Instacart, Target, and Walmart and a **Use GPS** anchor button.
 
-## My Fridge/Shelf Form (`v33`)
-- Renamed the tab to **My Fridge/Shelf** and wrapped all fridge/shelf inputs inside a semantic `<form id="kitchenForm">` with a **See What I Can Make** submit button.
+### 9. Full-Screen Responsive Layout & Themes
+* Locked `100vh × 100vw` no-scroll desktop app shell with independent sidebar scrolling and tabbed workspace panes (**Block Chart, Favorites, Recipe Steps, Local Sources, Base Ingredients, My Fridge/Shelf, Edit Card**).
+* **Tablet (`769px–1024px`):** Compact side-by-side layout.
+* **Phone (`≤768px`):** `100dvh` layout with a slide-out **☰ Recipes** drawer, dark backdrop, and horizontally scrollable tab/action bars.
+* Four built-in dark themes: **Dark Forest**, **Dark Blueprint**, **Dark Plum**, and **Dark Charcoal**.
 
-## First-Use Local Profile & One-Stop Store (`v33`)
-- Prompts new visitors once with a **Save Your Local Profile** modal (stored strictly in `localStorage`) for optional name, local city/ZIP, preferred one-stop store (**Walmart, Target, Instacart, Kroger, Publix**), default calorie goal, and default diet filter.
-- Reopen anytime from the **Profile** button in the top bar.
-- Added a **One-Stop Shopping** banner inside **Local Sources** to find the nearest preferred store, jump straight to its search, and copy the full recipe shopping list so all ingredients can be bought from one place.
+### 10. Portable `.zip` Database & Standalone Offline App (`SquaredAway.html`)
+* **Export DB (.zip) / Import DB (.zip):** Pure-JS ZIP writer/reader exporting all recipes, theme, calorie goal, and metadata (`database.json` + `meta.json`). Importing populates the local wiki while preserving this device's saved local grocery location.
+* **Save Standalone App (SquaredAway):** One-click download of a self-contained `SquaredAway.html` file with your current recipes, theme, location, calorie goal, `bg-kitchen.png`, and `hands-apple.png` embedded as base64 data URLs—runs offline from `file://` on any device.
+* **PWA & App Icon:** `manifest.json` configured with `short_name: "SquaredAway"`, and `hands-apple.png` set as the favicon and `apple-touch-icon` (and inlined into exported standalone files).
 
-## MyFridge Starting Point (`v33`)
-- Added a **🧊 MyFridge — What Can I Make?** button directly under the Recipes sidebar controls (with a live database match badge) that opens a quick matcher modal synced with your inventory.
-- Promoted **My Fridge/Shelf** to the first workspace tab so visitors can start there and see what they can make from the active database.
+---
 
-## Show All + MyFridge Narrowing (`v33`)
-- Every recipe in the sidebar now displays a live MyFridge match percentage badge and ranks best-matches first when inventory items are entered.
-- Added **All Recipes (MyFridge Off)** toggle + threshold selector (`All + Rank`, `25%+`, `50%+`, `75%+`, `100%`) in the Recipes column, and set **Show All Recipes (Rank by MyFridge)** as the default in **My Fridge/Shelf**.
+## Deploying to GitHub Pages
 
-## 1,000 World Recipes Database (`v33`)
-- Expanded the built-in `SEED_RECIPES` database from 103 to **1,000 world dishes** built around common fridge and pantry staples so **MyFridge** meal planning immediately matches against a rich global catalog.
+1. Unzip the latest release (`squared-away-git-v33.zip`) so all 9 files sit flat at the repository root:
+   * `index.html`, `sw.js`, `manifest.json`, `README.md`, `bg-kitchen.png`, `hands-apple.png`, `LICENSE`, `.gitignore`, `.nojekyll`
+2. Upload and commit them to the `main` branch of `https://github.com/joncobb/squaredaway`.
+3. After GitHub Pages finishes deploying (~1 minute), hard-refresh `https://joncobb.github.io/squaredaway/` (`Ctrl+Shift+R` / `Cmd+Shift+R`) so the `squared-away-v33` Service Worker replaces any older cached version.
 
-## Favorites Star, Last-Loaded Dish & MyFridge Off by Default (`v33`)
-- Added a **☆ Favorite** star button pinned to the upper edge of the screen to toggle favorites on the active dish.
-- Added a **Favorites** tab to browse and open saved favorite dishes.
-- Starts on the **Block Chart** tab with the last-loaded dish, and keeps **MyFridge** off by default until you fill out the form and click **See What I Can Make**.
+## Local Storage & Data Keys
+* **IndexedDB:** `SquaredAwayWikiDB` (`recipes` store)
+* **`localStorage`:** `squared_away_loc`, `squared_away_pref_store`, `squared_away_theme`, `squared_away_profile`, `squared_away_profile_seen`, `squared_away_kitchen`, `squared_away_favorites`, `squared_away_last_recipe_id`, `squared_away_deleted_ids`
 
-## MyFridge Off-Switch Fix (`v33`)
-- Added an explicit `myFridgeEnabled` state (always `false` on load even when `localStorage` has saved fridge items).
-- Added **Show All Recipes (Turn Off MyFridge)** inside the **My Fridge/Shelf** form and ensured **Clear All** also resets the filter.
+## Version History (Key Milestones)
+* `v1–v12`: Core dark-mode Fibonacci `<canvas>` cooking wiki, click-to-zoom, pure-JS `.zip` DB export/import, origin/diet filters, calorie scaling, and initial 103-recipe catalog.
+* `v13–v16`: Guided Form editor, visual Fibonacci step-grid editor, and clean `v16` rewrite fixing `#editorOriginSelect` crash + **Restore DB** button.
+* `v17–v22`: Sticky **Training** tab, basic-shape SVG dish icons, offline per-card image upload (`imageData`) / `photoUrl`, full-screen no-scroll shell, and responsive phone/tablet layouts.
+* `v23–v27`: Dynamic **Base Ingredients** tab, standalone **Save Standalone App (SquaredAway)** (`SquaredAway.html` with `hands-apple.png` icon), and **My Fridge/Shelf** form.
+* `v28–v33`: First-use local profile + **One-Stop Shopping** banner, **MyFridge** sidebar launcher, 1,000 world recipes, upper-edge **Favorite** star + **Favorites** tab, last-loaded dish startup, and explicit `myFridgeEnabled` off-by-default fix.
