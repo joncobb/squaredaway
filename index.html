@@ -1359,7 +1359,7 @@
       <div class="sidebar-controls">
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
       <input type="search" id="originSearchInput" class="filter-select" placeholder="Search by origin (e.g. Italian)..." aria-label="Search by origin" />
-      <button type="button" class="myfridge-sidebar-btn" id="sidebarMyFridgeBtn" title="Start here: enter what you have to see what you can make in this database"><span>🧊 MyFridge — What Can I Make?</span><span class="myfridge-badge" id="myFridgeMatchCount">DB</span></button>
+      <button type="button" class="myfridge-sidebar-btn" id="sidebarMyFridgeBtn" title="Start here: enter what you have to see what you can make in this database"><span>🧊 MyFridge (Optional)</span><span class="myfridge-badge" id="myFridgeMatchCount">All DB</span></button>
       <div class="fridge-filter-row"><button type="button" class="fridge-filter-toggle" id="sidebarNarrowBtn" title="Toggle between all recipes and MyFridge-narrowed recipes">All Recipes (MyFridge Off)</button><select class="fridge-thresh-select" id="sidebarMatchThreshold" aria-label="MyFridge narrowing threshold"><option value="0">All + Rank</option><option value="0.25">25%+</option><option value="0.5">50%+</option><option value="0.75">75%+</option><option value="1">100%</option></select></div>
       <div id="originChips" class="origin-chips"></div>
       <select id="originFilter" class="filter-select" aria-label="Filter by origin">
@@ -11061,6 +11061,11 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
         document.getElementById('themeSelect').value = savedTheme;
       }
+      if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
+      if (document.getElementById('originSearchInput')) document.getElementById('originSearchInput').value = '';
+      if (document.getElementById('originFilter')) document.getElementById('originFilter').value = 'all';
+      if (document.getElementById('dietFilter')) document.getElementById('dietFilter').value = 'all';
+      setMyFridgeEnabled(false);
       populateOriginControls();
       drawSpiral();
       if (recipes.length) {
@@ -11729,9 +11734,9 @@
       if (!myFridgeEnabled) {
         if (narrowBtn) {
           narrowBtn.classList.remove('active');
-          narrowBtn.textContent = 'All Recipes (MyFridge Off)';
+          narrowBtn.textContent = 'Showing All Recipes (MyFridge Off)';
         }
-        if (badge) badge.textContent = `${recipes.length} DB`;
+        if (badge) badge.textContent = `${recipes.length} All`;
       }
     }
 
@@ -11808,7 +11813,7 @@
   <div class="myfridge-quick-modal" id="myFridgeQuickModal" role="dialog" aria-modal="true" aria-labelledby="myFridgeModalTitle">
     <div class="myfridge-quick-card">
       <div class="myfridge-quick-head">
-        <h2 id="myFridgeModalTitle">MyFridge — What You Can Make Right Now</h2>
+        <h2 id="myFridgeModalTitle">MyFridge (Optional) — See What You Can Make</h2>
         <div style="display:flex;gap:0.4rem;">
           <button type="button" class="btn" id="openFullKitchenTabBtn">Open Full Tab</button>
           <button type="button" class="btn" id="closeMyFridgeModalBtn">✕</button>
