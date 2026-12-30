@@ -11607,6 +11607,162 @@
     const EN_TEXT = {};
     Object.entries(DE_TEXT).forEach(([en, de]) => { EN_TEXT[de] = en; });
 
+    
+    const DE_ING_MAP = [
+      ['chicken breast', 'Hähnchenbrust'],
+      ['chicken thighs', 'Hähnchenschenkel'],
+      ['ground beef', 'Rinderhackfleisch'],
+      ['sirloin steak', 'Rumpsteak'],
+      ['pork tenderloin', 'Schweinefilet'],
+      ['salmon fillet', 'Lachsfilet'],
+      ['cod fillet', 'Kabeljaufilet'],
+      ['shrimp', 'Garnelen'],
+      ['extra firm tofu', 'fester Tofu'],
+      ['tofu', 'Tofu'],
+      ['chickpeas', 'Kichererbsen'],
+      ['black beans', 'schwarze Bohnen'],
+      ['red lentils', 'rote Linsen'],
+      ['large eggs', 'große Eier'],
+      ['eggs', 'Eier'],
+      ['ground turkey', 'Putenhackfleisch'],
+      ['cremini mushrooms', 'Braune Champignons'],
+      ['mushrooms', 'Champignons'],
+      ['baby spinach', 'Babyspinat'],
+      ['spinach', 'Spinat'],
+      ['broccoli', 'Brokkoli'],
+      ['bell peppers', 'Paprika'],
+      ['yellow onion', 'gelbe Zwiebel'],
+      ['onion', 'Zwiebel'],
+      ['garlic', 'Knoblauch'],
+      ['ginger', 'Ingwer'],
+      ['zucchini', 'Zucchini'],
+      ['diced tomatoes', 'gewürfelte Tomaten'],
+      ['crushed tomatoes', 'passierte Tomaten'],
+      ['cherry tomatoes', 'Cherrytomaten'],
+      ['tomatoes', 'Tomaten'],
+      ['carrots', 'Karotten'],
+      ['green cabbage', 'Weißkohl'],
+      ['cabbage', 'Kohl'],
+      ['frozen peas and carrots', 'TK-Erbsen und Karotten'],
+      ['cucumber', 'Gurke'],
+      ['lacinato kale', 'Schwarzkohl'],
+      ['kale', 'Grünkohl'],
+      ['eggplant', 'Aubergine'],
+      ['asparagus', 'Spargel'],
+      ['lemon', 'Zitrone'],
+      ['lime', 'Limette'],
+      ['olive oil', 'Olivenöl'],
+      ['sesame oil', 'Sesamöl'],
+      ['butter', 'Butter'],
+      ['soy sauce', 'Sojasauce'],
+      ['coconut milk', 'Kokosmilch'],
+      ['parmesan', 'Parmesan'],
+      ['feta', 'Feta'],
+      ['basil', 'Basilikum'],
+      ['oregano', 'Oregano'],
+      ['thyme', 'Thymian'],
+      ['cumin', 'Kreuzkümmel'],
+      ['paprika', 'Paprikapulver'],
+      ['cinnamon', 'Zimt'],
+      ['scallions', 'Frühlingszwiebeln'],
+      ['cilantro', 'Koriander'],
+      ['parsley', 'Petersilie'],
+      ['potatoes', 'Kartoffeln'],
+      ['tortillas', 'Tortillas'],
+      ['noodles', 'Nudeln'],
+      ['pasta', 'Pasta'],
+      ['rice', 'Reis'],
+      ['bread', 'Brot'],
+      ['quinoa', 'Quinoa'],
+      ['polenta', 'Polenta'],
+      ['couscous', 'Couscous'],
+      ['flour', 'Mehl'],
+      ['sugar', 'Zucker'],
+      ['salt', 'Salz'],
+      ['pepper', 'Pfeffer']
+    ];
+
+    const DE_STEP_MAP = {
+      'sear': 'anbraten',
+      'simmer': 'köcheln',
+      'simmer 25m': '25 Min. köcheln',
+      'simmer 20m': '20 Min. köcheln',
+      'roast': 'rösten',
+      'cook': 'garen',
+      'assemble': 'anrichten',
+      'prep': 'vorbereiten',
+      'stir-fry': 'anbraten',
+      'chop': 'schneiden',
+      'toss fresh': 'frisch mischen',
+      'season': 'würzen',
+      'bake 375°f': 'bei 190°C backen',
+      'boil': 'kochen',
+      'toss sauce': 'in Sauce schwenken',
+      'serve hot': 'heiß servieren',
+      'serve over': 'darüber anrichten',
+      'serve warm': 'warm servieren',
+      'chill & serve': 'kühlen & servieren',
+      'rest & serve': 'ruhen & servieren',
+      'fold & serve': 'falten & servieren',
+      'plate': 'anrichten',
+      'garnish': 'garnieren'
+    };
+
+    function translateTextDe(text) {
+      let out = String(text || '');
+      DE_ING_MAP.forEach(([en, de]) => {
+        const re = new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+        out = out.replace(re, (match) => {
+          if (match[0] === match[0].toUpperCase()) {
+            return de.charAt(0).toUpperCase() + de.slice(1);
+          }
+          return de;
+        });
+      });
+      return out;
+    }
+
+    function applyRecipeLanguageToCharts(lang) {
+      const toDe = lang === 'de';
+      recipes.forEach((r) => {
+        if (!r._enSnapshot) {
+          r._enSnapshot = {
+            ingredients: (r.ingredients || []).map((i) => ({ ...i })),
+            steps: (r.steps || []).map((s) => ({ ...s })),
+            prep: (r.prep || []).slice(),
+            directions: (r.directions || []).slice()
+          };
+        }
+        if (!toDe) {
+          r.ingredients = r._enSnapshot.ingredients.map((i) => ({ ...i }));
+          r.steps = r._enSnapshot.steps.map((s) => ({ ...s }));
+          r.prep = r._enSnapshot.prep.slice();
+          r.directions = r._enSnapshot.directions.slice();
+        } else {
+          r.ingredients = r._enSnapshot.ingredients.map((i) => ({
+            ...i,
+            unit: translateTextDe(i.unit),
+            query: translateTextDe(i.query)
+          }));
+          r.steps = r._enSnapshot.steps.map((s) => {
+            const key = String(s.label || '').toLowerCase().trim();
+            return { ...s, label: DE_STEP_MAP[key] || translateTextDe(s.label) };
+          });
+          r.prep = r._enSnapshot.prep.map(translateTextDe);
+          r.directions = r._enSnapshot.directions.map(translateTextDe);
+        }
+      });
+
+      const cur = recipes.find((r) => r.id === activeId) || recipes[0];
+      if (cur) {
+        if (typeof drawRecipeCard === 'function') drawRecipeCard(cur);
+        if (typeof renderWrittenRecipe === 'function') renderWrittenRecipe(cur);
+        if (typeof renderIngredientSources === 'function') renderIngredientSources(cur);
+      }
+      if (typeof renderPantry === 'function') renderPantry();
+      if (typeof renderFavoritesPane === 'function') renderFavoritesPane();
+    }
+
     function applyLanguage(lang) {
       const target = lang === 'de' ? 'de' : 'en';
       document.documentElement.lang = target;
@@ -11640,6 +11796,7 @@
       if (searchEl) searchEl.placeholder = target === 'de' ? 'Rezepte suchen...' : 'Search recipes...';
       const pantryEl = document.getElementById('pantrySearchInput');
       if (pantryEl) pantryEl.placeholder = target === 'de' ? 'Grundzutaten filtern...' : 'Filter base ingredients...';
+      applyRecipeLanguageToCharts(target);
     }
 
     document.getElementById('langToggleBtn')?.addEventListener('click', () => {
