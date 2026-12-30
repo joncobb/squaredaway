@@ -1084,6 +1084,102 @@
       letter-spacing: 0.04em;
     }
 
+  
+    /* === v43: 15-Day Calendar Export (Google, iPhone/iPad, Windows) === */
+    .planner-cal-prompt {
+      background: var(--surface-alt);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .planner-cal-prompt-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .planner-cal-prompt-text strong {
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+    .planner-cal-prompt-text span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .cal-export-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(10, 14, 12, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .cal-export-modal.open { display: flex; }
+    .cal-export-card {
+      width: min(95vw, 560px);
+      max-height: 88dvh;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      overflow-y: auto;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+    }
+    .cal-export-card h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .cal-export-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .cal-platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+    }
+    .cal-platform-btn {
+      padding: 0.6rem 0.7rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      text-align: center;
+    }
+    .cal-platform-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .cal-preview-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
   </style>
 </head>
 <body>
@@ -1386,8 +1482,24 @@
             <div class="planner-stat"><span>Target per Main Meal</span><strong id="mpPerMealOut">&mdash;</strong></div>
           </div>
 
+          <div class="planner-cal-prompt" id="plannerCalPrompt">
+            <div class="planner-cal-prompt-text">
+              <strong>Add 15, 30, 60, or 90 Days to Your Calendar?</strong>
+              <span>Expand flexible meals for any time of the day (breakfast, lunch, or dinner) into Google, iPhone/iPad, or Windows Calendar to stay on your diet goal.</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button type="button" class="btn primary cal-days-trigger" data-days="15">15 Days</button>
+              <button type="button" class="btn primary cal-days-trigger" data-days="30">30 Days</button>
+              <button type="button" class="btn primary cal-days-trigger" data-days="60">60 Days</button>
+              <button type="button" class="btn primary cal-days-trigger" data-days="90">90 Days</button>
+            </div>
+          </div>
+
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
-            <strong style="color:var(--accent);font-size:0.95rem;">Suggested Daily Meal Plan</strong>
+            <div>
+              <strong style="color:var(--accent);font-size:0.95rem;">Suggested Daily Meal Plan</strong>
+              <span style="display:block;font-size:0.76rem;color:var(--muted);">Mix &amp; match — these recipes work for breakfast, lunch, or dinner to stay on your diet goal.</span>
+            </div>
             <button type="button" class="btn" id="mpShuffleBtn">Shuffle Meals</button>
           </div>
           <div class="planner-day-meals" id="plannerDayMeals"></div>
@@ -11211,7 +11323,301 @@
       if (typeof setStatus === 'function') setStatus(`Applied ~${perMainMeal} kcal meal target to active recipe scaling.`);
     });
 
+    
+    let cached15DayPlan = [];
+
+    function getSelectedCalDays() {
+      const v = parseInt(document.getElementById('calDaysSelect')?.value || '15', 10);
+      return [15, 30, 60, 90].includes(v) ? v : 15;
+    }
+
+    function generate15DayPlan(forcedDays) {
+      const daysCount = forcedDays || getSelectedCalDays();
+      const st = savePlannerState();
+      const { dailyTarget } = computeDailyNeeds(st);
+      const startInput = document.getElementById('calStartDate');
+      let baseDate = new Date();
+      baseDate.setDate(baseDate.getDate() + 1); // Start tomorrow by default
+      if (startInput && startInput.value) {
+        const [y, m, d] = startInput.value.split('-').map(Number);
+        if (y && m && d) baseDate = new Date(y, m - 1, d);
+      }
+
+      const plan = [];
+      const usedRecent = new Set();
+      for (let i = 0; i < daysCount; i++) {
+        const d = new Date(baseDate);
+        d.setDate(baseDate.getDate() + i);
+        // Reset recent pool every 5 days so dishes can rotate gently if DB is small
+        if (i % 5 === 0) usedRecent.clear();
+
+        const slotSpecs = [
+          { label: 'Breakfast', target: Math.round(dailyTarget * 0.22) },
+          { label: 'Lunch', target: Math.round(dailyTarget * 0.30) },
+          { label: 'Dinner', target: Math.round(dailyTarget * 0.34) },
+          { label: 'Snack', target: Math.round(dailyTarget * 0.14) }
+        ];
+        const meals = slotSpecs.map((slot) => {
+          const rec = pickBestRecipeForKcal(slot.target, usedRecent);
+          const baseKcal = (rec && rec.kcalPerServing) || 400;
+          const scale = rec ? (slot.target / baseKcal) : 1;
+          return { label: slot.label, target: slot.target, recipe: rec, scale };
+        }).filter((m) => m.recipe);
+
+        plan.push({ dayNum: i + 1, date: d, dailyTarget, meals });
+      }
+      cached15DayPlan = plan;
+      return plan;
+    }
+
+    function computeOnHandList(plan) {
+      const map = new Map();
+      plan.forEach((day) => {
+        day.meals.forEach((m) => {
+          (m.recipe.ingredients || []).forEach((ing) => {
+            const key = String(ing.query || ing.unit || '').toLowerCase().trim();
+            if (!key) return;
+            map.set(key, (map.get(key) || 0) + 1);
+          });
+        });
+      });
+      return Array.from(map.entries())
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([name, count]) => `${name} (${count}x)`);
+    }
+
+    function formatDayRecipeDescription(day, onHand) {
+      const lines = [];
+      const totalDays = (cached15DayPlan && cached15DayPlan.length) || 15;
+      lines.push(`SquaredAway Day ${day.dayNum}/${totalDays} — Target: ~${day.dailyTarget} kcal (Flexible meals for breakfast, lunch, or dinner)`);
+      lines.push('');
+      day.meals.forEach((m) => {
+        const r = m.recipe;
+        const sc = m.scale.toFixed(2);
+        lines.push(`=== ${m.label.toUpperCase()} (~${m.target} kcal): ${r.title} [scale x${sc}] ===`);
+        lines.push(`Origin: ${inferOrigin(r)}`);
+        lines.push('Ingredients:');
+        (r.ingredients || []).forEach((ing) => {
+          const scaledQty = (Number(ing.qty) || 1) * m.scale;
+          const qStr = Number.isInteger(scaledQty) ? String(scaledQty) : scaledQty.toFixed(2).replace(/\.?0+$/, '');
+          lines.push(`- ${qStr} ${ing.unit}`);
+        });
+        if ((r.prep || []).length) {
+          lines.push('Prep: ' + r.prep.join(' | '));
+        }
+        if ((r.directions || []).length) {
+          lines.push('Directions:');
+          r.directions.forEach((step, idx) => lines.push(`${idx + 1}. ${step}`));
+        }
+        lines.push('');
+      });
+      lines.push(`=== MAKE SURE YOU HAVE ON HAND (${totalDays}-DAY PLAN) ===`);
+      lines.push(onHand.slice(0, 40).join(', ') + (onHand.length > 40 ? ` (+${onHand.length - 40} more)` : ''));
+      return lines.join('\n');
+    }
+
+    function escapeIcsText(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function toIcsDateTime(d, hh, mm) {
+      return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(hh)}${pad2(mm)}00`;
+    }
+
+    function build15DayIcs(plan, platformLabel) {
+      const timeVal = (document.getElementById('calEventTime')?.value || '08:00').split(':');
+      const hh = parseInt(timeVal[0], 10) || 8;
+      const mm = parseInt(timeVal[1], 10) || 0;
+      const onHand = computeOnHandList(plan);
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//SquaredAway//Meal Planner//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        `X-WR-CALNAME:SquaredAway ${plan.length}-Day Meal Plan (${platformLabel})`
+      ];
+
+      // Day 0: Dedicated Shopping / On-Hand Prep Reminder
+      const prepDate = new Date(plan[0].date);
+      prepDate.setDate(prepDate.getDate() - 1);
+      lines.push('BEGIN:VEVENT');
+      lines.push(`UID:squaredaway-15d-prep-${stamp}@local`);
+      lines.push(`DTSTAMP:${stamp}`);
+      lines.push(`DTSTART:${toIcsDateTime(prepDate, 18, 0)}`);
+      lines.push(`DTEND:${toIcsDateTime(prepDate, 18, 30)}`);
+      lines.push(`SUMMARY:${escapeIcsText(`SquaredAway: Stock Up for Next ${plan.length} Days`)}`);
+      lines.push(`DESCRIPTION:${escapeIcsText('Make sure you have these ingredients on hand for your 15-day SquaredAway meal plan:\n\n- ' + onHand.join('\n- '))}`);
+      lines.push('END:VEVENT');
+
+      plan.forEach((day) => {
+        const desc = formatDayRecipeDescription(day, onHand);
+        const dinnerTitle = (day.meals.find((m) => m.label === 'Dinner')?.recipe?.title) || 'Meal Plan';
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:squaredaway-day${day.dayNum}-${stamp}@local`);
+        lines.push(`DTSTAMP:${stamp}`);
+        lines.push(`DTSTART:${toIcsDateTime(day.date, hh, mm)}`);
+        lines.push(`DTEND:${toIcsDateTime(day.date, (hh + 1) % 24, mm)}`);
+        lines.push(`SUMMARY:${escapeIcsText(`Meal Plan Day ${day.dayNum}: ${dinnerTitle}`)}`);
+        lines.push(`DESCRIPTION:${escapeIcsText(desc)}`);
+        lines.push('END:VEVENT');
+      });
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    function downloadIcsFile(filename, icsText) {
+      const blob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function openCalExportModal(forcedDays) {
+      const modal = document.getElementById('calExportModal');
+      if (!modal) return;
+      const sel = document.getElementById('calDaysSelect');
+      if (forcedDays && sel) sel.value = String(forcedDays);
+      const daysCount = getSelectedCalDays();
+      const startInput = document.getElementById('calStartDate');
+      if (startInput && !startInput.value) {
+        const tmr = new Date();
+        tmr.setDate(tmr.getDate() + 1);
+        startInput.value = `${tmr.getFullYear()}-${pad2(tmr.getMonth() + 1)}-${pad2(tmr.getDate())}`;
+      }
+      const plan = generate15DayPlan(daysCount);
+      const onHand = computeOnHandList(plan);
+      const titleEl = document.getElementById('calExportTitle');
+      if (titleEl) titleEl.textContent = `Expand ${daysCount}-Day Meal Plan to Calendar`;
+      const lblEl = document.getElementById('calPreviewLabel');
+      if (lblEl) lblEl.textContent = `${daysCount}-Day On-Hand Grocery Checklist Preview:`;
+      const preview = document.getElementById('calPreviewBox');
+      if (preview) {
+        preview.textContent = `${daysCount}-Day Plan Ready (${plan[0].date.toLocaleDateString()} – ${plan[plan.length - 1].date.toLocaleDateString()})\n` +
+          `Flexible meals for breakfast, lunch, or dinner — complete scaled recipes included.\n\n` +
+          `On-Hand Checklist (${onHand.length} unique items):\n- ` + onHand.join('\n- ');
+      }
+      modal.classList.add('open');
+    }
+
+    document.querySelectorAll('.cal-days-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => openCalExportModal(parseInt(btn.getAttribute('data-days'), 10)));
+    });
+    document.getElementById('calDaysSelect')?.addEventListener('change', () => openCalExportModal());
+    document.getElementById('closeCalExportBtn')?.addEventListener('click', () => document.getElementById('calExportModal')?.classList.remove('open'));
+    document.getElementById('calDoneBtn')?.addEventListener('click', () => document.getElementById('calExportModal')?.classList.remove('open'));
+    document.getElementById('calExportModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'calExportModal') e.currentTarget.classList.remove('open');
+    });
+    document.getElementById('regen15DayBtn')?.addEventListener('click', openCalExportModal);
+    document.getElementById('calStartDate')?.addEventListener('change', openCalExportModal);
+
+    document.getElementById('copy15DayListBtn')?.addEventListener('click', async () => {
+      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
+      const onHand = computeOnHandList(plan);
+      const txt = 'SquaredAway 15-Day On-Hand Checklist\n' + onHand.map((i) => `- ${i}`).join('\n');
+      try {
+        await navigator.clipboard.writeText(txt);
+        if (typeof setStatus === 'function') setStatus(`Copied ${plan.length}-day grocery checklist.`);
+      } catch {}
+    });
+
+    document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => {
+      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
+      const ics = build15DayIcs(plan, 'Google');
+      downloadIcsFile(`SquaredAway-${plan.length}-Day-Google.ics`, ics);
+      const onHand = computeOnHandList(plan);
+      const d1 = plan[0];
+      const d1Str = `${d1.date.getFullYear()}${pad2(d1.date.getMonth() + 1)}${pad2(d1.date.getDate())}T080000/${d1.date.getFullYear()}${pad2(d1.date.getMonth() + 1)}${pad2(d1.date.getDate())}T090000`;
+      const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('SquaredAway Meal Plan Day 1')}&dates=${d1Str}&details=${encodeURIComponent(formatDayRecipeDescription(d1, onHand).slice(0, 1800))}`;
+      window.open(gUrl, '_blank', 'noopener');
+      if (typeof setStatus === 'function') setStatus(`Downloaded Google Calendar .ics for all ${plan.length} days + opened Day 1 quick link.`);
+    });
+
+    document.getElementById('exportAppleCalBtn')?.addEventListener('click', () => {
+      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
+      const ics = build15DayIcs(plan, 'iPhone-iPad');
+      downloadIcsFile(`SquaredAway-${plan.length}-Day-Apple.ics`, ics);
+      if (typeof setStatus === 'function') setStatus(`Downloaded .ics for iPhone/iPad Apple Calendar (${plan.length} days). Tap the file to add.`);
+    });
+
+    document.getElementById('exportWindowsCalBtn')?.addEventListener('click', () => {
+      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
+      const ics = build15DayIcs(plan, 'Windows');
+      downloadIcsFile(`SquaredAway-${plan.length}-Day-Windows.ics`, ics);
+      if (typeof setStatus === 'function') setStatus(`Downloaded .ics for Windows Calendar / Outlook (${plan.length} days). Double-click to import.`);
+    });
+
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
   </script>
+
+  <div class="cal-export-modal" id="calExportModal" role="dialog" aria-modal="true" aria-labelledby="calExportTitle">
+    <div class="cal-export-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <h2 id="calExportTitle">Expand Meal Plan to Calendar</h2>
+        <button type="button" class="btn" id="closeCalExportBtn" aria-label="Close">✕</button>
+      </div>
+      <p>Choose your plan length and calendar platform. Every recipe is designed as a flexible meal for <strong>any time of the day</strong> (breakfast, lunch, or dinner) to help you stay on goal for your diet. Each day includes the complete scaled recipe and a consolidated checklist of what to keep on hand.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
+        <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.78rem;color:var(--muted);">Plan Length
+          <select id="calDaysSelect" style="padding:0.4rem 0.55rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);">
+            <option value="15" selected>15 Days</option>
+            <option value="30">30 Days</option>
+            <option value="60">60 Days</option>
+            <option value="90">90 Days</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.78rem;color:var(--muted);">Start Date
+          <input type="date" id="calStartDate" style="padding:0.4rem 0.55rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.78rem;color:var(--muted);">Event Time (Daily)
+          <input type="time" id="calEventTime" value="08:00" style="padding:0.4rem 0.55rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" />
+        </label>
+      </div>
+
+      <div class="cal-platform-grid">
+        <button type="button" class="cal-platform-btn" id="exportGoogleCalBtn">
+          <span style="font-size:1.15rem;">📅</span>
+          <span>Google Calendar</span>
+          <span style="font-size:0.7rem;color:var(--muted);">.ics import + Day 1 quick link</span>
+        </button>
+        <button type="button" class="cal-platform-btn" id="exportAppleCalBtn">
+          <span style="font-size:1.15rem;">🍎</span>
+          <span>iPhone / iPad</span>
+          <span style="font-size:0.7rem;color:var(--muted);">Apple Calendar (.ics)</span>
+        </button>
+        <button type="button" class="cal-platform-btn" id="exportWindowsCalBtn">
+          <span style="font-size:1.15rem;">🪟</span>
+          <span>Windows Calendar</span>
+          <span style="font-size:0.7rem;color:var(--muted);">Outlook / Windows (.ics)</span>
+        </button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <span id="calPreviewLabel" style="font-size:0.78rem;color:var(--muted);">On-Hand Grocery Checklist Preview:</span>
+        <button type="button" class="btn" id="copy15DayListBtn" style="padding:0.22rem 0.55rem;font-size:0.74rem;">Copy Checklist</button>
+      </div>
+      <div class="cal-preview-box" id="calPreviewBox">Generating 15-day plan...</div>
+      <div style="display:flex;justify-content:flex-end;gap:0.45rem;">
+        <button type="button" class="btn" id="regen15DayBtn">Shuffle Meals</button>
+        <button type="button" class="btn" id="calDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
