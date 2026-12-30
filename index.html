@@ -810,20 +810,17 @@
 
   
     .fav-star-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      margin-left: 0.55rem;
-      vertical-align: middle;
+      display: inline-flex; align-items: center; margin-left: 0.45rem; vertical-align: middle;
       background: var(--surface);
       color: var(--muted);
-      border: 1.5px solid var(--accent);
-      border-radius: 999px;
-      padding: 0.22rem 0.65rem;
-      font-size: 0.92rem;
+      border: 2px solid var(--accent);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 0.24rem 0.75rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
     }
     .fav-star-btn.active { background: var(--accent-strong); color: #ffd166; border-color: #ffd166; }
     .favorites-grid, .pantry-grid, .kitchen-results {
@@ -855,330 +852,24 @@
     .one-stop-box { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 9px; padding: 0.6rem 0.75rem; margin-bottom: 0.55rem; display: flex; flex-direction: column; gap: 0.35rem; }
 
   
-    /* === v40: High-Readability Typography & Decision-First Logical Flow === */
-    body {
-      font-size: 15px;
-      line-height: 1.6;
-      letter-spacing: 0.005em;
-    }
-    .brand h1 {
-      font-size: 1.38rem;
-      letter-spacing: -0.015em;
-    }
-    .brand p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
-    .sidebar {
-      padding: 0.85rem;
-      gap: 0.55rem;
-    }
-    .sidebar-section-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin: 0.15rem 0 0.25rem;
-    }
-    .recipe-list button {
-      font-size: 0.9rem;
-      padding: 0.5rem 0.65rem;
-      line-height: 1.35;
-      border-radius: 8px;
-    }
-    .view-tabs {
-      gap: 0.35rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.65rem;
-    }
-    .view-tab-btn {
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-    }
-    .dish-title-row h2, .dish-head h2 {
-      font-size: 1.35rem;
-      line-height: 1.3;
-    }
-    .written-card, .prep-list li, .dir-list li, .ing-list li {
-      font-size: 0.95rem;
-      line-height: 1.62;
-    }
-    .flow-guide-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem 0.75rem;
-      padding: 0.45rem 0.75rem;
-      margin-bottom: 0.55rem;
-      border-radius: 9px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .flow-step {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .flow-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.25rem;
-      height: 1.25rem;
-      border-radius: 999px;
-      background: var(--accent-strong);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-    .decision-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem 0.85rem;
-      margin-bottom: 0.55rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
-    .decision-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 0.85rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .decision-meta strong {
-      color: var(--ink);
-    }
-    .decision-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .btn {
-      font-size: 0.84rem;
-      padding: 0.4rem 0.72rem;
-      line-height: 1.3;
-    }
-    .kitchen-box h3 {
-      font-size: 0.9rem;
-    }
-    .kitchen-box textarea {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      min-height: 52px;
-    }
-    .kitchen-checks {
-      font-size: 0.84rem;
-      gap: 0.35rem 0.75rem;
-    }
-    .match-card strong, .fav-card strong, .pantry-card strong {
-      font-size: 0.94rem;
-      line-height: 1.35;
-    }
-
-  
-    /* === v41: Daily Calorie & Meal Planner === */
-    .planner-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding-right: 0.25rem;
-    }
-    .planner-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.55rem;
-    }
-    .planner-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.7rem 0.8rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .planner-card h3 {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--accent);
-    }
-    .planner-card label {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .planner-card input, .planner-card select {
-      width: 100%;
-      padding: 0.42rem 0.55rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.88rem;
-    }
-    .planner-summary {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.6rem;
-    }
-    .planner-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-    }
-    .planner-stat span {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .planner-stat strong {
-      font-size: 1.25rem;
-      color: var(--ink);
-    }
-    .planner-day-meals {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.55rem;
-    }
-    .meal-slot-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.32rem;
-    }
-    .meal-slot-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-  
-    /* === v43: 15-Day Calendar Export (Google, iPhone/iPad, Windows) === */
-    .planner-cal-prompt {
-      background: var(--surface-alt);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-    }
-    .planner-cal-prompt-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-    .planner-cal-prompt-text strong {
-      font-size: 0.9rem;
-      color: var(--accent);
-    }
-    .planner-cal-prompt-text span {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .cal-export-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 980;
-      background: rgba(10, 14, 12, 0.88);
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .cal-export-modal.open { display: flex; }
-    .cal-export-card {
-      width: min(95vw, 560px);
-      max-height: 88dvh;
-      background: var(--surface);
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      overflow-y: auto;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
-    }
-    .cal-export-card h2 {
-      margin: 0;
-      font-size: 1.1rem;
-      color: var(--accent);
-    }
-    .cal-export-card p {
-      margin: 0;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-    .cal-platform-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.5rem;
-    }
-    .cal-platform-btn {
-      padding: 0.6rem 0.7rem;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.2rem;
-      text-align: center;
-    }
-    .cal-platform-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .cal-preview-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 0.7rem;
-      font-size: 0.76rem;
-      color: var(--muted);
-      max-height: 180px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-    }
+    .planner-panel { display:flex; flex-direction:column; gap:0.65rem; flex:1; min-height:0; overflow-y:auto; padding-right:0.2rem; }
+    .planner-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.5rem; }
+    .planner-card { background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:0.65rem 0.75rem; display:flex; flex-direction:column; gap:0.35rem; }
+    .planner-card h3 { margin:0; font-size:0.88rem; color:var(--accent); }
+    .planner-card label { display:flex; flex-direction:column; gap:0.18rem; font-size:0.76rem; color:var(--muted); }
+    .planner-card input, .planner-card select { width:100%; padding:0.38rem 0.5rem; border-radius:7px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-size:0.86rem; }
+    .planner-summary { background:var(--accent-soft); border:1px solid var(--accent); border-radius:9px; padding:0.65rem 0.8rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:0.5rem; }
+    .planner-stat span { font-size:0.72rem; color:var(--muted); display:block; }
+    .planner-stat strong { font-size:1.15rem; color:var(--ink); }
+    .planner-cal-prompt { background:var(--surface-alt); border:1px solid var(--accent); border-radius:9px; padding:0.65rem 0.8rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; }
+    .planner-day-meals { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.5rem; }
+    .meal-slot-card { background:var(--surface-alt); border:1px solid var(--border); border-radius:9px; padding:0.6rem 0.7rem; display:flex; flex-direction:column; gap:0.28rem; }
+    .cal-export-modal { display:none; position:fixed; inset:0; z-index:980; background:rgba(10,14,12,0.88); align-items:center; justify-content:center; padding:1rem; }
+    .cal-export-modal.open { display:flex; }
+    .cal-export-card { width:min(95vw,560px); max-height:88dvh; background:var(--surface); border:2px solid var(--accent); border-radius:12px; padding:1rem 1.15rem; display:flex; flex-direction:column; gap:0.6rem; overflow-y:auto; }
+    .cal-platform-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.45rem; }
+    .cal-platform-btn { padding:0.55rem; border-radius:8px; border:1px solid var(--border); background:var(--surface-alt); color:var(--ink); font-size:0.8rem; font-weight:600; cursor:pointer; }
+    .cal-preview-box { background:var(--surface-alt); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.65rem; font-size:0.74rem; color:var(--muted); max-height:160px; overflow-y:auto; white-space:pre-wrap; }
 
   </style>
 </head>
@@ -1195,7 +886,7 @@
     </div>
     <div class="header-actions">
       <input type="text" id="locationInput" class="loc-input" value="Hiram, GA" aria-label="Local sourcing location" placeholder="City, State or ZIP" />
-      <button type="button" class="btn" id="langToggleBtn" aria-pressed="false" title="Switch language between English and German">EN / DE</button>
+      <button type="button" class="btn" id="langToggleBtn" aria-pressed="false">EN / DE</button>
       <select id="themeSelect" class="btn" aria-label="Theme">
         <option value="dark-green">Dark Forest</option>
         <option value="dark-blueprint">Dark Blueprint</option>
@@ -1309,14 +1000,6 @@
         <span class="calorie-readout" id="calorieReadout"></span>
       </div>
 
-            <div class="flow-guide-strip" aria-label="How to decide what to make">
-        <span class="flow-step"><span class="flow-num">1</span> Pick or Filter</span>
-        <span>&rarr;</span>
-        <span class="flow-step"><span class="flow-num">2</span> Check Block Chart / Steps</span>
-        <span>&rarr;</span>
-        <span class="flow-step"><span class="flow-num">3</span> Match Fridge or Shop</span>
-        <button type="button" class="btn" id="surpriseMeBtn" style="margin-left:auto;padding:0.24rem 0.65rem;font-size:0.78rem;">Surprise Me</button>
-      </div>
       <div class="view-tabs" role="tablist" aria-label="Recipe view">
         <button type="button" class="view-tab-btn active" data-pane="paneDiagram">Block Chart</button>
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
@@ -1424,84 +1107,41 @@
           <form id="plannerForm" class="planner-grid">
             <div class="planner-card">
               <h3>Your Body Stats</h3>
-              <label>Age (years)
-                <input type="number" id="mpAge" min="14" max="120" value="52" required />
-              </label>
-              <label>Gender (for BMR formula)
-                <select id="mpGender">
-                  <option value="female" selected>Female</option>
-                  <option value="male">Male</option>
-                </select>
-              </label>
-              <label>Current Weight (lbs)
-                <input type="number" id="mpWeightLbs" min="60" max="600" step="0.5" value="155" required />
-              </label>
+              <label>Age (years)<input type="number" id="mpAge" min="14" max="120" value="52" required /></label>
+              <label>Gender (BMR)<select id="mpGender"><option value="female" selected>Female</option><option value="male">Male</option></select></label>
+              <label>Weight (lbs)<input type="number" id="mpWeightLbs" min="60" max="600" step="0.5" value="155" required /></label>
             </div>
             <div class="planner-card">
               <h3>Height &amp; Activity</h3>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
-                <label>Height (ft)
-                  <input type="number" id="mpHeightFt" min="3" max="8" value="6" required />
-                </label>
-                <label>Height (in)
-                  <input type="number" id="mpHeightIn" min="0" max="11" value="0" required />
-                </label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
+                <label>Height (ft)<input type="number" id="mpHeightFt" min="3" max="8" value="6" required /></label>
+                <label>Height (in)<input type="number" id="mpHeightIn" min="0" max="11" value="0" required /></label>
               </div>
-              <label>Activity Level
-                <select id="mpActivity">
-                  <option value="1.2">Sedentary (desk, little exercise)</option>
-                  <option value="1.375">Light (1&ndash;3 days/week)</option>
-                  <option value="1.55" selected>Moderate (3&ndash;5 days/week)</option>
-                  <option value="1.725">Very Active (6&ndash;7 days/week)</option>
-                  <option value="1.9">Athlete / Physical Job</option>
-                </select>
-              </label>
-              <label>Goal
-                <select id="mpGoal">
-                  <option value="0" selected>Maintain &amp; Function Well</option>
-                  <option value="-350">Gentle Fat Loss (-350 kcal/day)</option>
-                  <option value="250">Lean Muscle Gain (+250 kcal/day)</option>
-                </select>
-              </label>
+              <label>Activity<select id="mpActivity"><option value="1.2">Sedentary</option><option value="1.375">Light</option><option value="1.55" selected>Moderate</option><option value="1.725">Very Active</option><option value="1.9">Athlete</option></select></label>
+              <label>Goal<select id="mpGoal"><option value="0" selected>Maintain &amp; Function Well</option><option value="-350">Gentle Fat Loss (-350)</option><option value="250">Lean Gain (+250)</option></select></label>
             </div>
             <div class="planner-card" style="justify-content:space-between;">
-              <div>
-                <h3>Actions</h3>
-                <p style="margin:0.2rem 0 0.5rem;font-size:0.78rem;color:var(--muted);">Uses the Mifflin-St Jeor equation to estimate your Basal Metabolic Rate (BMR) and daily energy needs, then builds a balanced 4-slot day from the 1,000-recipe database.</p>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.4rem;">
-                <button type="submit" class="btn primary">Calculate &amp; Build Daily Plan</button>
-                <button type="button" class="btn" id="mpApplyGoalBtn">Apply Meal Target to App</button>
+              <div><h3>Daily Target</h3><p style="margin:0.2rem 0 0;font-size:0.76rem;color:var(--muted);">Mifflin-St Jeor BMR &amp; TDEE. Meals work for breakfast, lunch, or dinner.</p></div>
+              <div style="display:flex;flex-direction:column;gap:0.35rem;">
+                <button type="submit" class="btn primary">Calculate &amp; Build Plan</button>
+                <button type="button" class="btn" id="mpShuffleBtn">Shuffle Meals</button>
               </div>
             </div>
           </form>
-
-          <div class="planner-summary" id="plannerSummary">
-            <div class="planner-stat"><span>Basal Metabolic Rate (BMR)</span><strong id="mpBmrOut">&mdash;</strong></div>
-            <div class="planner-stat"><span>Daily Maintenance (TDEE)</span><strong id="mpTdeeOut">&mdash;</strong></div>
-            <div class="planner-stat"><span>Recommended Daily Intake</span><strong id="mpTargetOut" style="color:var(--accent);">&mdash;</strong></div>
-            <div class="planner-stat"><span>Target per Main Meal</span><strong id="mpPerMealOut">&mdash;</strong></div>
+          <div class="planner-summary">
+            <div class="planner-stat"><span>BMR</span><strong id="mpBmrOut">&mdash;</strong></div>
+            <div class="planner-stat"><span>TDEE</span><strong id="mpTdeeOut">&mdash;</strong></div>
+            <div class="planner-stat"><span>Daily Goal</span><strong id="mpTargetOut" style="color:var(--accent);">&mdash;</strong></div>
+            <div class="planner-stat"><span>Per Main Meal</span><strong id="mpPerMealOut">&mdash;</strong></div>
           </div>
-
-          <div class="planner-cal-prompt" id="plannerCalPrompt">
-            <div class="planner-cal-prompt-text">
-              <strong>Add 15, 30, 60, or 90 Days to Your Calendar?</strong>
-              <span>Expand flexible meals for any time of the day (breakfast, lunch, or dinner) into Google, iPhone/iPad, or Windows Calendar to stay on your diet goal.</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          <div class="planner-cal-prompt">
+            <div><strong style="color:var(--accent);font-size:0.88rem;">Expand to Calendar (15, 30, 60, or 90 Days)?</strong><div style="font-size:0.76rem;color:var(--muted);">Includes complete scaled recipes + on-hand supplies for Google, iPhone/iPad, or Windows.</div></div>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
               <button type="button" class="btn primary cal-days-trigger" data-days="15">15 Days</button>
               <button type="button" class="btn primary cal-days-trigger" data-days="30">30 Days</button>
               <button type="button" class="btn primary cal-days-trigger" data-days="60">60 Days</button>
               <button type="button" class="btn primary cal-days-trigger" data-days="90">90 Days</button>
             </div>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
-            <div>
-              <strong style="color:var(--accent);font-size:0.95rem;">Suggested Daily Meal Plan</strong>
-              <span style="display:block;font-size:0.76rem;color:var(--muted);">Mix &amp; match — these recipes work for breakfast, lunch, or dinner to stay on your diet goal.</span>
-            </div>
-            <button type="button" class="btn" id="mpShuffleBtn">Shuffle Meals</button>
           </div>
           <div class="planner-day-meals" id="plannerDayMeals"></div>
         </div>
@@ -10074,11 +9714,6 @@
     }
 
     function saveRecipeToDB(r) {
-      const curLang = (localStorage.getItem(LANG_KEY) || 'en') === 'de' ? 'de' : 'en';
-      if (r && typeof r === 'object') {
-        r.sourceLang = curLang;
-        ensureBidirectionalTranslations(r, curLang);
-      }
       if (!db) return Promise.resolve();
       return new Promise((resolve) => {
         try {
@@ -10176,13 +9811,11 @@
       let y = pad;
 
       ctx.lineWidth = 2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const isDeChart = document.documentElement.lang === 'de';
-      const chartTxt = (s) => isDeChart && typeof translatePhraseBidirectional === 'function' ? translatePhraseBidirectional(s, 'de') : s;
       (recipe.prep || []).forEach((line) => {
         ctx.fillStyle = theme.cellBg; ctx.fillRect(x0, y, gridW, headerRowH);
         ctx.strokeStyle = theme.line; ctx.strokeRect(x0, y, gridW, headerRowH);
         ctx.fillStyle = theme.text; ctx.font = '600 15px system-ui, sans-serif';
-        ctx.fillText(chartTxt(line), x0 + gridW / 2, y + headerRowH / 2);
+        ctx.fillText(line, x0 + gridW / 2, y + headerRowH / 2);
         y += headerRowH;
       });
       const bodyTop = y;
@@ -10192,7 +9825,7 @@
         ctx.fillStyle = theme.cellBg; ctx.fillRect(x0, ry, ingWidth, rowH);
         ctx.strokeStyle = theme.line; ctx.strokeRect(x0, ry, ingWidth, rowH);
         ctx.fillStyle = theme.text;
-        ctx.fillText(`${formatQty((ing.qty || 1) * scale)} ${chartTxt(ing.unit || '')}`, x0 + 10, ry + rowH / 2);
+        ctx.fillText(`${formatQty((ing.qty || 1) * scale)} ${ing.unit || ''}`, x0 + 10, ry + rowH / 2);
       });
       ctx.lineWidth = 1;
       for (let c = 0; c < colCount; c++) {
@@ -10210,7 +9843,7 @@
         ctx.strokeRect(sx, sy, effColW, sh);
         ctx.fillStyle = theme.text;
         ctx.font = step.col === colCount - 1 ? '600 13px system-ui, sans-serif' : '500 14px system-ui, sans-serif';
-        const lines = String(chartTxt(step.label || '')).split('\n');
+        const lines = String(step.label || '').split('\n');
         const lineH = 17, startY = sy + sh / 2 - ((lines.length - 1) * lineH) / 2;
         lines.forEach((ln, idx) => ctx.fillText(ln, sx + effColW / 2, startY + idx * lineH));
       });
@@ -11024,9 +10657,7 @@
       const isFav = getFavoritesSet().has(id);
       btn.classList.toggle('active', isFav);
       btn.setAttribute('aria-pressed', String(isFav));
-      btn.setAttribute('aria-label', isFav ? 'Remove from Favorites' : 'Save to Favorites');
-      btn.title = isFav ? 'Saved in Favorites (click to remove)' : 'Click to save to Favorites';
-      btn.textContent = isFav ? '★' : '☆';
+      btn.textContent = isFav ? '★ Favorite' : '☆ Favorite';
     }
     document.getElementById('favStarBtn')?.addEventListener('click', () => {
       if (!activeId) return;
@@ -11179,7 +10810,7 @@
         if (paneId === 'paneFavorites') renderFavoritesPane();
         if (paneId === 'panePantry') renderPantry();
         if (paneId === 'paneKitchen') renderKitchenMatches();
-        if (paneId === 'panePlanner') renderMealPlanner();
+        if (paneId === 'panePlanner') renderPlannerV51();
       };
     }
     const _origSelectRecipe = selectRecipe;
@@ -11190,958 +10821,178 @@
     };
 
     
-    document.getElementById('surpriseMeBtn')?.addEventListener('click', () => {
-      if (!recipes.length) return;
-      const originF = document.getElementById('originFilter')?.value || 'all';
-      const dietF = (document.getElementById('dietFilter')?.value || 'all').toLowerCase();
-      const pool = recipes.filter((r) => {
-        if (originF !== 'all' && inferOrigin(r) !== originF) return false;
-        if (dietF !== 'all') {
-          const diets = (r.diet || []).map((d) => String(d).toLowerCase());
-          const ok = diets.includes(dietF) || (dietF === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
-          if (!ok) return false;
-        }
-        return true;
-      });
-      const list = pool.length ? pool : recipes;
-      const pick = list[Math.floor(Math.random() * list.length)];
-      selectRecipe(pick.id);
-      switchPane('paneDiagram');
-      if (typeof setStatus === 'function') setStatus(`Picked: ${pick.title} (${inferOrigin(pick)})`);
-    });
-
-    
-    const PLANNER_KEY = 'squared_away_meal_planner';
-
-    function loadPlannerState() {
-      try {
-        const st = JSON.parse(localStorage.getItem(PLANNER_KEY) || '{}');
-        if (st.age) document.getElementById('mpAge').value = st.age;
-        if (st.gender) document.getElementById('mpGender').value = st.gender;
-        if (st.weightLbs) document.getElementById('mpWeightLbs').value = st.weightLbs;
-        if (st.heightFt !== undefined) document.getElementById('mpHeightFt').value = st.heightFt;
-        if (st.heightIn !== undefined) document.getElementById('mpHeightIn').value = st.heightIn;
-        if (st.activity) document.getElementById('mpActivity').value = st.activity;
-        if (st.goal !== undefined) document.getElementById('mpGoal').value = st.goal;
-      } catch {}
-    }
-
-    function savePlannerState() {
-      const st = {
-        age: parseFloat(document.getElementById('mpAge').value) || 52,
-        gender: document.getElementById('mpGender').value || 'female',
-        weightLbs: parseFloat(document.getElementById('mpWeightLbs').value) || 155,
-        heightFt: parseFloat(document.getElementById('mpHeightFt').value) || 5,
-        heightIn: parseFloat(document.getElementById('mpHeightIn').value) || 6,
-        activity: parseFloat(document.getElementById('mpActivity').value) || 1.55,
-        goal: parseFloat(document.getElementById('mpGoal').value) || 0
-      };
-      try { localStorage.setItem(PLANNER_KEY, JSON.stringify(st)); } catch {}
-      return st;
-    }
-
-    function computeDailyNeeds(st) {
-      const weightKg = st.weightLbs * 0.45359237;
-      const heightCm = ((st.heightFt * 12) + st.heightIn) * 2.54;
-      // Mifflin-St Jeor equation
-      const s = st.gender === 'male' ? 5 : -161;
-      const bmr = Math.round((10 * weightKg) + (6.25 * heightCm) - (5 * st.age) + s);
-      const tdee = Math.round(bmr * st.activity);
-      const floor = st.gender === 'male' ? 1500 : 1200;
-      const dailyTarget = Math.max(floor, Math.round((tdee + st.goal) / 10) * 10);
-      return { bmr, tdee, dailyTarget, perMainMeal: Math.round((dailyTarget * 0.28) / 10) * 10 };
-    }
-
-    function pickBestRecipeForKcal(targetKcal, usedIds) {
-      const pool = recipes.filter((r) => !usedIds.has(r.id));
-      if (!pool.length) return recipes[0] || null;
-      const ranked = pool
-        .map((r) => ({ r, diff: Math.abs((r.kcalPerServing || 400) - targetKcal) }))
-        .sort((a, b) => a.diff - b.diff);
-      const topSlice = ranked.slice(0, Math.min(25, ranked.length));
-      const choice = topSlice[Math.floor(Math.random() * topSlice.length)].r;
-      usedIds.add(choice.id);
-      return choice;
-    }
-
-    function renderMealPlanner(shuffle = false) {
-      const st = savePlannerState();
-      const { bmr, tdee, dailyTarget, perMainMeal } = computeDailyNeeds(st);
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt('mpBmrOut', `${bmr.toLocaleString()} kcal`);
-      setTxt('mpTdeeOut', `${tdee.toLocaleString()} kcal`);
-      setTxt('mpTargetOut', `${dailyTarget.toLocaleString()} kcal`);
-      setTxt('mpPerMealOut', `~${perMainMeal} kcal`);
-
-      const mealsEl = document.getElementById('plannerDayMeals');
-      if (!mealsEl || !recipes.length) return;
-      mealsEl.innerHTML = '';
-
-      const slots = [
-        { label: 'Breakfast (22%)', target: Math.round(dailyTarget * 0.22) },
-        { label: 'Lunch (30%)', target: Math.round(dailyTarget * 0.30) },
-        { label: 'Dinner (34%)', target: Math.round(dailyTarget * 0.34) },
-        { label: 'Snack / Light (14%)', target: Math.round(dailyTarget * 0.14) }
-      ];
-
-      const used = new Set();
-      slots.forEach((slot) => {
-        const rec = pickBestRecipeForKcal(slot.target, used);
-        if (!rec) return;
-        const baseKcal = rec.kcalPerServing || 400;
-        const scale = (slot.target / baseKcal).toFixed(2);
-        const card = document.createElement('div');
-        card.className = 'meal-slot-card';
-        card.innerHTML = `
-          <div class="meal-slot-head">
-            <span>${slot.label}</span>
-            <span>${slot.target} kcal</span>
-          </div>
-          <strong style="font-size:0.95rem;color:var(--ink);">${rec.title}</strong>
-          <div style="font-size:0.78rem;color:var(--muted);">${inferOrigin(rec)} · Base ~${baseKcal} kcal/srv (scale &times;${scale})</div>
-          <div style="margin-top:auto;padding-top:0.3rem;">
-            <button type="button" class="btn primary" style="padding:0.24rem 0.6rem;font-size:0.76rem;">Open &amp; Scale Recipe</button>
-          </div>
-        `;
-        card.querySelector('button').onclick = () => {
-          selectRecipe(rec.id);
-          const goalInput = document.getElementById('calorieGoalInput');
-          if (goalInput) goalInput.value = slot.target;
-          if (typeof updateCalorieUI === 'function') updateCalorieUI(rec);
-          switchPane('paneDiagram');
-        };
-        mealsEl.appendChild(card);
-      });
-    }
-
-    loadPlannerState();
-    document.getElementById('plannerForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      renderMealPlanner(true);
-      if (typeof setStatus === 'function') setStatus('Updated daily calorie target and meal plan.');
-    });
-    document.getElementById('mpShuffleBtn')?.addEventListener('click', () => renderMealPlanner(true));
-    document.getElementById('mpApplyGoalBtn')?.addEventListener('click', () => {
-      const st = savePlannerState();
-      const { perMainMeal } = computeDailyNeeds(st);
-      const goalInput = document.getElementById('calorieGoalInput');
-      if (goalInput) goalInput.value = perMainMeal;
-      const cur = recipes.find((r) => r.id === activeId);
-      if (cur && typeof updateCalorieUI === 'function') updateCalorieUI(cur);
-      if (typeof setStatus === 'function') setStatus(`Applied ~${perMainMeal} kcal meal target to active recipe scaling.`);
-    });
-
-    
-    let cached15DayPlan = [];
-
-    function getSelectedCalDays() {
-      const v = parseInt(document.getElementById('calDaysSelect')?.value || '15', 10);
-      return [15, 30, 60, 90].includes(v) ? v : 15;
-    }
-
-    function generate15DayPlan(forcedDays) {
-      const daysCount = forcedDays || getSelectedCalDays();
-      const st = savePlannerState();
-      const { dailyTarget } = computeDailyNeeds(st);
-      const startInput = document.getElementById('calStartDate');
-      let baseDate = new Date();
-      baseDate.setDate(baseDate.getDate() + 1); // Start tomorrow by default
-      if (startInput && startInput.value) {
-        const [y, m, d] = startInput.value.split('-').map(Number);
-        if (y && m && d) baseDate = new Date(y, m - 1, d);
-      }
-
-      const plan = [];
-      const usedRecent = new Set();
-      for (let i = 0; i < daysCount; i++) {
-        const d = new Date(baseDate);
-        d.setDate(baseDate.getDate() + i);
-        // Reset recent pool every 5 days so dishes can rotate gently if DB is small
-        if (i % 5 === 0) usedRecent.clear();
-
-        const slotSpecs = [
-          { label: 'Breakfast', target: Math.round(dailyTarget * 0.22) },
-          { label: 'Lunch', target: Math.round(dailyTarget * 0.30) },
-          { label: 'Dinner', target: Math.round(dailyTarget * 0.34) },
-          { label: 'Snack', target: Math.round(dailyTarget * 0.14) }
-        ];
-        const meals = slotSpecs.map((slot) => {
-          const rec = pickBestRecipeForKcal(slot.target, usedRecent);
-          const baseKcal = (rec && rec.kcalPerServing) || 400;
-          const scale = rec ? (slot.target / baseKcal) : 1;
-          return { label: slot.label, target: slot.target, recipe: rec, scale };
-        }).filter((m) => m.recipe);
-
-        plan.push({ dayNum: i + 1, date: d, dailyTarget, meals });
-      }
-      cached15DayPlan = plan;
-      return plan;
-    }
-
-    function computeOnHandList(plan) {
-      const map = new Map();
-      plan.forEach((day) => {
-        day.meals.forEach((m) => {
-          (m.recipe.ingredients || []).forEach((ing) => {
-            const key = String(ing.query || ing.unit || '').toLowerCase().trim();
-            if (!key) return;
-            map.set(key, (map.get(key) || 0) + 1);
-          });
-        });
-      });
-      return Array.from(map.entries())
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .map(([name, count]) => `${name} (${count}x)`);
-    }
-
-    function formatDayRecipeDescription(day, onHand) {
-      const lines = [];
-      const totalDays = (cached15DayPlan && cached15DayPlan.length) || 15;
-      lines.push(`SquaredAway Day ${day.dayNum}/${totalDays} — Target: ~${day.dailyTarget} kcal (Flexible meals for breakfast, lunch, or dinner)`);
-      lines.push('');
-      day.meals.forEach((m) => {
-        const r = m.recipe;
-        const sc = m.scale.toFixed(2);
-        lines.push(`=== ${m.label.toUpperCase()} (~${m.target} kcal): ${r.title} [scale x${sc}] ===`);
-        lines.push(`Origin: ${inferOrigin(r)}`);
-        lines.push('Ingredients:');
-        (r.ingredients || []).forEach((ing) => {
-          const scaledQty = (Number(ing.qty) || 1) * m.scale;
-          const qStr = Number.isInteger(scaledQty) ? String(scaledQty) : scaledQty.toFixed(2).replace(/\.?0+$/, '');
-          lines.push(`- ${qStr} ${ing.unit}`);
-        });
-        if ((r.prep || []).length) {
-          lines.push('Prep: ' + r.prep.join(' | '));
-        }
-        if ((r.directions || []).length) {
-          lines.push('Directions:');
-          r.directions.forEach((step, idx) => lines.push(`${idx + 1}. ${step}`));
-        }
-        lines.push('');
-      });
-      lines.push(`=== MAKE SURE YOU HAVE ON HAND (${totalDays}-DAY PLAN) ===`);
-      lines.push(onHand.slice(0, 40).join(', ') + (onHand.length > 40 ? ` (+${onHand.length - 40} more)` : ''));
-      return lines.join('\n');
-    }
-
-    function escapeIcsText(str) {
-      return String(str || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/;/g, '\\;')
-        .replace(/,/g, '\\,')
-        .replace(/\r?\n/g, '\\n');
-    }
-
-    function pad2(n) { return String(n).padStart(2, '0'); }
-
-    function toIcsDateTime(d, hh, mm) {
-      return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(hh)}${pad2(mm)}00`;
-    }
-
-    function build15DayIcs(plan, platformLabel) {
-      const timeVal = (document.getElementById('calEventTime')?.value || '08:00').split(':');
-      const hh = parseInt(timeVal[0], 10) || 8;
-      const mm = parseInt(timeVal[1], 10) || 0;
-      const onHand = computeOnHandList(plan);
-      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-
-      const lines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//SquaredAway//Meal Planner//EN',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
-        `X-WR-CALNAME:SquaredAway ${plan.length}-Day Meal Plan (${platformLabel})`
-      ];
-
-      // Day 0: Dedicated Shopping / On-Hand Prep Reminder
-      const prepDate = new Date(plan[0].date);
-      prepDate.setDate(prepDate.getDate() - 1);
-      lines.push('BEGIN:VEVENT');
-      lines.push(`UID:squaredaway-15d-prep-${stamp}@local`);
-      lines.push(`DTSTAMP:${stamp}`);
-      lines.push(`DTSTART:${toIcsDateTime(prepDate, 18, 0)}`);
-      lines.push(`DTEND:${toIcsDateTime(prepDate, 18, 30)}`);
-      lines.push(`SUMMARY:${escapeIcsText(`SquaredAway: Stock Up for Next ${plan.length} Days`)}`);
-      lines.push(`DESCRIPTION:${escapeIcsText(`Make sure you have these ingredients on hand for your ${plan.length}-day SquaredAway meal plan (meals work for breakfast, lunch, or dinner):\n\n- ` + onHand.join('\n- '))}`);
-      lines.push('END:VEVENT');
-
-      plan.forEach((day) => {
-        const desc = formatDayRecipeDescription(day, onHand);
-        const dinnerTitle = (day.meals.find((m) => m.label === 'Dinner')?.recipe?.title) || 'Meal Plan';
-        lines.push('BEGIN:VEVENT');
-        lines.push(`UID:squaredaway-day${day.dayNum}-${stamp}@local`);
-        lines.push(`DTSTAMP:${stamp}`);
-        lines.push(`DTSTART:${toIcsDateTime(day.date, hh, mm)}`);
-        lines.push(`DTEND:${toIcsDateTime(day.date, (hh + 1) % 24, mm)}`);
-        lines.push(`SUMMARY:${escapeIcsText(`Meal Plan Day ${day.dayNum}: ${dinnerTitle}`)}`);
-        lines.push(`DESCRIPTION:${escapeIcsText(desc)}`);
-        lines.push('END:VEVENT');
-      });
-
-      lines.push('END:VCALENDAR');
-      const folded = lines.map((line) => {
-        if (line.length <= 74) return line;
-        const chunks = [];
-        let pos = 0;
-        while (pos < line.length) {
-          const size = pos === 0 ? 74 : 73;
-          chunks.push((pos === 0 ? '' : ' ') + line.slice(pos, pos + size));
-          pos += size;
-        }
-        return chunks.join('\r\n');
-      });
-      return folded.join('\r\n');
-    }
-    }
-
-    function downloadIcsFile(filename, icsText) {
-      const blob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.rel = 'noopener';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      const note = document.getElementById('calPreviewBox');
-      if (note && !note.querySelector('a.ics-direct-link')) {
-        const link = document.createElement('a');
-        link.className = 'ics-direct-link';
-        link.href = url;
-        link.download = filename;
-        link.textContent = `Download ${filename}`;
-        link.style.cssText = 'display:inline-block;margin-top:0.45rem;color:var(--accent);font-weight:700;';
-        note.appendChild(document.createElement('br'));
-        note.appendChild(link);
-      }
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-    }
-
-    function openCalExportModal(forcedDays) {
-      const modal = document.getElementById('calExportModal');
-      if (!modal) return;
-      const sel = document.getElementById('calDaysSelect');
-      if (forcedDays && sel) sel.value = String(forcedDays);
-      const daysCount = getSelectedCalDays();
-      const startInput = document.getElementById('calStartDate');
-      if (startInput && !startInput.value) {
-        const tmr = new Date();
-        tmr.setDate(tmr.getDate() + 1);
-        startInput.value = `${tmr.getFullYear()}-${pad2(tmr.getMonth() + 1)}-${pad2(tmr.getDate())}`;
-      }
-      const plan = generate15DayPlan(daysCount);
-      const onHand = computeOnHandList(plan);
-      const titleEl = document.getElementById('calExportTitle');
-      if (titleEl) titleEl.textContent = `Expand ${daysCount}-Day Meal Plan to Calendar`;
-      const lblEl = document.getElementById('calPreviewLabel');
-      if (lblEl) lblEl.textContent = `${daysCount}-Day On-Hand Grocery Checklist Preview:`;
-      const preview = document.getElementById('calPreviewBox');
-      if (preview) {
-        preview.textContent = `${daysCount}-Day Plan Ready (${plan[0].date.toLocaleDateString()} – ${plan[plan.length - 1].date.toLocaleDateString()})\n` +
-          `Flexible meals for breakfast, lunch, or dinner — complete scaled recipes included.\n\n` +
-          `On-Hand Checklist (${onHand.length} unique items):\n- ` + onHand.join('\n- ');
-      }
-      modal.classList.add('open');
-    }
-
-    document.querySelectorAll('.cal-days-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => openCalExportModal(parseInt(btn.getAttribute('data-days'), 10)));
-    });
-    document.getElementById('calDaysSelect')?.addEventListener('change', () => openCalExportModal());
-    document.getElementById('closeCalExportBtn')?.addEventListener('click', () => document.getElementById('calExportModal')?.classList.remove('open'));
-    document.getElementById('calDoneBtn')?.addEventListener('click', () => document.getElementById('calExportModal')?.classList.remove('open'));
-    document.getElementById('calExportModal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'calExportModal') e.currentTarget.classList.remove('open');
-    });
-    document.getElementById('regen15DayBtn')?.addEventListener('click', openCalExportModal);
-    document.getElementById('calStartDate')?.addEventListener('change', openCalExportModal);
-
-    document.getElementById('copy15DayListBtn')?.addEventListener('click', async () => {
-      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
-      const onHand = computeOnHandList(plan);
-      const txt = `SquaredAway ${plan.length}-Day On-Hand Checklist\n` + onHand.map((i) => `- ${i}`).join('\n');
-      try {
-        await navigator.clipboard.writeText(txt);
-        if (typeof setStatus === 'function') setStatus(`Copied ${plan.length}-day grocery checklist.`);
-      } catch {}
-    });
-
-    document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => {
-      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
-      const ics = build15DayIcs(plan, 'Google');
-      downloadIcsFile(`SquaredAway-${plan.length}-Day-Google.ics`, ics);
-      const onHand = computeOnHandList(plan);
-      const d1 = plan[0];
-      const d1Str = `${d1.date.getFullYear()}${pad2(d1.date.getMonth() + 1)}${pad2(d1.date.getDate())}T080000/${d1.date.getFullYear()}${pad2(d1.date.getMonth() + 1)}${pad2(d1.date.getDate())}T090000`;
-      const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('SquaredAway Meal Plan Day 1')}&dates=${d1Str}&details=${encodeURIComponent(formatDayRecipeDescription(d1, onHand).slice(0, 1800))}`;
-      window.open(gUrl, '_blank', 'noopener');
-      if (typeof setStatus === 'function') setStatus(`Downloaded Google Calendar .ics for all ${plan.length} days + opened Day 1 quick link.`);
-    });
-
-    document.getElementById('exportAppleCalBtn')?.addEventListener('click', () => {
-      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
-      const ics = build15DayIcs(plan, 'iPhone-iPad');
-      downloadIcsFile(`SquaredAway-${plan.length}-Day-Apple.ics`, ics);
-      if (typeof setStatus === 'function') setStatus(`Downloaded .ics for iPhone/iPad Apple Calendar (${plan.length} days). Tap the file to add.`);
-    });
-
-    document.getElementById('exportWindowsCalBtn')?.addEventListener('click', () => {
-      const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
-      const ics = build15DayIcs(plan, 'Windows');
-      downloadIcsFile(`SquaredAway-${plan.length}-Day-Windows.ics`, ics);
-      if (typeof setStatus === 'function') setStatus(`Downloaded .ics for Windows Calendar / Outlook (${plan.length} days). Double-click to import.`);
-    });
-
-    
     const LANG_KEY = 'squared_away_lang';
-const DE_TEXT = {
-      'squared away — a Fibonacci guide to cooking': 'squared away — ein Fibonacci-Kochbuch',
-      'a Fibonacci guide to cooking': 'ein Fibonacci-Kochbuch',
-      '☰ Recipes': '☰ Rezepte',
-      'Profile': 'Profil',
-      'Dark Forest': 'Dunkler Wald',
-      'Dark Blueprint': 'Dunkler Bauplan',
-      'Dark Plum': 'Dunkle Pflaume',
-      'Dark Charcoal': 'Dunkles Anthrazit',
-      'Save Standalone App (SquaredAway)': 'Eigenständige App speichern (SquaredAway)',
-      'Export DB (.zip)': 'DB exportieren (.zip)',
-      'Import DB (.zip)': 'DB importieren (.zip)',
-      'Restore DB': 'DB wiederherstellen',
-      '+ New Card': '+ Neue Karte',
-      'Training: How the Block Chart Works': 'Training: So funktioniert das Blockdiagramm',
-      'Fibonacci Block Chart Guide': 'Fibonacci-Blockdiagramm-Leitfaden',
-      'Hide Guide': 'Leitfaden ausblenden',
-      '1. Rows = Ingredients': '1. Zeilen = Zutaten',
-      'Every ingredient sits on its own horizontal row on the left with scaled quantities.': 'Jede Zutat liegt auf einer eigenen horizontalen Zeile links mit skalierten Mengen.',
-      '2. Columns = Time Flow': '2. Spalten = Zeitfluss',
-      'Read left to right across Columns 1–5: prep, mixing, combining, folding/topping, and cooking.': 'Von links nach rechts durch die Spalten 1–5 lesen: Vorbereiten, Mischen, Verbinden, Unterheben/Belegen und Garen.',
-      '3. Span = Merging': '3. Spanne = Zusammenführen',
-      'A taller block spans multiple ingredient rows to show items joining together at that stage.': 'Ein höherer Block erstreckt sich über mehrere Zutatenzeilen, um das Zusammenführen in diesem Schritt zu zeigen.',
-      '4. Edit & Preview': '4. Bearbeiten & Vorschau',
-      'All Origins': 'Alle Herkünfte',
-      'All Diets': 'Alle Ernährungsformen',
-      'Vegan': 'Vegan',
-      'Vegetarian (Any)': 'Vegetarisch (Alle)',
-      'Lacto-Ovo Vegetarian': 'Lakto-Ovo-Vegetarisch',
-      'Lacto-Vegetarian': 'Lakto-Vegetarisch',
-      'Pescatarian (Fish Eater)': 'Pescetarisch',
-      'Omnivore (Meat Eater)': 'Allesesser',
-      'Carnivore': 'Fleischfresser',
-      'Flexitarian': 'Flexitarisch',
-      'High-Protein': 'Proteinreich',
-      'Low-Carb / Keto': 'Low-Carb / Keto',
-      'Gluten-Free': 'Glutenfrei',
-      'Whole-Food / Mediterranean': 'Vollwert / Mediterran',
-      'Raw Vegan': 'Rohkost-Vegan',
-      '0.5×': '0,5×',
-      '1×': '1×',
-      '2×': '2×',
-      'Edit Card': 'Karte bearbeiten',
-      'Download PNG': 'PNG herunterladen',
-      'Print': 'Drucken',
-      'Delete': 'Löschen',
-      'Meal goal (kcal)': 'Mahlzeitenziel (kcal)',
-      'Est. kcal / serving': 'Ca. kcal / Portion',
-      'Fit to Goal': 'An Ziel anpassen',
-      'Pick or Filter': 'Wählen oder filtern',
-      'Check Block Chart / Steps': 'Diagramm / Schritte prüfen',
-      'Match Fridge or Shop': 'Vorrat prüfen oder einkaufen',
-      'Surprise Me': 'Überrasch mich',
-      'Block Chart': 'Blockdiagramm',
-      'Recipe Steps': 'Schritte',
-      'Favorites': 'Favoriten',
-      'Local Sources': 'Lokale Quellen',
-      'Base Ingredients': 'Grundzutaten',
-      'My Fridge/Shelf': 'Mein Kühlschrank/Regal',
-      'Meal Planner': 'Mahlzeitenplaner',
-      'Ready.': 'Bereit.',
-      'click to zoom': 'zum Zoomen klicken',
-      'Best Local Ingredient Sources': 'Beste lokale Zutatenquellen',
-      'Use GPS': 'GPS nutzen',
-      'Open Recipe Groceries in Maps': 'Rezeptzutaten in Karten öffnen',
-      'Favorite Dishes': 'Lieblingsgerichte',
-      '0 saved': '0 gespeichert',
-      'Copy List': 'Liste kopieren',
-      'In My Fridge': 'Im Kühlschrank',
-      'Protein': 'Protein',
-      'Vegetable': 'Gemüse',
-      'Starch': 'Sättigungsbeilage',
-      'Toppings & Sauces': 'Toppings & Saucen',
-      'Toppings': 'Toppings',
-      'Sauces & Fats': 'Saucen & Fette',
-      'On My Shelf': 'Im Vorratsschrank',
-      'Sugar': 'Zucker',
-      'Flour': 'Mehl',
-      'Baking Powder': 'Backpulver',
-      'Baking Soda': 'Natron',
-      'Salt': 'Salz',
-      'Pepper': 'Pfeffer',
-      'Vanilla': 'Vanille',
-      'Cocoa': 'Kakao',
-      'Oats': 'Haferflocken',
-      'Other shelf ingredients': 'Weitere Vorratszutaten',
-      'See What I Can Make': 'Zeigen, was ich kochen kann',
-      'Any Match (≥1 item)': 'Beliebiger Treffer (≥1 Zutat)',
-      '50%+ Match': '50%+ Treffer',
-      '75%+ Match': '75%+ Treffer',
-      '100% Ready Now': '100% sofort kochbar',
-      'Clear': 'Löschen',
-      'Your Body Stats': 'Deine Körperdaten',
-      'Age (years)': 'Alter (Jahre)',
-      'Gender (for BMR formula)': 'Geschlecht (für Grundumsatz-Formel)',
-      'Female': 'Weiblich',
-      'Male': 'Männlich',
-      'Current Weight (lbs)': 'Aktuelles Gewicht (lbs)',
-      'Height & Activity': 'Größe & Aktivität',
-      'Height (ft)': 'Größe (ft)',
-      'Height (in)': 'Größe (in)',
-      'Activity Level': 'Aktivitätslevel',
-      'Sedentary (desk, little exercise)': 'Sitzend (Schreibtisch, wenig Bewegung)',
-      'Light (1–3 days/week)': 'Leicht (1–3 Tage/Woche)',
-      'Moderate (3–5 days/week)': 'Mäßig (3–5 Tage/Woche)',
-      'Very Active (6–7 days/week)': 'Sehr aktiv (6–7 Tage/Woche)',
-      'Athlete / Physical Job': 'Sportler / Körperliche Arbeit',
-      'Goal': 'Ziel',
-      'Maintain & Function Well': 'Halten & gut funktionieren',
-      'Gentle Fat Loss (-350 kcal/day)': 'Sanfter Fettabbau (-350 kcal/Tag)',
-      'Lean Muscle Gain (+250 kcal/day)': 'Muskelaufbau (+250 kcal/Tag)',
-      'Actions': 'Aktionen',
-      'Calculate & Build Daily Plan': 'Berechnen & Tagesplan erstellen',
-      'Apply Meal Target to App': 'Mahlzeitenziel übernehmen',
-      'Basal Metabolic Rate (BMR)': 'Grundumsatz (BMR)',
-      'Daily Maintenance (TDEE)': 'Tagesbedarf (TDEE)',
-      'Recommended Daily Intake': 'Empfohlene Tageszufuhr',
-      'Target per Main Meal': 'Ziel pro Hauptmahlzeit',
-      'Suggested Daily Meal Plan': 'Vorgeschlagener Tagesplan',
-      'Shuffle Meals': 'Mahlzeiten mischen',
-      'Add 15, 30, 60, or 90 Days to Your Calendar?': '15, 30, 60 oder 90 Tage in den Kalender übernehmen?',
-      '15 Days': '15 Tage',
-      '30 Days': '30 Tage',
-      '60 Days': '60 Tage',
-      '90 Days': '90 Tage',
-      'Copy Checklist': 'Checkliste kopieren',
-      'Done': 'Fertig',
-      'Save Your Local Profile': 'Lokales Profil speichern',
-      'Skip for Now': 'Vorerst überspringen',
-      'Save Local Profile': 'Lokales Profil speichern',
-      'Expand Meal Plan to Calendar': 'Mahlzeitenplan in Kalender übernehmen',
-      'Plan Length': 'Planlänge',
-      'Start Date': 'Startdatum',
-      'Event Time (Daily)': 'Uhrzeit (täglich)',
-      'Google Calendar': 'Google Kalender',
-      'iPhone / iPad': 'iPhone / iPad',
-      'Windows Calendar': 'Windows-Kalender'
-    };
-
-    const EN_TEXT = {};
-    Object.entries(DE_TEXT).forEach(([en, de]) => { EN_TEXT[de] = en; });
-
-    
-    const DE_ING_MAP = [
-      ['chicken breast', 'Hähnchenbrust'],
-      ['chicken thighs', 'Hähnchenschenkel'],
-      ['ground beef', 'Rinderhackfleisch'],
-      ['sirloin steak', 'Rumpsteak'],
-      ['pork tenderloin', 'Schweinefilet'],
-      ['salmon fillet', 'Lachsfilet'],
-      ['cod fillet', 'Kabeljaufilet'],
-      ['shrimp', 'Garnelen'],
-      ['extra firm tofu', 'fester Tofu'],
-      ['tofu', 'Tofu'],
-      ['chickpeas', 'Kichererbsen'],
-      ['black beans', 'schwarze Bohnen'],
-      ['red lentils', 'rote Linsen'],
-      ['large eggs', 'große Eier'],
-      ['eggs', 'Eier'],
-      ['ground turkey', 'Putenhackfleisch'],
-      ['cremini mushrooms', 'Braune Champignons'],
-      ['mushrooms', 'Champignons'],
-      ['baby spinach', 'Babyspinat'],
-      ['spinach', 'Spinat'],
-      ['broccoli', 'Brokkoli'],
-      ['bell peppers', 'Paprika'],
-      ['yellow onion', 'gelbe Zwiebel'],
-      ['onion', 'Zwiebel'],
-      ['garlic', 'Knoblauch'],
-      ['ginger', 'Ingwer'],
-      ['zucchini', 'Zucchini'],
-      ['diced tomatoes', 'gewürfelte Tomaten'],
-      ['crushed tomatoes', 'passierte Tomaten'],
-      ['cherry tomatoes', 'Cherrytomaten'],
-      ['tomatoes', 'Tomaten'],
-      ['carrots', 'Karotten'],
-      ['green cabbage', 'Weißkohl'],
-      ['cabbage', 'Kohl'],
-      ['frozen peas and carrots', 'TK-Erbsen und Karotten'],
-      ['cucumber', 'Gurke'],
-      ['lacinato kale', 'Schwarzkohl'],
-      ['kale', 'Grünkohl'],
-      ['eggplant', 'Aubergine'],
-      ['asparagus', 'Spargel'],
-      ['lemon', 'Zitrone'],
-      ['lime', 'Limette'],
-      ['olive oil', 'Olivenöl'],
-      ['sesame oil', 'Sesamöl'],
-      ['butter', 'Butter'],
-      ['soy sauce', 'Sojasauce'],
-      ['coconut milk', 'Kokosmilch'],
-      ['parmesan', 'Parmesan'],
-      ['feta', 'Feta'],
-      ['basil', 'Basilikum'],
-      ['oregano', 'Oregano'],
-      ['thyme', 'Thymian'],
-      ['cumin', 'Kreuzkümmel'],
-      ['paprika', 'Paprikapulver'],
-      ['cinnamon', 'Zimt'],
-      ['scallions', 'Frühlingszwiebeln'],
-      ['cilantro', 'Koriander'],
-      ['parsley', 'Petersilie'],
-      ['potatoes', 'Kartoffeln'],
-      ['tortillas', 'Tortillas'],
-      ['noodles', 'Nudeln'],
-      ['pasta', 'Pasta'],
-      ['rice', 'Reis'],
-      ['bread', 'Brot'],
-      ['quinoa', 'Quinoa'],
-      ['polenta', 'Polenta'],
-      ['couscous', 'Couscous'],
-      ['flour', 'Mehl'],
-      ['sugar', 'Zucker'],
-      ['salt', 'Salz'],
-      ['pepper', 'Pfeffer']
+    const PLANNER_KEY = 'squared_away_meal_planner';
+    const DE_WORDS = [
+      ['chicken breast', 'Hähnchenbrust'], ['ground beef', 'Rinderhackfleisch'], ['salmon fillet', 'Lachsfilet'],
+      ['olive oil', 'Olivenöl'], ['garlic', 'Knoblauch'], ['onion', 'Zwiebel'], ['tomatoes', 'Tomaten'],
+      ['spinach', 'Spinat'], ['rice', 'Reis'], ['pasta', 'Pasta'], ['eggs', 'Eier'], ['butter', 'Butter'],
+      ['salt', 'Salz'], ['pepper', 'Pfeffer'], ['flour', 'Mehl'], ['sugar', 'Zucker'], ['water', 'Wasser'],
+      ['sear', 'anbraten'], ['simmer', 'köcheln'], ['bake', 'backen'], ['roast', 'rösten'], ['chop', 'schneiden']
     ];
-
-    const DE_STEP_MAP = {
-      'sear': 'anbraten',
-      'simmer': 'köcheln',
-      'simmer 25m': '25 Min. köcheln',
-      'simmer 20m': '20 Min. köcheln',
-      'roast': 'rösten',
-      'cook': 'garen',
-      'assemble': 'anrichten',
-      'prep': 'vorbereiten',
-      'stir-fry': 'anbraten',
-      'chop': 'schneiden',
-      'toss fresh': 'frisch mischen',
-      'season': 'würzen',
-      'bake 375°f': 'bei 190°C backen',
-      'boil': 'kochen',
-      'toss sauce': 'in Sauce schwenken',
-      'serve hot': 'heiß servieren',
-      'serve over': 'darüber anrichten',
-      'serve warm': 'warm servieren',
-      'chill & serve': 'kühlen & servieren',
-      'rest & serve': 'ruhen & servieren',
-      'fold & serve': 'falten & servieren',
-      'plate': 'anrichten',
-      'garnish': 'garnieren'
+    const DE_UI = {
+      'Profile': 'Profil', 'Save Standalone App (SquaredAway)': 'Eigenständige App speichern',
+      'Export DB (.zip)': 'DB exportieren (.zip)', 'Import DB (.zip)': 'DB importieren (.zip)',
+      'Restore DB': 'DB wiederherstellen', 'Block Chart': 'Blockdiagramm', 'Favorites': 'Favoriten',
+      'Recipe Steps': 'Schritte', 'Local Sources': 'Lokale Quellen', 'Base Ingredients': 'Grundzutaten',
+      'My Fridge/Shelf': 'Kühlschrank/Regal', 'Meal Planner': 'Mahlzeitenplaner', 'Edit Card': 'Bearbeiten',
+      'Calculate & Build Plan': 'Berechnen & Plan erstellen', 'Shuffle Meals': 'Mischen',
+      '15 Days': '15 Tage', '30 Days': '30 Tage', '60 Days': '60 Tage', '90 Days': '90 Tage'
     };
+    const EN_UI = Object.fromEntries(Object.entries(DE_UI).map(([k, v]) => [v, k]));
 
-    function translateTextDe(text) {
-      let out = String(text || '');
-      DE_ING_MAP.forEach(([en, de]) => {
-        const re = new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
-        out = out.replace(re, (match) => {
-          if (match[0] === match[0].toUpperCase()) {
-            return de.charAt(0).toUpperCase() + de.slice(1);
-          }
-          return de;
-        });
-      });
+    function trDe(s) {
+      let out = String(s || '');
+      DE_WORDS.forEach(([en, de]) => { out = out.replace(new RegExp(en, 'gi'), de); });
       return out;
     }
 
-    function applyRecipeLanguageToCharts(lang) {
-      const toDe = lang === 'de';
-      recipes.forEach((r) => {
-        if (!r._enSnapshot) {
-          r._enSnapshot = {
-            ingredients: (r.ingredients || []).map((i) => ({ ...i })),
-            steps: (r.steps || []).map((s) => ({ ...s })),
-            prep: (r.prep || []).slice(),
-            directions: (r.directions || []).slice()
-          };
-        }
-        if (!toDe) {
-          r.ingredients = r._enSnapshot.ingredients.map((i) => ({ ...i }));
-          r.steps = r._enSnapshot.steps.map((s) => ({ ...s }));
-          r.prep = r._enSnapshot.prep.slice();
-          r.directions = r._enSnapshot.directions.slice();
-        } else {
-          r.ingredients = r._enSnapshot.ingredients.map((i) => ({
-            ...i,
-            unit: translateTextDe(i.unit),
-            query: translateTextDe(i.query)
-          }));
-          r.steps = r._enSnapshot.steps.map((s) => {
-            const key = String(s.label || '').toLowerCase().trim();
-            return { ...s, label: DE_STEP_MAP[key] || translateTextDe(s.label) };
-          });
-          r.prep = r._enSnapshot.prep.map(translateTextDe);
-          r.directions = r._enSnapshot.directions.map(translateTextDe);
-        }
-      });
-
-      const cur = recipes.find((r) => r.id === activeId) || recipes[0];
-      if (cur) {
-        if (typeof drawRecipeCard === 'function') drawRecipeCard(cur);
-        if (typeof renderWrittenRecipe === 'function') renderWrittenRecipe(cur);
-        if (typeof renderIngredientSources === 'function') renderIngredientSources(cur);
-      }
-      if (typeof renderPantry === 'function') renderPantry();
-      if (typeof renderFavoritesPane === 'function') renderFavoritesPane();
-    }
-
-    
-    const EXTRA_DE_WORDS = [
-      ['preheat', 'vorheizen'], ['oven', 'Ofen'], ['pan', 'Pfanne'], ['skillet', 'Bratpfanne'],
-      ['bowl', 'Schüssel'], ['cup', 'Tasse'], ['cups', 'Tassen'], ['tbsp', 'EL'], ['tsp', 'TL'],
-      ['lb', 'Pfund'], ['oz', 'Unzen'], ['chop', 'hacken'], ['dice', 'würfeln'], ['slice', 'schneiden'],
-      ['mix', 'mischen'], ['stir', 'umrühren'], ['whisk', 'verquirlen'], ['fold', 'unterheben'],
-      ['bake', 'backen'], ['roast', 'rösten'], ['boil', 'kochen'], ['simmer', 'köcheln'],
-      ['fry', 'braten'], ['sear', 'anbraten'], ['serve', 'servieren'], ['heat', 'erhitzen'],
-      ['add', 'hinzufügen'], ['combine', 'vermengen'], ['season', 'würzen'], ['drain', 'abgießen'],
-      ['melt', 'schmelzen'], ['cool', 'abkühlen'], ['rest', 'ruhen'], ['garnish', 'garnieren'],
-      ['water', 'Wasser'], ['milk', 'Milch'], ['cream', 'Sahne'], ['cheese', 'Käse'],
-      ['egg', 'Ei'], ['chicken', 'Hähnchen'], ['beef', 'Rind'], ['pork', 'Schwein'],
-      ['fish', 'Fisch'], ['salmon', 'Lachs'], ['shrimp', 'Garnelen'], ['rice', 'Reis'],
-      ['bread', 'Brot'], ['oil', 'Öl'], ['vinegar', 'Essig'], ['sauce', 'Sauce'],
-      ['soup', 'Suppe'], ['salad', 'Salat'], ['stew', 'Eintopf'], ['cake', 'Kuchen'],
-      ['cookie', 'Keks'], ['cookies', 'Kekse'], ['dough', 'Teig'], ['batter', 'Teigmasse'],
-      ['italian', 'Italienisch'], ['mexican', 'Mexikanisch'], ['chinese', 'Chinesisch'],
-      ['japanese', 'Japanisch'], ['korean', 'Koreanisch'], ['thai', 'Thailändisch'],
-      ['indian', 'Indisch'], ['mediterranean', 'Mediterran'], ['greek', 'Griechisch'],
-      ['french', 'Französisch'], ['german', 'Deutsch'], ['american', 'Amerikanisch'],
-      ['baking & classics', 'Backen & Klassiker'], ['other', 'Sonstiges']
-    ];
-
-    const EN_FROM_DE = new Map();
-    const DE_FROM_EN = new Map();
-    if (typeof DE_ING_MAP !== 'undefined') {
-      DE_ING_MAP.forEach(([en, de]) => {
-        DE_FROM_EN.set(en.toLowerCase(), de);
-        EN_FROM_DE.set(de.toLowerCase(), en);
-      });
-    }
-    EXTRA_DE_WORDS.forEach(([en, de]) => {
-      DE_FROM_EN.set(en.toLowerCase(), de);
-      EN_FROM_DE.set(de.toLowerCase(), en);
-    });
-    if (typeof DE_STEP_MAP !== 'undefined') {
-      Object.entries(DE_STEP_MAP).forEach(([en, de]) => {
-        DE_FROM_EN.set(en.toLowerCase(), de);
-        EN_FROM_DE.set(de.toLowerCase(), en);
-      });
-    }
-
-    function translatePhraseBidirectional(text, targetLang) {
-      let out = String(text || '');
-      if (!out.trim()) return out;
-      const pairs = targetLang === 'de'
-        ? Array.from(DE_FROM_EN.entries())
-        : Array.from(EN_FROM_DE.entries());
-      pairs.sort((a, b) => b[0].length - a[0].length);
-      pairs.forEach(([src, dst]) => {
-        const esc = src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp('(^|[^A-Za-zÄÖÜäöüß])' + esc + '(?=$|[^A-Za-zÄÖÜäöüß])', 'gi');
-        out = out.replace(re, (m, prefix) => {
-          const word = m.slice(prefix.length);
-          const mapped = word[0] === word[0].toUpperCase()
-            ? dst.charAt(0).toUpperCase() + dst.slice(1)
-            : dst;
-          return prefix + mapped;
-        });
-      });
-      return out;
-    }
-
-    function cloneRecipeContent(r) {
-      return {
-        title: r.title || '',
-        origin: r.origin || '',
-        tags: (r.tags || []).slice(),
-        prep: (r.prep || []).slice(),
-        ingredients: (r.ingredients || []).map((i) => ({ ...i })),
-        steps: (r.steps || []).map((s) => ({ ...s })),
-        directions: (r.directions || []).slice()
-      };
-    }
-
-    function buildTranslatedSnapshot(content, targetLang) {
-      return {
-        title: translatePhraseBidirectional(content.title, targetLang),
-        origin: translatePhraseBidirectional(content.origin, targetLang),
-        tags: (content.tags || []).map((t) => translatePhraseBidirectional(t, targetLang)),
-        prep: (content.prep || []).map((p) => translatePhraseBidirectional(p, targetLang)),
-        ingredients: (content.ingredients || []).map((i) => ({
-          ...i,
-          unit: translatePhraseBidirectional(i.unit, targetLang),
-          query: translatePhraseBidirectional(i.query, targetLang)
-        })),
-        steps: (content.steps || []).map((s) => ({
-          ...s,
-          label: translatePhraseBidirectional(s.label, targetLang)
-        })),
-        directions: (content.directions || []).map((d) => translatePhraseBidirectional(d, targetLang))
-      };
-    }
-
-    function ensureBidirectionalTranslations(recipe, sourceLang) {
-      const lang = sourceLang === 'de' ? 'de' : 'en';
-      const otherLang = lang === 'de' ? 'en' : 'de';
-      if (!recipe.translations || typeof recipe.translations !== 'object') {
-        recipe.translations = {};
-      }
-      recipe.sourceLang = recipe.sourceLang || lang;
-      recipe.translations[lang] = cloneRecipeContent(recipe);
-      if (!recipe.translations[otherLang]) {
-        recipe.translations[otherLang] = buildTranslatedSnapshot(recipe.translations[lang], otherLang);
-      }
-      return recipe;
-    }
-
-    function applyRecipeLocaleView(recipe, lang) {
-      const target = lang === 'de' ? 'de' : 'en';
-      ensureBidirectionalTranslations(recipe, recipe.sourceLang || 'en');
-      const snap = recipe.translations[target] || recipe.translations.en;
-      if (!snap) return recipe;
-      recipe.title = snap.title;
-      recipe.origin = snap.origin;
-      recipe.tags = (snap.tags || []).slice();
-      recipe.prep = (snap.prep || []).slice();
-      recipe.ingredients = (snap.ingredients || []).map((i) => ({ ...i }));
-      recipe.steps = (snap.steps || []).map((s) => ({ ...s }));
-      recipe.directions = (snap.directions || []).slice();
-      return recipe;
-    }
-
-    function applyLanguage(lang) {
+    function applyLangV51(lang) {
       const target = lang === 'de' ? 'de' : 'en';
       document.documentElement.lang = target;
       try { localStorage.setItem(LANG_KEY, target); } catch {}
-
-      const toggle = document.getElementById('langToggleBtn');
-      if (toggle) {
-        toggle.textContent = target === 'de' ? 'DE / EN' : 'EN / DE';
-        toggle.setAttribute('aria-pressed', String(target === 'de'));
-        toggle.title = target === 'de' ? 'Auf Englisch umschalten' : 'Auf Deutsch umschalten';
-      }
-
-      const dict = target === 'de' ? DE_TEXT : EN_TEXT;
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      let n;
-      while ((n = walker.nextNode())) {
-        const parent = n.parentElement;
-        if (!parent || ['SCRIPT', 'STYLE', 'TEXTAREA'].includes(parent.tagName)) continue;
-        const raw = n.nodeValue;
-        if (!raw) continue;
-        const trimmed = raw.trim();
-        if (dict[trimmed]) {
-          nodes.push([n, raw.replace(trimmed, dict[trimmed])]);
-        }
-      }
-      nodes.forEach(([node, nextVal]) => { node.nodeValue = nextVal; });
-
-      // Translate key placeholders & titles
-      const searchEl = document.getElementById('searchInput');
-      if (searchEl) searchEl.placeholder = target === 'de' ? 'Rezepte suchen...' : 'Search recipes...';
-      const pantryEl = document.getElementById('pantrySearchInput');
-      if (pantryEl) pantryEl.placeholder = target === 'de' ? 'Grundzutaten filtern...' : 'Filter base ingredients...';
-      recipes.forEach((r) => applyRecipeLocaleView(r, target));
-      document.querySelectorAll('option').forEach((opt) => {
-        const raw = opt.textContent.trim();
-        if (dict[raw]) opt.textContent = dict[raw];
+      const btn = document.getElementById('langToggleBtn');
+      if (btn) btn.textContent = target === 'de' ? 'DE / EN' : 'EN / DE';
+      const dict = target === 'de' ? DE_UI : EN_UI;
+      document.querySelectorAll('button, .view-tab-btn').forEach((el) => {
+        const t = el.textContent.trim();
+        if (dict[t]) el.textContent = dict[t];
       });
-      document.querySelectorAll('[title]').forEach((el) => {
-        const t = el.getAttribute('title').trim();
-        if (dict[t]) el.setAttribute('title', dict[t]);
-      });
-      document.querySelectorAll('[aria-label]').forEach((el) => {
-        const a = el.getAttribute('aria-label').trim();
-        if (dict[a]) el.setAttribute('aria-label', dict[a]);
-      });
-      const locEl = document.getElementById('locationInput');
-      if (locEl) locEl.placeholder = target === 'de' ? 'Stadt oder PLZ...' : 'City or ZIP...';
-      const origEl = document.getElementById('originSearchInput');
-      if (origEl) origEl.placeholder = target === 'de' ? 'Nach Herkunft suchen (z. B. Italienisch)...' : 'Search by origin (e.g. Italian)...';
-      document.title = target === 'de' ? 'squared away — ein Fibonacci-Kochbuch' : 'squared away — a Fibonacci guide to cooking';
-      applyRecipeLanguageToCharts(target);
-      if (typeof renderList === 'function') renderList(document.getElementById('searchInput')?.value || '');
+      const cur = recipes.find((r) => r.id === activeId) || recipes[0];
+      if (cur && typeof drawRecipeCard === 'function') drawRecipeCard(cur);
     }
-
     document.getElementById('langToggleBtn')?.addEventListener('click', () => {
-      const cur = (localStorage.getItem(LANG_KEY) || 'en') === 'de' ? 'de' : 'en';
-      applyLanguage(cur === 'de' ? 'en' : 'de');
+      const cur = localStorage.getItem(LANG_KEY) === 'de' ? 'de' : 'en';
+      applyLangV51(cur === 'de' ? 'en' : 'de');
     });
 
-    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en';
-      (async () => {
-        for (const r of recipes) {
-          const hadOther = r.translations && r.translations[savedLang === 'de' ? 'en' : 'de'];
-          ensureBidirectionalTranslations(r, r.sourceLang || 'en');
-          if (!hadOther && typeof saveRecipeToDB === 'function') {
-            await saveRecipeToDB(r);
-          }
-        }
-        applyLanguage(savedLang);
-      })(); });
+    const _origDraw = drawRecipeCard;
+    drawRecipeCard = function(recipe) {
+      if (!recipe) return;
+      if (document.documentElement.lang === 'de') {
+        const copy = Object.assign({}, recipe, {
+          prep: (recipe.prep || []).map(trDe),
+          ingredients: (recipe.ingredients || []).map((i) => Object.assign({}, i, { unit: trDe(i.unit) })),
+          steps: (recipe.steps || []).map((s) => Object.assign({}, s, { label: trDe(s.label) }))
+        });
+        return _origDraw(copy);
+      }
+      return _origDraw(recipe);
+    };
+
+    function computeNeedsV51() {
+      const age = parseFloat(document.getElementById('mpAge')?.value) || 52;
+      const gender = document.getElementById('mpGender')?.value || 'female';
+      const lbs = parseFloat(document.getElementById('mpWeightLbs')?.value) || 155;
+      const ft = parseFloat(document.getElementById('mpHeightFt')?.value) || 6;
+      const inch = parseFloat(document.getElementById('mpHeightIn')?.value) || 0;
+      const act = parseFloat(document.getElementById('mpActivity')?.value) || 1.55;
+      const goal = parseFloat(document.getElementById('mpGoal')?.value) || 0;
+      const kg = lbs * 0.45359237, cm = (ft * 12 + inch) * 2.54;
+      const bmr = Math.round(10 * kg + 6.25 * cm - 5 * age + (gender === 'male' ? 5 : -161));
+      const tdee = Math.round(bmr * act);
+      const target = Math.max(gender === 'male' ? 1500 : 1200, Math.round((tdee + goal) / 10) * 10);
+      return { bmr, tdee, target, perMeal: Math.round((target * 0.28) / 10) * 10 };
+    }
+
+    let lastPlanV51 = [];
+    function buildPlanV51(days) {
+      const { target } = computeNeedsV51();
+      const startVal = document.getElementById('calStartDate')?.value;
+      const base = new Date(); base.setDate(base.getDate() + 1);
+      if (startVal) { const [y, m, d] = startVal.split('-').map(Number); if (y && m && d) Object.assign(base, new Date(y, m - 1, d)); }
+      const plan = [];
+      for (let i = 0; i < days; i++) {
+        const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+        const slots = ['Breakfast', 'Lunch', 'Dinner', 'Snack'].map((label, idx) => {
+          const pct = [0.22, 0.30, 0.34, 0.14][idx];
+          const r = recipes[(i * 4 + idx) % Math.max(1, recipes.length)];
+          return { label, kcal: Math.round(target * pct), recipe: r };
+        });
+        plan.push({ day: i + 1, date: dt, target, slots });
+      }
+      lastPlanV51 = plan;
+      return plan;
+    }
+
+    function renderPlannerV51() {
+      const { bmr, tdee, target, perMeal } = computeNeedsV51();
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('mpBmrOut', bmr + ' kcal'); setT('mpTdeeOut', tdee + ' kcal');
+      setT('mpTargetOut', target + ' kcal'); setT('mpPerMealOut', '~' + perMeal + ' kcal');
+      const wrap = document.getElementById('plannerDayMeals');
+      if (!wrap || !recipes.length) return;
+      wrap.innerHTML = '';
+      const plan = buildPlanV51(1);
+      plan[0].slots.forEach((s) => {
+        if (!s.recipe) return;
+        const card = document.createElement('div');
+        card.className = 'meal-slot-card';
+        card.innerHTML = `<strong style="color:var(--accent);font-size:0.78rem;">${s.label} · ~${s.kcal} kcal</strong><strong>${s.recipe.title}</strong><button type="button" class="btn" style="padding:0.2rem 0.5rem;font-size:0.74rem;">Open</button>`;
+        card.querySelector('button').onclick = () => { selectRecipe(s.recipe.id); switchPane('paneDiagram'); };
+        wrap.appendChild(card);
+      });
+    }
+
+    function foldIcs(lines) {
+      return lines.map((l) => l.length <= 74 ? l : (l.slice(0, 74) + '\r\n ' + l.slice(74))).join('\r\n');
+    }
+
+    function exportIcsV51(days, label) {
+      const plan = buildPlanV51(days);
+      const supplies = new Set();
+      plan.forEach((d) => d.slots.forEach((s) => (s.recipe?.ingredients || []).forEach((i) => supplies.add(i.query || i.unit || ''))));
+      const supList = Array.from(supplies).filter(Boolean).slice(0, 50).join(', ');
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const pad = (n) => String(n).padStart(2, '0');
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SquaredAway//v51//EN'];
+      plan.forEach((d) => {
+        const dtStr = `${d.date.getFullYear()}${pad(d.date.getMonth() + 1)}${pad(d.date.getDate())}T080000`;
+        const desc = d.slots.map((s) => `${s.label} (${s.kcal} kcal): ${s.recipe?.title || ''}`).join(' | ') + ' || On hand: ' + supList;
+        lines.push('BEGIN:VEVENT', `UID:sq51-d${d.day}-${stamp}`, `DTSTAMP:${stamp}`, `DTSTART:${dtStr}`, `SUMMARY:SquaredAway Day ${d.day}/${days}`, `DESCRIPTION:${desc.replace(/[,;]/g, ' ')}`, 'END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([foldIcs(lines)], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `SquaredAway-${days}d-${label}.ics`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      const box = document.getElementById('calPreviewBox');
+      if (box) box.textContent = `Downloaded SquaredAway-${days}d-${label}.ics (${days} days + supplies checklist).`;
+    }
+
+    document.getElementById('plannerForm')?.addEventListener('submit', (e) => { e.preventDefault(); renderPlannerV51(); });
+    document.getElementById('mpShuffleBtn')?.addEventListener('click', renderPlannerV51);
+    document.querySelectorAll('.cal-days-trigger').forEach((b) => b.addEventListener('click', () => {
+      const d = parseInt(b.getAttribute('data-days'), 10) || 15;
+      document.getElementById('calDaysSelect').value = String(d);
+      document.getElementById('calExportModal').classList.add('open');
+      document.getElementById('calPreviewBox').textContent = `Ready to export ${d}-day plan + supplies.`;
+    }));
+    document.getElementById('closeCalExportBtn')?.addEventListener('click', () => document.getElementById('calExportModal').classList.remove('open'));
+    document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Google'));
+    document.getElementById('exportAppleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Apple'));
+    document.getElementById('exportWindowsCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Windows'));
+
+    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
   </script>
 
-  <div class="cal-export-modal" id="calExportModal" role="dialog" aria-modal="true" aria-labelledby="calExportTitle">
+  <div class="cal-export-modal" id="calExportModal" role="dialog" aria-modal="true">
     <div class="cal-export-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-        <h2 id="calExportTitle">Expand Meal Plan to Calendar</h2>
-        <button type="button" class="btn" id="closeCalExportBtn" aria-label="Close">✕</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="calExportTitle" style="margin:0;font-size:1.05rem;color:var(--accent);">Expand Meal Plan to Calendar</h2>
+        <button type="button" class="btn" id="closeCalExportBtn">✕</button>
       </div>
-      <p>Choose your plan length and calendar platform. Every recipe is designed as a flexible meal for <strong>any time of the day</strong> (breakfast, lunch, or dinner) to help you stay on goal for your diet. Each day includes the complete scaled recipe and a consolidated checklist of what to keep on hand.</p>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
-        <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.78rem;color:var(--muted);">Plan Length
-          <select id="calDaysSelect" style="padding:0.4rem 0.55rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);">
-            <option value="15" selected>15 Days</option>
-            <option value="30">30 Days</option>
-            <option value="60">60 Days</option>
-            <option value="90">90 Days</option>
-          </select>
-        </label>
-        <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.78rem;color:var(--muted);">Start Date
-          <input type="date" id="calStartDate" style="padding:0.4rem 0.55rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" />
-        </label>
-        <label style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.78rem;color:var(--muted);">Event Time (Daily)
-          <input type="time" id="calEventTime" value="08:00" style="padding:0.4rem 0.55rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" />
-        </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.45rem;">
+        <label style="font-size:0.75rem;color:var(--muted);">Days<select id="calDaysSelect" style="width:100%;padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);"><option value="15">15</option><option value="30">30</option><option value="60">60</option><option value="90">90</option></select></label>
+        <label style="font-size:0.75rem;color:var(--muted);">Start Date<input type="date" id="calStartDate" style="width:100%;padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" /></label>
+        <label style="font-size:0.75rem;color:var(--muted);">Time<input type="time" id="calEventTime" value="08:00" style="width:100%;padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" /></label>
       </div>
-
       <div class="cal-platform-grid">
-        <button type="button" class="cal-platform-btn" id="exportGoogleCalBtn">
-          <span style="font-size:1.15rem;">📅</span>
-          <span>Google Calendar</span>
-          <span style="font-size:0.7rem;color:var(--muted);">.ics import + Day 1 quick link</span>
-        </button>
-        <button type="button" class="cal-platform-btn" id="exportAppleCalBtn">
-          <span style="font-size:1.15rem;">🍎</span>
-          <span>iPhone / iPad</span>
-          <span style="font-size:0.7rem;color:var(--muted);">Apple Calendar (.ics)</span>
-        </button>
-        <button type="button" class="cal-platform-btn" id="exportWindowsCalBtn">
-          <span style="font-size:1.15rem;">🪟</span>
-          <span>Windows Calendar</span>
-          <span style="font-size:0.7rem;color:var(--muted);">Outlook / Windows (.ics)</span>
-        </button>
+        <button type="button" class="cal-platform-btn" id="exportGoogleCalBtn">📅 Google (.ics)</button>
+        <button type="button" class="cal-platform-btn" id="exportAppleCalBtn">🍎 iPhone/iPad (.ics)</button>
+        <button type="button" class="cal-platform-btn" id="exportWindowsCalBtn">🪟 Windows (.ics)</button>
       </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-        <span id="calPreviewLabel" style="font-size:0.78rem;color:var(--muted);">On-Hand Grocery Checklist Preview:</span>
-        <button type="button" class="btn" id="copy15DayListBtn" style="padding:0.22rem 0.55rem;font-size:0.74rem;">Copy Checklist</button>
-      </div>
-      <div class="cal-preview-box" id="calPreviewBox">Generating 15-day plan...</div>
-      <div style="display:flex;justify-content:flex-end;gap:0.45rem;">
-        <button type="button" class="btn" id="regen15DayBtn">Shuffle Meals</button>
-        <button type="button" class="btn" id="calDoneBtn">Done</button>
-      </div>
+      <div class="cal-preview-box" id="calPreviewBox"></div>
     </div>
   </div>
 
