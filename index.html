@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>squared away — a Fibonacci guide to cooking · A Portable CookBook</title>
+  <title>squared away — a Fibonacci guide to cooking</title>
   <meta name="theme-color" content="#1c2420" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./hands-apple.png" />
@@ -854,6 +854,143 @@
     .kitchen-checks label { display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer; }
     .one-stop-box { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 9px; padding: 0.6rem 0.75rem; margin-bottom: 0.55rem; display: flex; flex-direction: column; gap: 0.35rem; }
 
+  
+    /* === v40: High-Readability Typography & Decision-First Logical Flow === */
+    body {
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: 0.005em;
+    }
+    .brand h1 {
+      font-size: 1.38rem;
+      letter-spacing: -0.015em;
+    }
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+    .sidebar {
+      padding: 0.85rem;
+      gap: 0.55rem;
+    }
+    .sidebar-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin: 0.15rem 0 0.25rem;
+    }
+    .recipe-list button {
+      font-size: 0.9rem;
+      padding: 0.5rem 0.65rem;
+      line-height: 1.35;
+      border-radius: 8px;
+    }
+    .view-tabs {
+      gap: 0.35rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.65rem;
+    }
+    .view-tab-btn {
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+    }
+    .dish-title-row h2, .dish-head h2 {
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    .written-card, .prep-list li, .dir-list li, .ing-list li {
+      font-size: 0.95rem;
+      line-height: 1.62;
+    }
+    .flow-guide-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.75rem;
+      padding: 0.45rem 0.75rem;
+      margin-bottom: 0.55rem;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .flow-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .decision-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .decision-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.85rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .decision-meta strong {
+      color: var(--ink);
+    }
+    .decision-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .btn {
+      font-size: 0.84rem;
+      padding: 0.4rem 0.72rem;
+      line-height: 1.3;
+    }
+    .kitchen-box h3 {
+      font-size: 0.9rem;
+    }
+    .kitchen-box textarea {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      min-height: 52px;
+    }
+    .kitchen-checks {
+      font-size: 0.84rem;
+      gap: 0.35rem 0.75rem;
+    }
+    .match-card strong, .fav-card strong, .pantry-card strong {
+      font-size: 0.94rem;
+      line-height: 1.35;
+    }
+
   </style>
 </head>
 <body>
@@ -865,7 +1002,7 @@
     </div>
     <div class="brand">
       <h1>squared away</h1>
-      <p>a Fibonacci guide to cooking &mdash; dark-mode grid wiki &amp; portable .zip DB</p>
+      <p>a Fibonacci guide to cooking</p>
     </div>
     <div class="header-actions">
       <input type="text" id="locationInput" class="loc-input" value="Hiram, GA" aria-label="Local sourcing location" placeholder="City, State or ZIP" />
@@ -982,6 +1119,14 @@
         <span class="calorie-readout" id="calorieReadout"></span>
       </div>
 
+            <div class="flow-guide-strip" aria-label="How to decide what to make">
+        <span class="flow-step"><span class="flow-num">1</span> Pick or Filter</span>
+        <span>&rarr;</span>
+        <span class="flow-step"><span class="flow-num">2</span> Check Block Chart / Steps</span>
+        <span>&rarr;</span>
+        <span class="flow-step"><span class="flow-num">3</span> Match Fridge or Shop</span>
+        <button type="button" class="btn" id="surpriseMeBtn" style="margin-left:auto;padding:0.24rem 0.65rem;font-size:0.78rem;">Surprise Me</button>
+      </div>
       <div class="view-tabs" role="tablist" aria-label="Recipe view">
         <button type="button" class="view-tab-btn active" data-pane="paneDiagram">Block Chart</button>
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
@@ -10755,6 +10900,27 @@
       syncFavStarButton(id);
       try { localStorage.setItem(LAST_RECIPE_KEY, id); } catch {}
     };
+
+    
+    document.getElementById('surpriseMeBtn')?.addEventListener('click', () => {
+      if (!recipes.length) return;
+      const originF = document.getElementById('originFilter')?.value || 'all';
+      const dietF = (document.getElementById('dietFilter')?.value || 'all').toLowerCase();
+      const pool = recipes.filter((r) => {
+        if (originF !== 'all' && inferOrigin(r) !== originF) return false;
+        if (dietF !== 'all') {
+          const diets = (r.diet || []).map((d) => String(d).toLowerCase());
+          const ok = diets.includes(dietF) || (dietF === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
+          if (!ok) return false;
+        }
+        return true;
+      });
+      const list = pool.length ? pool : recipes;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      selectRecipe(pick.id);
+      switchPane('paneDiagram');
+      if (typeof setStatus === 'function') setStatus(`Picked: ${pick.title} (${inferOrigin(pick)})`);
+    });
 
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
   </script>
