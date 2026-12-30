@@ -10074,6 +10074,11 @@
     }
 
     function saveRecipeToDB(r) {
+      const curLang = (localStorage.getItem(LANG_KEY) || 'en') === 'de' ? 'de' : 'en';
+      if (r && typeof r === 'object') {
+        r.sourceLang = curLang;
+        ensureBidirectionalTranslations(r, curLang);
+      }
       if (!db) return Promise.resolve();
       return new Promise((resolve) => {
         try {
@@ -11763,6 +11768,129 @@
       if (typeof renderFavoritesPane === 'function') renderFavoritesPane();
     }
 
+    
+    const EXTRA_DE_WORDS = [
+      ['preheat', 'vorheizen'], ['oven', 'Ofen'], ['pan', 'Pfanne'], ['skillet', 'Bratpfanne'],
+      ['bowl', 'Schüssel'], ['cup', 'Tasse'], ['cups', 'Tassen'], ['tbsp', 'EL'], ['tsp', 'TL'],
+      ['lb', 'Pfund'], ['oz', 'Unzen'], ['chop', 'hacken'], ['dice', 'würfeln'], ['slice', 'schneiden'],
+      ['mix', 'mischen'], ['stir', 'umrühren'], ['whisk', 'verquirlen'], ['fold', 'unterheben'],
+      ['bake', 'backen'], ['roast', 'rösten'], ['boil', 'kochen'], ['simmer', 'köcheln'],
+      ['fry', 'braten'], ['sear', 'anbraten'], ['serve', 'servieren'], ['heat', 'erhitzen'],
+      ['add', 'hinzufügen'], ['combine', 'vermengen'], ['season', 'würzen'], ['drain', 'abgießen'],
+      ['melt', 'schmelzen'], ['cool', 'abkühlen'], ['rest', 'ruhen'], ['garnish', 'garnieren'],
+      ['water', 'Wasser'], ['milk', 'Milch'], ['cream', 'Sahne'], ['cheese', 'Käse'],
+      ['egg', 'Ei'], ['chicken', 'Hähnchen'], ['beef', 'Rind'], ['pork', 'Schwein'],
+      ['fish', 'Fisch'], ['salmon', 'Lachs'], ['shrimp', 'Garnelen'], ['rice', 'Reis'],
+      ['bread', 'Brot'], ['oil', 'Öl'], ['vinegar', 'Essig'], ['sauce', 'Sauce'],
+      ['soup', 'Suppe'], ['salad', 'Salat'], ['stew', 'Eintopf'], ['cake', 'Kuchen'],
+      ['cookie', 'Keks'], ['cookies', 'Kekse'], ['dough', 'Teig'], ['batter', 'Teigmasse'],
+      ['italian', 'Italienisch'], ['mexican', 'Mexikanisch'], ['chinese', 'Chinesisch'],
+      ['japanese', 'Japanisch'], ['korean', 'Koreanisch'], ['thai', 'Thailändisch'],
+      ['indian', 'Indisch'], ['mediterranean', 'Mediterran'], ['greek', 'Griechisch'],
+      ['french', 'Französisch'], ['german', 'Deutsch'], ['american', 'Amerikanisch'],
+      ['baking & classics', 'Backen & Klassiker'], ['other', 'Sonstiges']
+    ];
+
+    const EN_FROM_DE = new Map();
+    const DE_FROM_EN = new Map();
+    if (typeof DE_ING_MAP !== 'undefined') {
+      DE_ING_MAP.forEach(([en, de]) => {
+        DE_FROM_EN.set(en.toLowerCase(), de);
+        EN_FROM_DE.set(de.toLowerCase(), en);
+      });
+    }
+    EXTRA_DE_WORDS.forEach(([en, de]) => {
+      DE_FROM_EN.set(en.toLowerCase(), de);
+      EN_FROM_DE.set(de.toLowerCase(), en);
+    });
+    if (typeof DE_STEP_MAP !== 'undefined') {
+      Object.entries(DE_STEP_MAP).forEach(([en, de]) => {
+        DE_FROM_EN.set(en.toLowerCase(), de);
+        EN_FROM_DE.set(de.toLowerCase(), en);
+      });
+    }
+
+    function translatePhraseBidirectional(text, targetLang) {
+      let out = String(text || '');
+      if (!out.trim()) return out;
+      const pairs = targetLang === 'de'
+        ? Array.from(DE_FROM_EN.entries())
+        : Array.from(EN_FROM_DE.entries());
+      pairs.sort((a, b) => b[0].length - a[0].length);
+      pairs.forEach(([src, dst]) => {
+        const esc = src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('(^|[^\p{L}])' + esc + '(?=$|[^\p{L}])', 'giu');
+        out = out.replace(re, (m, prefix) => {
+          const word = m.slice(prefix.length);
+          const mapped = word[0] === word[0].toUpperCase()
+            ? dst.charAt(0).toUpperCase() + dst.slice(1)
+            : dst;
+          return prefix + mapped;
+        });
+      });
+      return out;
+    }
+
+    function cloneRecipeContent(r) {
+      return {
+        title: r.title || '',
+        origin: r.origin || '',
+        tags: (r.tags || []).slice(),
+        prep: (r.prep || []).slice(),
+        ingredients: (r.ingredients || []).map((i) => ({ ...i })),
+        steps: (r.steps || []).map((s) => ({ ...s })),
+        directions: (r.directions || []).slice()
+      };
+    }
+
+    function buildTranslatedSnapshot(content, targetLang) {
+      return {
+        title: translatePhraseBidirectional(content.title, targetLang),
+        origin: translatePhraseBidirectional(content.origin, targetLang),
+        tags: (content.tags || []).map((t) => translatePhraseBidirectional(t, targetLang)),
+        prep: (content.prep || []).map((p) => translatePhraseBidirectional(p, targetLang)),
+        ingredients: (content.ingredients || []).map((i) => ({
+          ...i,
+          unit: translatePhraseBidirectional(i.unit, targetLang),
+          query: translatePhraseBidirectional(i.query, targetLang)
+        })),
+        steps: (content.steps || []).map((s) => ({
+          ...s,
+          label: translatePhraseBidirectional(s.label, targetLang)
+        })),
+        directions: (content.directions || []).map((d) => translatePhraseBidirectional(d, targetLang))
+      };
+    }
+
+    function ensureBidirectionalTranslations(recipe, sourceLang) {
+      const lang = sourceLang === 'de' ? 'de' : 'en';
+      const otherLang = lang === 'de' ? 'en' : 'de';
+      if (!recipe.translations || typeof recipe.translations !== 'object') {
+        recipe.translations = {};
+      }
+      recipe.sourceLang = recipe.sourceLang || lang;
+      recipe.translations[lang] = cloneRecipeContent(recipe);
+      if (!recipe.translations[otherLang]) {
+        recipe.translations[otherLang] = buildTranslatedSnapshot(recipe.translations[lang], otherLang);
+      }
+      return recipe;
+    }
+
+    function applyRecipeLocaleView(recipe, lang) {
+      const target = lang === 'de' ? 'de' : 'en';
+      ensureBidirectionalTranslations(recipe, recipe.sourceLang || 'en');
+      const snap = recipe.translations[target] || recipe.translations.en;
+      if (!snap) return recipe;
+      recipe.title = snap.title;
+      recipe.origin = snap.origin;
+      recipe.tags = (snap.tags || []).slice();
+      recipe.prep = (snap.prep || []).slice();
+      recipe.ingredients = (snap.ingredients || []).map((i) => ({ ...i }));
+      recipe.steps = (snap.steps || []).map((s) => ({ ...s }));
+      recipe.directions = (snap.directions || []).slice();
+      return recipe;
+    }
+
     function applyLanguage(lang) {
       const target = lang === 'de' ? 'de' : 'en';
       document.documentElement.lang = target;
@@ -11796,7 +11924,9 @@
       if (searchEl) searchEl.placeholder = target === 'de' ? 'Rezepte suchen...' : 'Search recipes...';
       const pantryEl = document.getElementById('pantrySearchInput');
       if (pantryEl) pantryEl.placeholder = target === 'de' ? 'Grundzutaten filtern...' : 'Filter base ingredients...';
+      recipes.forEach((r) => applyRecipeLocaleView(r, target));
       applyRecipeLanguageToCharts(target);
+      if (typeof renderList === 'function') renderList(document.getElementById('searchInput')?.value || '');
     }
 
     document.getElementById('langToggleBtn')?.addEventListener('click', () => {
@@ -11804,7 +11934,17 @@
       applyLanguage(cur === 'de' ? 'en' : 'de');
     });
 
-    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en'; applyLanguage(savedLang); });
+    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en';
+      (async () => {
+        for (const r of recipes) {
+          const hadOther = r.translations && r.translations[savedLang === 'de' ? 'en' : 'de'];
+          ensureBidirectionalTranslations(r, r.sourceLang || 'en');
+          if (!hadOther && typeof saveRecipeToDB === 'function') {
+            await saveRecipeToDB(r);
+          }
+        }
+        applyLanguage(savedLang);
+      })(); });
   </script>
 
   <div class="cal-export-modal" id="calExportModal" role="dialog" aria-modal="true" aria-labelledby="calExportTitle">
