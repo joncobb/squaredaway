@@ -1360,7 +1360,7 @@
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
       <input type="search" id="originSearchInput" class="filter-select" placeholder="Search by origin (e.g. Italian)..." aria-label="Search by origin" />
       <button type="button" class="myfridge-sidebar-btn" id="sidebarMyFridgeBtn" title="Start here: enter what you have to see what you can make in this database"><span>🧊 MyFridge (Optional)</span><span class="myfridge-badge" id="myFridgeMatchCount">All DB</span></button>
-      <div class="fridge-filter-row"><button type="button" class="fridge-filter-toggle" id="sidebarNarrowBtn" title="Toggle between all recipes and MyFridge-narrowed recipes">All Recipes (MyFridge Off)</button><select class="fridge-thresh-select" id="sidebarMatchThreshold" aria-label="MyFridge narrowing threshold"><option value="0">All + Rank</option><option value="0.25">25%+</option><option value="0.5">50%+</option><option value="0.75">75%+</option><option value="1">100%</option></select></div>
+
       <div id="originChips" class="origin-chips"></div>
       <select id="originFilter" class="filter-select" aria-label="Filter by origin">
         <option value="all">All Origins</option>
@@ -1521,9 +1521,8 @@
           <div class="kitchen-actions">
             <button type="submit" class="btn primary" id="kitchenMatchBtn">See What I Can Make</button>
             <select id="kitchenMinMatch" class="btn" aria-label="Minimum match filter">
-              <option value="all" selected>Show All Recipes (Rank by MyFridge)</option>
               <option value="1">Any Match (&ge;1 item)</option>
-              <option value="0.5">50%+ Match</option>
+              <option value="0.5" selected>50%+ Match</option>
               <option value="0.75">75%+ Match</option>
               <option value="1.0">100% Ready Now</option>
             </select>
@@ -10684,7 +10683,7 @@
       const originF = document.getElementById('originFilter').value || 'all';
       const dietF = (document.getElementById('dietFilter').value || 'all').toLowerCase();
 
-      const fridgeTerms = (myFridgeEnabled && typeof getKitchenTerms === 'function') ? getKitchenTerms() : [];
+      const fridgeTerms = [];
       const narrowActive = !!document.getElementById('sidebarNarrowBtn')?.classList.contains('active');
       const threshVal = parseFloat(document.getElementById('sidebarMatchThreshold')?.value || '0');
 
@@ -10708,10 +10707,7 @@
           const ok = diets.includes(dietF) || (dietF === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
           if (!ok) return false;
         }
-        if (narrowActive && fridgeTerms.length) {
-          if (threshVal <= 0 && matched < 1) return false;
-          if (threshVal > 0 && ratio < threshVal) return false;
-        }
+
         if (!q) return true;
         return r.title.toLowerCase().includes(q) || origin.toLowerCase().includes(q) ||
           (r.tags || []).some((t) => String(t).toLowerCase().includes(q)) ||
@@ -10735,14 +10731,12 @@
         const h = document.createElement('li'); h.className = 'group-header'; h.textContent = origin;
         list.appendChild(h);
         const entries = grouped.get(origin).slice();
-        if (fridgeTerms.length) {
-          entries.sort((a, b) => b.ratio - a.ratio || b.matched - a.matched || a.recipe.title.localeCompare(b.recipe.title));
-        }
+
         entries.forEach(({ recipe: r, matched, total, ratio }) => {
           const li = document.createElement('li');
           const btn = document.createElement('button');
           btn.type = 'button';
-          const pill = fridgeTerms.length ? `<span class="recipe-match-pill">${Math.round(ratio * 100)}%</span>` : '';
+          const pill = '';
           btn.innerHTML = getDishShapeSvg(r) + `<span class="dish-title-text">${r.title}</span>` + pill;
           if (r.id === activeId) btn.classList.add('active');
           btn.onclick = () => { selectRecipe(r.id); if (typeof closeMobileDrawer === 'function') closeMobileDrawer(); };
@@ -11679,9 +11673,8 @@
     }
 
     document.getElementById('sidebarMyFridgeBtn').addEventListener('click', () => {
-      syncQuickFridgeFromMain();
-      renderQuickFridgeModal();
-      myFridgeModal.classList.add('open');
+      switchPane('paneKitchen');
+      if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
     });
     document.getElementById('closeMyFridgeModalBtn').addEventListener('click', () => myFridgeModal.classList.remove('open'));
     myFridgeModal.addEventListener('click', (e) => { if (e.target === myFridgeModal) myFridgeModal.classList.remove('open'); });
@@ -11699,30 +11692,7 @@
     });
 
     
-    const sidebarNarrowBtn = document.getElementById('sidebarNarrowBtn');
-    const sidebarThreshSel = document.getElementById('sidebarMatchThreshold');
-    if (sidebarNarrowBtn) {
-      sidebarNarrowBtn.addEventListener('click', () => {
-        const terms = typeof getKitchenTerms === 'function' ? getKitchenTerms() : [];
-        if (!myFridgeEnabled && !terms.length) {
-          setStatus('Enter fridge/shelf items in My Fridge/Shelf and click "See What I Can Make" first.');
-          return;
-        }
-        if (!myFridgeEnabled) setMyFridgeEnabled(true);
-        const isNarrow = sidebarNarrowBtn.classList.toggle('active');
-        if (!isNarrow) {
-          setMyFridgeEnabled(false);
-        } else {
-          sidebarNarrowBtn.textContent = 'Narrowed by MyFridge (Click for All)';
-        }
-        renderList(document.getElementById('searchInput').value);
-      });
-    }
-    if (sidebarThreshSel) {
-      sidebarThreshSel.addEventListener('change', () => {
-        renderList(document.getElementById('searchInput').value);
-      });
-    }
+
 
     let myFridgeEnabled = false;
 
@@ -11740,27 +11710,7 @@
       }
     }
 
-    function addResetFridgeButton() {
-      const actions = document.querySelector('.kitchen-actions');
-      if (!actions || document.getElementById('kitchenResetFilterBtn')) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn';
-      btn.id = 'kitchenResetFilterBtn';
-      btn.textContent = 'Show All Recipes (Turn Off MyFridge)';
-      btn.addEventListener('click', () => {
-        setMyFridgeEnabled(false);
-        const sel = document.getElementById('kitchenMinMatch');
-        if (sel) sel.value = 'all';
-        const statsEl = document.getElementById('kitchenStats');
-        const resEl = document.getElementById('kitchenResults');
-        if (statsEl) statsEl.textContent = `MyFridge filter is OFF — showing all ${recipes.length} recipes.`;
-        if (resEl) resEl.innerHTML = '';
-        renderList(document.getElementById('searchInput').value);
-        setStatus('MyFridge turned off; showing all recipes.');
-      });
-      actions.insertBefore(btn, document.getElementById('kitchenClearBtn'));
-    }
+    function addResetFridgeButton() {}
 
     addResetFridgeButton();
     setMyFridgeEnabled(false);
