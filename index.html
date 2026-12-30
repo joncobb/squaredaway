@@ -1088,6 +1088,103 @@
       gap: 0.4rem;
     }
 
+  
+    /* === v29: MyFridge Entry Under Recipes Sidebar + Live DB Matcher === */
+    .myfridge-sidebar-btn {
+      width: 100%;
+      margin-bottom: 0.5rem;
+      padding: 0.46rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .myfridge-sidebar-btn:hover {
+      background: var(--accent-strong);
+      color: #fff;
+    }
+    .myfridge-badge {
+      font-size: 0.7rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .myfridge-quick-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(10, 14, 12, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem;
+    }
+    .myfridge-quick-modal.open { display: flex; }
+    .myfridge-quick-card {
+      width: min(96vw, 760px);
+      max-height: 88dvh;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+    }
+    .myfridge-quick-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .myfridge-quick-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+    .myfridge-quick-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-right: 0.2rem;
+    }
+    .myfridge-quick-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.45rem;
+    }
+    .myfridge-quick-inputs label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .myfridge-quick-inputs input {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.84rem;
+    }
+
   </style>
 </head>
 <body>
@@ -1156,6 +1253,7 @@
       <div class="sidebar-controls">
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
       <input type="search" id="originSearchInput" class="filter-select" placeholder="Search by origin (e.g. Italian)..." aria-label="Search by origin" />
+      <button type="button" class="myfridge-sidebar-btn" id="sidebarMyFridgeBtn" title="Start here: enter what you have to see what you can make in this database"><span>🧊 MyFridge — What Can I Make?</span><span class="myfridge-badge" id="myFridgeMatchCount">DB</span></button>
       <div id="originChips" class="origin-chips"></div>
       <select id="originFilter" class="filter-select" aria-label="Filter by origin">
         <option value="all">All Origins</option>
@@ -1217,16 +1315,16 @@
       </div>
 
       <div class="view-tabs" role="tablist" aria-label="Recipe view">
-        <button type="button" class="view-tab-btn active" data-pane="paneDiagram">Block Chart</button>
+        <button type="button" class="view-tab-btn active" data-pane="paneKitchen">My Fridge/Shelf</button>
+        <button type="button" class="view-tab-btn" data-pane="paneDiagram">Block Chart</button>
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
         <button type="button" class="view-tab-btn" data-pane="panePantry">Base Ingredients</button>
-        <button type="button" class="view-tab-btn" data-pane="paneKitchen">My Fridge/Shelf</button>
         <button type="button" class="view-tab-btn" data-pane="paneEditor">Edit Card</button>
         <span class="view-status-inline" id="statusToastInline">Ready.</span>
       </div>
 
-      <div class="view-pane active" id="paneDiagram">
+      <div class="view-pane" id="paneDiagram">
         <div class="canvas-wrap" id="canvasWrap" title="Click to zoom diagram">
         <canvas id="recipeCanvas"></canvas>
         <span class="zoom-hint">click to zoom</span>
@@ -1267,7 +1365,7 @@
           <div class="pantry-list" id="pantryList"></div>
         </div>
       </div>
-      <div class="view-pane" id="paneKitchen">
+      <div class="view-pane active" id="paneKitchen">
         <form class="kitchen-panel" id="kitchenForm">
           <div class="kitchen-grid">
             <div class="kitchen-box">
@@ -9468,6 +9566,8 @@
       }).sort((a, b) => b.ratio - a.ratio || b.matched.length - a.matched.length || a.recipe.title.localeCompare(b.recipe.title));
 
       statsEl.textContent = `Checking ${terms.length} items across ${recipes.length} recipes — ${scored.length} matches.`;
+      const badge = document.getElementById('myFridgeMatchCount');
+      if (badge) badge.textContent = `${scored.length} match`;
 
       if (!scored.length) {
         resultsEl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">No recipes meet that match threshold yet. Try lowering the filter or adding a few more items.</div>';
@@ -10361,6 +10461,105 @@
       }
     }, 350);
 
+    
+    const myFridgeModal = document.getElementById('myFridgeQuickModal');
+    function syncQuickFridgeFromMain() {
+      const map = [
+        ['quickInvProtein', 'invProtein'],
+        ['quickInvVeg', 'invVeg'],
+        ['quickInvStarch', 'invStarch'],
+        ['quickInvOther', 'invOther']
+      ];
+      map.forEach(([qId, mId]) => {
+        const qEl = document.getElementById(qId);
+        const mEl = document.getElementById(mId);
+        if (qEl && mEl) qEl.value = mEl.value;
+      });
+    }
+    function syncMainFridgeFromQuick() {
+      const map = [
+        ['quickInvProtein', 'invProtein'],
+        ['quickInvVeg', 'invVeg'],
+        ['quickInvStarch', 'invStarch'],
+        ['quickInvOther', 'invOther']
+      ];
+      map.forEach(([qId, mId]) => {
+        const qEl = document.getElementById(qId);
+        const mEl = document.getElementById(mId);
+        if (qEl && mEl) mEl.value = qEl.value;
+      });
+      saveKitchenState();
+    }
+    function renderQuickFridgeModal() {
+      const terms = getKitchenTerms();
+      const badge = document.getElementById('myFridgeMatchCount');
+      const statsEl = document.getElementById('myFridgeModalStats');
+      const resEl = document.getElementById('myFridgeModalResults');
+      if (!resEl || !statsEl) return;
+
+      const scored = recipes.map((r) => {
+        const ings = r.ingredients || [];
+        let matched = 0;
+        const missing = [];
+        ings.forEach((ing) => {
+          const hay = (String(ing.query || '') + ' ' + String(ing.unit || '')).toLowerCase();
+          if (terms.some((t) => hay.includes(t))) matched++;
+          else missing.push(ing.query || ing.unit);
+        });
+        const total = Math.max(1, ings.length);
+        return { recipe: r, matched, missing, total, ratio: matched / total };
+      }).filter((x) => terms.length ? x.matched >= 1 : true)
+        .sort((a, b) => b.ratio - a.ratio || b.matched - a.matched || a.recipe.title.localeCompare(b.recipe.title));
+
+      const readyCount = scored.filter((x) => x.ratio >= 0.5 && terms.length).length;
+      if (badge) badge.textContent = terms.length ? `${readyCount} match` : `${recipes.length} DB`;
+      statsEl.textContent = terms.length
+        ? `Matched ${scored.length} of ${recipes.length} recipes in your current database (${readyCount} at 50%+).`
+        : `Type what you have in your fridge or pantry above to see what you can make from ${recipes.length} recipes in this database.`;
+
+      resEl.innerHTML = '';
+      scored.slice(0, 24).forEach((item) => {
+        const pct = Math.round(item.ratio * 100);
+        const card = document.createElement('div');
+        card.className = 'match-card' + (pct === 100 ? ' ready' : '');
+        card.innerHTML = `
+          <div class="match-card-top">
+            <strong>${item.recipe.title}</strong>
+            <span class="match-pct">${pct}% (${item.matched}/${item.total})</span>
+          </div>
+          <div class="match-meta">${inferOrigin(item.recipe)} · ~${item.recipe.kcalPerServing || 350} kcal/srv</div>
+          ${item.missing.length ? `<div class="match-missing">Missing: ${item.missing.slice(0, 3).join(', ')}</div>` : '<div class="match-meta" style="color:var(--accent);font-weight:600;">Ready to make!</div>'}
+          <div style="margin-top:0.2rem;"><button type="button" class="btn" style="padding:0.22rem 0.5rem;font-size:0.74rem;">Open Card</button></div>
+        `;
+        card.querySelector('button').onclick = () => {
+          selectRecipe(item.recipe.id);
+          myFridgeModal.classList.remove('open');
+          switchPane('paneDiagram');
+        };
+        resEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('sidebarMyFridgeBtn').addEventListener('click', () => {
+      syncQuickFridgeFromMain();
+      renderQuickFridgeModal();
+      myFridgeModal.classList.add('open');
+    });
+    document.getElementById('closeMyFridgeModalBtn').addEventListener('click', () => myFridgeModal.classList.remove('open'));
+    myFridgeModal.addEventListener('click', (e) => { if (e.target === myFridgeModal) myFridgeModal.classList.remove('open'); });
+    document.getElementById('openFullKitchenTabBtn').addEventListener('click', () => {
+      myFridgeModal.classList.remove('open');
+      switchPane('paneKitchen');
+      renderKitchenMatches();
+    });
+    ['quickInvProtein', 'quickInvVeg', 'quickInvStarch', 'quickInvOther'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        syncMainFridgeFromQuick();
+        renderKitchenMatches();
+        renderQuickFridgeModal();
+      });
+    });
+
     init();
   </script>
 
@@ -10404,6 +10603,37 @@
         <button type="submit" class="btn primary">Save Local Profile</button>
       </div>
     </form>
+  </div>
+
+
+  <div class="myfridge-quick-modal" id="myFridgeQuickModal" role="dialog" aria-modal="true" aria-labelledby="myFridgeModalTitle">
+    <div class="myfridge-quick-card">
+      <div class="myfridge-quick-head">
+        <h2 id="myFridgeModalTitle">MyFridge — What You Can Make Right Now</h2>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" class="btn" id="openFullKitchenTabBtn">Open Full Tab</button>
+          <button type="button" class="btn" id="closeMyFridgeModalBtn">✕</button>
+        </div>
+      </div>
+      <div class="myfridge-quick-body">
+        <div class="myfridge-quick-inputs">
+          <label>Proteins (fridge)
+            <input type="text" id="quickInvProtein" placeholder="chicken, eggs, beef, salmon, tofu" />
+          </label>
+          <label>Vegetables (fridge)
+            <input type="text" id="quickInvVeg" placeholder="onion, garlic, spinach, broccoli" />
+          </label>
+          <label>Starches (fridge)
+            <input type="text" id="quickInvStarch" placeholder="rice, pasta, potatoes, tortillas" />
+          </label>
+          <label>Shelf / Pantry Staples
+            <input type="text" id="quickInvOther" placeholder="flour, sugar, olive oil, soy sauce" />
+          </label>
+        </div>
+        <div id="myFridgeModalStats" style="font-size:0.8rem;color:var(--muted);"></div>
+        <div class="kitchen-results" id="myFridgeModalResults"></div>
+      </div>
+    </div>
   </div>
 
 </body>
