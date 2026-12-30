@@ -1265,17 +1265,15 @@
         <span class="calorie-readout" id="calorieReadout"></span>
       </div>
 
-      <div class="view-tabs" role="tablist" aria-label="Recipe view">
-        <button type="button" class="view-tab-btn" data-pane="paneMealMaker">Meal Maker</button>
+      <div class="view-tabs" style="display:flex;flex-wrap:nowrap;overflow-x:auto;gap:0.28rem;scrollbar-width:thin;">
+        <button type="button" class="view-tab-btn" data-pane="paneMealMaker">Maker</button>
         <button type="button" class="view-tab-btn active" data-pane="paneDiagram">Block Chart</button>
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
         <button type="button" class="view-tab-btn" data-pane="paneFavorites">Favorites</button>
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
-        <button type="button" class="view-tab-btn" data-pane="panePantry">Base Ingredients</button>
-        <button type="button" class="view-tab-btn" data-pane="paneKitchen">My Fridge/Shelf</button>
+        <button type="button" class="view-tab-btn" data-pane="paneBaseIngredients">Base Ingredients</button>
+        <button type="button" class="view-tab-btn" data-pane="panePantry">My Fridge/Shelf</button>
         <button type="button" class="view-tab-btn" data-pane="panePlanner">Meal Planner</button>
-        <button type="button" class="view-tab-btn" data-pane="paneEditor">Edit Card</button>
-        <span class="view-status-inline" id="statusToastInline">Ready.</span>
       </div>
 
       <div class="view-pane active" id="paneDiagram">
