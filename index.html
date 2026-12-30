@@ -10176,11 +10176,13 @@
       let y = pad;
 
       ctx.lineWidth = 2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const isDeChart = document.documentElement.lang === 'de';
+      const chartTxt = (s) => isDeChart && typeof translatePhraseBidirectional === 'function' ? translatePhraseBidirectional(s, 'de') : s;
       (recipe.prep || []).forEach((line) => {
         ctx.fillStyle = theme.cellBg; ctx.fillRect(x0, y, gridW, headerRowH);
         ctx.strokeStyle = theme.line; ctx.strokeRect(x0, y, gridW, headerRowH);
         ctx.fillStyle = theme.text; ctx.font = '600 15px system-ui, sans-serif';
-        ctx.fillText(line, x0 + gridW / 2, y + headerRowH / 2);
+        ctx.fillText(chartTxt(line), x0 + gridW / 2, y + headerRowH / 2);
         y += headerRowH;
       });
       const bodyTop = y;
@@ -10190,7 +10192,7 @@
         ctx.fillStyle = theme.cellBg; ctx.fillRect(x0, ry, ingWidth, rowH);
         ctx.strokeStyle = theme.line; ctx.strokeRect(x0, ry, ingWidth, rowH);
         ctx.fillStyle = theme.text;
-        ctx.fillText(`${formatQty((ing.qty || 1) * scale)} ${ing.unit || ''}`, x0 + 10, ry + rowH / 2);
+        ctx.fillText(`${formatQty((ing.qty || 1) * scale)} ${chartTxt(ing.unit || '')}`, x0 + 10, ry + rowH / 2);
       });
       ctx.lineWidth = 1;
       for (let c = 0; c < colCount; c++) {
@@ -10208,7 +10210,7 @@
         ctx.strokeRect(sx, sy, effColW, sh);
         ctx.fillStyle = theme.text;
         ctx.font = step.col === colCount - 1 ? '600 13px system-ui, sans-serif' : '500 14px system-ui, sans-serif';
-        const lines = String(step.label || '').split('\n');
+        const lines = String(chartTxt(step.label || '')).split('\n');
         const lineH = 17, startY = sy + sh / 2 - ((lines.length - 1) * lineH) / 2;
         lines.forEach((ln, idx) => ctx.fillText(ln, sx + effColW / 2, startY + idx * lineH));
       });
@@ -11461,7 +11463,7 @@
       lines.push(`DTSTART:${toIcsDateTime(prepDate, 18, 0)}`);
       lines.push(`DTEND:${toIcsDateTime(prepDate, 18, 30)}`);
       lines.push(`SUMMARY:${escapeIcsText(`SquaredAway: Stock Up for Next ${plan.length} Days`)}`);
-      lines.push(`DESCRIPTION:${escapeIcsText('Make sure you have these ingredients on hand for your 15-day SquaredAway meal plan:\n\n- ' + onHand.join('\n- '))}`);
+      lines.push(`DESCRIPTION:${escapeIcsText(`Make sure you have these ingredients on hand for your ${plan.length}-day SquaredAway meal plan (meals work for breakfast, lunch, or dinner):\n\n- ` + onHand.join('\n- '))}`);
       lines.push('END:VEVENT');
 
       plan.forEach((day) => {
@@ -11478,18 +11480,43 @@
       });
 
       lines.push('END:VCALENDAR');
-      return lines.join('\r\n');
+      const folded = lines.map((line) => {
+        if (line.length <= 74) return line;
+        const chunks = [];
+        let pos = 0;
+        while (pos < line.length) {
+          const size = pos === 0 ? 74 : 73;
+          chunks.push((pos === 0 ? '' : ' ') + line.slice(pos, pos + size));
+          pos += size;
+        }
+        return chunks.join('\r\n');
+      });
+      return folded.join('\r\n');
+    }
     }
 
     function downloadIcsFile(filename, icsText) {
       const blob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = filename;
+      a.rel = 'noopener';
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      const note = document.getElementById('calPreviewBox');
+      if (note && !note.querySelector('a.ics-direct-link')) {
+        const link = document.createElement('a');
+        link.className = 'ics-direct-link';
+        link.href = url;
+        link.download = filename;
+        link.textContent = `Download ${filename}`;
+        link.style.cssText = 'display:inline-block;margin-top:0.45rem;color:var(--accent);font-weight:700;';
+        note.appendChild(document.createElement('br'));
+        note.appendChild(link);
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
     }
 
     function openCalExportModal(forcedDays) {
@@ -11534,7 +11561,7 @@
     document.getElementById('copy15DayListBtn')?.addEventListener('click', async () => {
       const plan = cached15DayPlan.length ? cached15DayPlan : generate15DayPlan();
       const onHand = computeOnHandList(plan);
-      const txt = 'SquaredAway 15-Day On-Hand Checklist\n' + onHand.map((i) => `- ${i}`).join('\n');
+      const txt = `SquaredAway ${plan.length}-Day On-Hand Checklist\n` + onHand.map((i) => `- ${i}`).join('\n');
       try {
         await navigator.clipboard.writeText(txt);
         if (typeof setStatus === 'function') setStatus(`Copied ${plan.length}-day grocery checklist.`);
@@ -11918,7 +11945,7 @@ const DE_TEXT = {
       pairs.sort((a, b) => b[0].length - a[0].length);
       pairs.forEach(([src, dst]) => {
         const esc = src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp('(^|[^\p{L}])' + esc + '(?=$|[^\p{L}])', 'giu');
+        const re = new RegExp('(^|[^A-Za-zÄÖÜäöüß])' + esc + '(?=$|[^A-Za-zÄÖÜäöüß])', 'gi');
         out = out.replace(re, (m, prefix) => {
           const word = m.slice(prefix.length);
           const mapped = word[0] === word[0].toUpperCase()
