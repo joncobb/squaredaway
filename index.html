@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>squared away — a Fibonacci guide to cooking.</title>
+  <title>squared away — a Fibonacci guide to cooking · A Portable CookBook</title>
   <meta name="theme-color" content="#1c2420" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./hands-apple.png" />
@@ -1301,7 +1301,7 @@
     </div>
     <div class="brand">
       <h1>squared away</h1>
-      <p>a Fibonacci guide to cooking &mdash; dark-mode grid wiki &amp; portable .zip DB</p>
+      <p>a Fibonacci guide to cooking &mdash; A Portable CookBook</p>
     </div>
     <div class="header-actions">
       <button class="btn" id="openProfileBtn" type="button" title="Edit or save your local profile">Profile</button>
@@ -11017,11 +11017,17 @@
     }
 
     async function init() {
-      db = await openDB();
-      recipes = await getAllRecipes();
+      try {
+        db = await openDB();
+        recipes = await getAllRecipes();
+      } catch (err) {
+        console.warn('IndexedDB unavailable, falling back to built-in recipes:', err);
+        db = null;
+        recipes = [];
+      }
       if (!recipes.length && window.__SQUARED_AWAY_SNAPSHOT__ && Array.isArray(window.__SQUARED_AWAY_SNAPSHOT__.recipes)) {
         const snap = window.__SQUARED_AWAY_SNAPSHOT__;
-        for (const r of snap.recipes) await saveRecipeToDB(r);
+        if (db) { for (const r of snap.recipes) await saveRecipeToDB(r); }
         recipes = snap.recipes.slice();
         if (snap.location && !localStorage.getItem('squared_away_loc')) {
           localStorage.setItem('squared_away_loc', snap.location);
@@ -11037,15 +11043,20 @@
       try { deletedSet = new Set(JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]')); } catch {}
       const existingIds = new Set(recipes.map((r) => r.id));
       let seededAny = false;
-      for (const r of SEED_RECIPES) {
-        if (!existingIds.has(r.id) && !deletedSet.has(r.id)) {
-          await saveRecipeToDB(r);
-          seededAny = true;
+      if (db) {
+        for (const r of SEED_RECIPES) {
+          if (!existingIds.has(r.id) && !deletedSet.has(r.id)) {
+            await saveRecipeToDB(r);
+            seededAny = true;
+          }
         }
       }
-      if (seededAny || !recipes.length) {
+      if (!recipes.length) {
+        recipes = SEED_RECIPES.filter((r) => !deletedSet.has(r.id));
+        if (!recipes.length) recipes = SEED_RECIPES.slice();
+      } else if (seededAny && db) {
         const fromDb = await getAllRecipes();
-        recipes = fromDb.length ? fromDb : SEED_RECIPES.slice();
+        if (fromDb.length) recipes = fromDb;
       }
       const savedLoc = localStorage.getItem('squared_away_loc');
       if (savedLoc) document.getElementById('locationInput').value = savedLoc;
@@ -11603,14 +11614,12 @@
     function setMyFridgeEnabled(enabled) {
       myFridgeEnabled = Boolean(enabled);
       window.__MYFRIDGE_ACTIVE__ = myFridgeEnabled;
-      const badge = document.getElementById('myFridgeMatchCount');
       const narrowBtn = document.getElementById('sidebarNarrowBtn');
       if (!myFridgeEnabled) {
         if (narrowBtn) {
           narrowBtn.classList.remove('active');
           narrowBtn.textContent = 'Showing All Recipes (MyFridge Off)';
         }
-        if (badge) badge.textContent = `${recipes.length} All`;
       }
     }
 

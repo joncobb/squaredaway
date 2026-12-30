@@ -1,4 +1,4 @@
-const CACHE_NAME = 'squared-away-v36';
+const CACHE_NAME = 'squared-away-v38';
 const ASSETS = [
   './',
   './index.html',
