@@ -1,4 +1,4 @@
-# squared away — a Fibonacci guide to cooking (`v22`)
+# squared away — a Fibonacci guide to cooking (`v23`)
 
 Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
 
@@ -23,3 +23,5 @@ Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdo
 
 - Default dish header now shows the custom basic-shape SVG icon whenever no jpg/png photo is attached; user-uploaded/linked photos automatically replace it
 - Responsive phone (`<=768px` slide-out **☰ Recipes** drawer, `100dvh` layout, horizontal tab bar) and tablet (`769px–1024px` compact sidebar) layouts
+
+- Added dynamic **Base Ingredients** tab that aggregates every ingredient across all recipes and automatically updates what each ingredient can be used for whenever a card is added, edited, deleted, or imported

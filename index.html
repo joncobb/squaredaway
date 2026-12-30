@@ -805,6 +805,97 @@
       }
     }
 
+  
+    /* === v23: Dynamic Base Ingredients / Master Pantry === */
+    .pantry-panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pantry-head {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+    .pantry-head input[type="search"] {
+      flex: 1;
+      min-width: 170px;
+      padding: 0.42rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.85rem;
+    }
+    .pantry-stats {
+      font-size: 0.78rem;
+      color: var(--muted);
+      width: 100%;
+    }
+    .pantry-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.5rem;
+      padding-right: 0.25rem;
+    }
+    .pantry-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .pantry-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .pantry-card-top strong {
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-transform: capitalize;
+    }
+    .pantry-count-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      white-space: nowrap;
+    }
+    .pantry-recipes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.15rem;
+    }
+    .pantry-recipe-chip {
+      font-size: 0.7rem;
+      padding: 0.14rem 0.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pantry-recipe-chip:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
   </style>
 </head>
 <body>
@@ -935,6 +1026,7 @@
         <button type="button" class="view-tab-btn active" data-pane="paneDiagram">Block Chart</button>
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
+        <button type="button" class="view-tab-btn" data-pane="panePantry">Base Ingredients</button>
         <button type="button" class="view-tab-btn" data-pane="paneEditor">Edit Card</button>
         <span class="view-status-inline" id="statusToastInline">Ready.</span>
       </div>
@@ -963,6 +1055,21 @@
         <div id="statusToast" class="status-toast">Ready.</div>
       </div>
 
+      </div>
+      <div class="view-pane" id="panePantry">
+        <div class="pantry-panel">
+          <div class="pantry-head">
+            <input type="search" id="pantrySearchInput" placeholder="Filter base ingredients or recipe uses..." aria-label="Filter base ingredients" />
+            <select id="pantrySortSelect" class="btn" aria-label="Sort base ingredients">
+              <option value="count">Most Used First</option>
+              <option value="alpha">A &ndash; Z</option>
+              <option value="unique">Single-Dish Only</option>
+            </select>
+            <button type="button" class="btn primary" id="copyPantryBtn">Copy List</button>
+            <span class="pantry-stats" id="pantryStats"></span>
+          </div>
+          <div class="pantry-list" id="pantryList"></div>
+        </div>
       </div>
       <div class="view-pane" id="paneEditor">
         <details class="builder" id="editorDetails" open>
@@ -8828,6 +8935,7 @@
       edSel.value = origins.includes(prevEd) ? prevEd : origins[0];
 
       renderOriginChips(origins);
+      if (typeof renderPantry === 'function') renderPantry();
     }
 
     function renderOriginChips(origins) {
@@ -8948,6 +9056,97 @@
       }
 
       return `<svg class="dish-icon-svg" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+    }
+
+    
+    function normalizeBaseIngredient(ing) {
+      const raw = (ing.query || ing.unit || '').toLowerCase()
+        .replace(/\([^)]*\)/g, '')
+        .replace(/\b(unsalted|salted|large|medium|small|ripe|fresh|packed|fine|table|kosher|melted|softened|beaten|diced|sliced|chopped|minced|grated|shredded|crushed|drained|cooked|warm|cold|hot|extra-virgin|extra virgin|lean|thick-cut|boneless|skinless|center-cut|whole|plain|dry|raw|certified gf)\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return raw || (ing.query || ing.unit || 'ingredient').toLowerCase().trim();
+    }
+
+    function computeBaseIngredients() {
+      const map = new Map();
+      recipes.forEach((r) => {
+        const seenInRecipe = new Set();
+        (r.ingredients || []).forEach((ing) => {
+          const key = normalizeBaseIngredient(ing);
+          if (!key) return;
+          if (!map.has(key)) {
+            map.set(key, { name: key, recipes: [] });
+          }
+          if (!seenInRecipe.has(key)) {
+            seenInRecipe.add(key);
+            map.get(key).recipes.push({ id: r.id, title: r.title });
+          }
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function renderPantry() {
+      const listEl = document.getElementById('pantryList');
+      const statsEl = document.getElementById('pantryStats');
+      if (!listEl || !statsEl) return;
+
+      const q = (document.getElementById('pantrySearchInput')?.value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('pantrySortSelect')?.value || 'count';
+      let items = computeBaseIngredients();
+      const totalUnique = items.length;
+      const sharedCount = items.filter((i) => i.recipes.length > 1).length;
+
+      if (sortMode === 'unique') {
+        items = items.filter((i) => i.recipes.length === 1);
+      }
+      if (q) {
+        items = items.filter((i) =>
+          i.name.includes(q) || i.recipes.some((r) => r.title.toLowerCase().includes(q))
+        );
+      }
+
+      if (sortMode === 'alpha') {
+        items.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        items.sort((a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name));
+      }
+
+      statsEl.textContent = `${totalUnique} base ingredients cover all ${recipes.length} recipes (${sharedCount} shared across multiple dishes). Showing ${items.length}.`;
+
+      listEl.innerHTML = '';
+      items.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'pantry-card';
+        const usedLabel = item.recipes.length === 1 ? '1 dish' : `${item.recipes.length} dishes`;
+        card.innerHTML = `
+          <div class="pantry-card-top">
+            <strong>${item.name}</strong>
+            <span class="pantry-count-pill">${usedLabel}</span>
+          </div>
+          <div class="pantry-recipes"></div>
+        `;
+        const chipWrap = card.querySelector('.pantry-recipes');
+        item.recipes.slice(0, 8).forEach((rec) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pantry-recipe-chip';
+          btn.textContent = rec.title;
+          btn.onclick = () => {
+            selectRecipe(rec.id);
+            switchPane('paneDiagram');
+          };
+          chipWrap.appendChild(btn);
+        });
+        if (item.recipes.length > 8) {
+          const more = document.createElement('span');
+          more.className = 'pantry-recipe-chip';
+          more.textContent = `+${item.recipes.length - 8} more`;
+          chipWrap.appendChild(more);
+        }
+        listEl.appendChild(card);
+      });
     }
 
     function renderList(filter = '') {
@@ -9539,6 +9738,7 @@
     function switchPane(paneId) {
       document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === paneId));
       document.querySelectorAll('.view-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.pane === paneId));
+      if (paneId === 'panePantry') renderPantry();
       if (paneId === 'paneEditor') {
         const d = document.getElementById('editorDetails');
         if (d) d.open = true;
@@ -9563,6 +9763,20 @@
       });
       mobileBackdrop.addEventListener('click', closeMobileDrawer);
     }
+
+    
+    document.getElementById('pantrySearchInput').addEventListener('input', renderPantry);
+    document.getElementById('pantrySortSelect').addEventListener('change', renderPantry);
+    document.getElementById('copyPantryBtn').addEventListener('click', async () => {
+      const items = computeBaseIngredients().sort((a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name));
+      const text = items.map((i) => `- ${i.name} (used in ${i.recipes.length}: ${i.recipes.map((r) => r.title).join(', ')})`).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus(`Copied ${items.length} base ingredients to clipboard.`);
+      } catch {
+        setStatus('Could not access clipboard; select and copy from the list.');
+      }
+    });
 
     init();
   </script>
