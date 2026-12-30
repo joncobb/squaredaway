@@ -10857,49 +10857,241 @@
     };
 
     
-    const LANG_KEY = 'squared_away_lang';
-    const PLANNER_KEY = 'squared_away_meal_planner';
-    const DE_WORDS = [
-      ['chicken breast', 'Hähnchenbrust'], ['ground beef', 'Rinderhackfleisch'], ['salmon fillet', 'Lachsfilet'],
-      ['olive oil', 'Olivenöl'], ['garlic', 'Knoblauch'], ['onion', 'Zwiebel'], ['tomatoes', 'Tomaten'],
-      ['spinach', 'Spinat'], ['rice', 'Reis'], ['pasta', 'Pasta'], ['eggs', 'Eier'], ['butter', 'Butter'],
-      ['salt', 'Salz'], ['pepper', 'Pfeffer'], ['flour', 'Mehl'], ['sugar', 'Zucker'], ['water', 'Wasser'],
-      ['sear', 'anbraten'], ['simmer', 'köcheln'], ['bake', 'backen'], ['roast', 'rösten'], ['chop', 'schneiden']
-    ];
-    const DE_UI = {
-      'Profile': 'Profil', 'Save Standalone App (SquaredAway)': 'Eigenständige App speichern',
-      'Export DB (.zip)': 'DB exportieren (.zip)', 'Import DB (.zip)': 'DB importieren (.zip)',
-      'Restore DB': 'DB wiederherstellen', 'Block Chart': 'Blockdiagramm', 'Favorites': 'Favoriten',
-      'Recipe Steps': 'Schritte', 'Local Sources': 'Lokale Quellen', 'Base Ingredients': 'Grundzutaten',
-      'My Fridge/Shelf': 'Kühlschrank/Regal', 'Meal Planner': 'Mahlzeitenplaner', 'Edit Card': 'Bearbeiten',
-      'Calculate & Build Plan': 'Berechnen & Plan erstellen', 'Shuffle Meals': 'Mischen',
-      '15 Days': '15 Tage', '30 Days': '30 Tage', '60 Days': '60 Tage', '90 Days': '90 Tage'
+const DE_FULL_DICT = {
+      'squared away': 'squared away',
+      'a Fibonacci guide to cooking': 'ein Fibonacci-Kochbuch',
+      '☰ Recipes': '☰ Rezepte',
+      'Profile': 'Profil',
+      'EN / DE': 'DE / EN',
+      'DE / EN': 'EN / DE',
+      'Dark Forest': 'Dunkler Wald',
+      'Dark Blueprint': 'Dunkler Bauplan',
+      'Dark Plum': 'Dunkle Pflaume',
+      'Dark Charcoal': 'Dunkles Anthrazit',
+      'Save Standalone App (SquaredAway)': 'Eigenständige App speichern (SquaredAway)',
+      'Save Standalone App': 'Eigenständige App speichern',
+      'Export DB (.zip)': 'DB exportieren (.zip)',
+      'Import DB (.zip)': 'DB importieren (.zip)',
+      'Restore DB': 'DB wiederherstellen',
+      '+ New Card': '+ Neue Karte',
+      'Training: How the Block Chart Works': 'Training: So funktioniert das Blockdiagramm',
+      'Fibonacci Block Chart Guide': 'Fibonacci-Blockdiagramm-Leitfaden',
+      'Hide Guide': 'Leitfaden ausblenden',
+      '1. Rows = Ingredients': '1. Zeilen = Zutaten',
+      'Every ingredient sits on its own horizontal row on the left with scaled quantities.': 'Jede Zutat liegt auf einer eigenen horizontalen Zeile links mit skalierten Mengen.',
+      '2. Columns = Time Flow': '2. Spalten = Zeitfluss',
+      'Read left to right across Columns 1–5: prep, mixing, combining, folding/topping, and cooking.': 'Von links nach rechts durch die Spalten 1–5 lesen: Vorbereiten, Mischen, Verbinden, Unterheben/Belegen und Garen.',
+      '3. Span = Merging': '3. Spanne = Zusammenführen',
+      'A taller block spans multiple ingredient rows to show items joining together at that stage.': 'Ein höherer Block erstreckt sich über mehrere Zutatenzeilen, um das Zusammenführen in diesem Schritt zu zeigen.',
+      '4. Edit & Preview': '4. Bearbeiten & Vorschau',
+      'All Origins': 'Alle Herkünfte',
+      'All Diets': 'Alle Ernährungsformen',
+      'Vegan': 'Vegan',
+      'Vegetarian (Any)': 'Vegetarisch (Alle)',
+      'Lacto-Ovo Vegetarian': 'Lakto-Ovo-Vegetarisch',
+      'Lacto-Vegetarian': 'Lakto-Vegetarisch',
+      'Pescatarian (Fish Eater)': 'Pescetarisch',
+      'Omnivore (Meat Eater)': 'Allesesser',
+      'Carnivore': 'Fleischfresser',
+      'Flexitarian': 'Flexitarisch',
+      'High-Protein': 'Proteinreich',
+      'Low-Carb / Keto': 'Low-Carb / Keto',
+      'Gluten-Free': 'Glutenfrei',
+      'Whole-Food / Mediterranean': 'Vollwert / Mediterran',
+      'Raw Vegan': 'Rohkost-Vegan',
+      '0.5×': '0,5×',
+      '1×': '1×',
+      '2×': '2×',
+      'Edit Card': 'Karte bearbeiten',
+      'Bearbeiten': 'Karte bearbeiten',
+      'Download PNG': 'PNG herunterladen',
+      'Print': 'Drucken',
+      'Delete': 'Löschen',
+      'Meal goal (kcal)': 'Mahlzeitenziel (kcal)',
+      'Est. kcal / serving': 'Ca. kcal / Portion',
+      'Fit to Goal': 'An Ziel anpassen',
+      'Pick or Filter': 'Wählen oder filtern',
+      'Check Block Chart / Steps': 'Diagramm / Schritte prüfen',
+      'Match Fridge or Shop': 'Vorrat prüfen oder einkaufen',
+      'Surprise Me': 'Überrasch mich',
+      'Block Chart': 'Blockdiagramm',
+      'Favorites': 'Favoriten',
+      'Recipe Steps': 'Schritte',
+      'Local Sources': 'Lokale Quellen',
+      'Base Ingredients': 'Grundzutaten',
+      'My Fridge/Shelf': 'Mein Kühlschrank/Regal',
+      'Kühlschrank/Regal': 'Mein Kühlschrank/Regal',
+      'Meal Planner': 'Mahlzeitenplaner',
+      'Ready.': 'Bereit.',
+      'click to zoom': 'zum Zoomen klicken',
+      'Best Local Ingredient Sources': 'Beste lokale Zutatenquellen',
+      'Use GPS': 'GPS nutzen',
+      'Open Recipe Groceries in Maps': 'Rezeptzutaten in Karten öffnen',
+      'One-Stop Nearest Grocery:': 'Nächstgelegener Supermarkt (Alles an einem Ort):',
+      'Nearest Grocery (Any)': 'Nächster Supermarkt (Beliebig)',
+      'Find Nearest Store': 'Nächsten Markt finden',
+      'Copy One-Stop List': 'Komplettliste kopieren',
+      'Favorite Dishes': 'Lieblingsgerichte',
+      '0 saved': '0 gespeichert',
+      'Copy List': 'Liste kopieren',
+      'In My Fridge': 'Im Kühlschrank',
+      'Protein': 'Protein',
+      'Vegetable': 'Gemüse',
+      'Starch': 'Sättigungsbeilage',
+      'Toppings & Sauces': 'Toppings & Saucen',
+      'Toppings': 'Toppings',
+      'Sauces & Fats': 'Saucen & Fette',
+      'On My Shelf': 'Im Vorratsschrank',
+      'Sugar': 'Zucker',
+      'Flour': 'Mehl',
+      'Baking Powder': 'Backpulver',
+      'Baking Soda': 'Natron',
+      'Salt': 'Salz',
+      'Pepper': 'Pfeffer',
+      'Vanilla': 'Vanille',
+      'Cocoa': 'Kakao',
+      'Oats': 'Haferflocken',
+      'Other shelf ingredients': 'Weitere Vorratszutaten',
+      'See What I Can Make': 'Zeigen, was ich kochen kann',
+      'Any Match (≥1 item)': 'Beliebiger Treffer (≥1 Zutat)',
+      '50%+ Match': '50%+ Treffer',
+      '75%+ Match': '75%+ Treffer',
+      '100% Ready Now': '100% sofort kochbar',
+      'Clear': 'Löschen',
+      'Your Body Stats': 'Deine Körperdaten',
+      'Age (years)': 'Alter (Jahre)',
+      'Gender (BMR)': 'Geschlecht (Grundumsatz)',
+      'Female': 'Weiblich',
+      'Male': 'Männlich',
+      'Weight (lbs)': 'Gewicht (lbs)',
+      'Height & Activity': 'Größe & Aktivität',
+      'Height (ft)': 'Größe (ft)',
+      'Height (in)': 'Größe (in)',
+      'Activity': 'Aktivität',
+      'Sedentary': 'Sitzend',
+      'Light': 'Leicht',
+      'Moderate': 'Mäßig',
+      'Very Active': 'Sehr aktiv',
+      'Athlete': 'Sportler',
+      'Goal': 'Ziel',
+      'Maintain & Function Well': 'Halten & gut funktionieren',
+      'Gentle Fat Loss (-350)': 'Sanfter Fettabbau (-350)',
+      'Lean Gain (+250)': 'Muskelaufbau (+250)',
+      'Daily Target': 'Tagesziel',
+      'Calculate & Build Plan': 'Berechnen & Plan erstellen',
+      'Shuffle Meals': 'Mischen',
+      'BMR': 'Grundumsatz (BMR)',
+      'TDEE': 'Tagesbedarf (TDEE)',
+      'Daily Goal': 'Tagesziel',
+      'Per Main Meal': 'Pro Hauptmahlzeit',
+      'Expand to Calendar (15, 30, 60, or 90 Days)?': 'In den Kalender übernehmen (15, 30, 60 oder 90 Tage)?',
+      '15 Days': '15 Tage',
+      '30 Days': '30 Tage',
+      '60 Days': '60 Tage',
+      '90 Days': '90 Tage',
+      'Expand Meal Plan to Calendar': 'Mahlzeitenplan in den Kalender übernehmen',
+      'Days': 'Tage',
+      'Start Date': 'Startdatum',
+      'Time': 'Uhrzeit',
+      'Save Your Local Profile': 'Lokales Profil speichern',
+      'Skip for Now': 'Vorerst überspringen',
+      'Save Local Profile': 'Lokales Profil speichern'
     };
-    const EN_UI = Object.fromEntries(Object.entries(DE_UI).map(([k, v]) => [v, k]));
 
-    function trDe(s) {
-      let out = String(s || '');
-      DE_WORDS.forEach(([en, de]) => { out = out.replace(new RegExp(en, 'gi'), de); });
+    const DE_WORD_REPLACEMENTS = [
+      ['chicken breast', 'Hähnchenbrust'], ['chicken thighs', 'Hähnchenschenkel'], ['ground beef', 'Rinderhackfleisch'],
+      ['salmon fillet', 'Lachsfilet'], ['shrimp', 'Garnelen'], ['tofu', 'Tofu'], ['eggs', 'Eier'], ['egg', 'Ei'],
+      ['olive oil', 'Olivenöl'], ['sesame oil', 'Sesamöl'], ['garlic', 'Knoblauch'], ['onion', 'Zwiebel'],
+      ['tomatoes', 'Tomaten'], ['tomato', 'Tomate'], ['spinach', 'Spinat'], ['broccoli', 'Brokkoli'],
+      ['carrots', 'Karotten'], ['potatoes', 'Kartoffeln'], ['rice', 'Reis'], ['pasta', 'Pasta'], ['noodles', 'Nudeln'],
+      ['butter', 'Butter'], ['cheese', 'Käse'], ['milk', 'Milch'], ['cream', 'Sahne'], ['water', 'Wasser'],
+      ['salt', 'Salz'], ['pepper', 'Pfeffer'], ['flour', 'Mehl'], ['sugar', 'Zucker'], ['soy sauce', 'Sojasauce'],
+      ['lemon', 'Zitrone'], ['lime', 'Limette'], ['ginger', 'Ingwer'], ['basil', 'Basilikum'], ['cilantro', 'Koriander'],
+      ['parsley', 'Petersilie'], ['cumin', 'Kreuzkümmel'], ['paprika', 'Paprika'], ['cinnamon', 'Zimt'],
+      ['sear', 'anbraten'], ['simmer', 'köcheln'], ['bake', 'backen'], ['roast', 'rösten'], ['boil', 'kochen'],
+      ['chop', 'schneiden'], ['dice', 'würfeln'], ['stir', 'umrühren'], ['mix', 'mischen'], ['serve', 'servieren'],
+      ['prep', 'vorbereiten'], ['assemble', 'anrichten'], ['garnish', 'garnieren'], ['chill', 'kühlen'], ['rest', 'ruhen'],
+      ['breakfast', 'Frühstück'], ['lunch', 'Mittagessen'], ['dinner', 'Abendessen'], ['snack', 'Snack'],
+      ['recipes in database', 'Rezepte in der Datenbank'], ['showing', 'anzeigen'], ['of', 'von'],
+      ['italian', 'Italienisch'], ['mexican', 'Mexikanisch'], ['chinese', 'Chinesisch'], ['japanese', 'Japanisch'],
+      ['korean', 'Koreanisch'], ['thai', 'Thailändisch'], ['indian', 'Indisch'], ['mediterranean', 'Mediterran'],
+      ['greek', 'Griechisch'], ['french', 'Französisch'], ['german', 'Deutsch'], ['american', 'Amerikanisch'],
+      ['baking & classics', 'Backen & Klassiker'], ['other', 'Sonstiges'], ['bowl', 'Schüssel'], ['soup', 'Suppe'],
+      ['salad', 'Salat'], ['stew', 'Eintopf'], ['cake', 'Kuchen'], ['bread', 'Brot'], ['sauce', 'Sauce']
+    ];
+
+    const EN_FROM_DE_WORDS = DE_WORD_REPLACEMENTS.map(([en, de]) => [de, en]).sort((a, b) => b[0].length - a[0].length);
+    const DE_FROM_EN_WORDS = DE_WORD_REPLACEMENTS.slice().sort((a, b) => b[0].length - a[0].length);
+
+    function translateAllWords(text, lang) {
+      let out = String(text || '');
+      if (!out.trim()) return out;
+      const pairs = lang === 'de' ? DE_FROM_EN_WORDS : EN_FROM_DE_WORDS;
+      pairs.forEach(([src, dst]) => {
+        const esc = src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        out = out.replace(new RegExp('(^|[^A-Za-zÄÖÜäöüß])' + esc + '(?=$|[^A-Za-zÄÖÜäöüß])', 'gi'), (m, p) => {
+          const w = m.slice(p.length);
+          const mapped = w[0] === w[0].toUpperCase() ? dst.charAt(0).toUpperCase() + dst.slice(1) : dst;
+          return p + mapped;
+        });
+      });
       return out;
     }
 
-    function applyLangV51(lang) {
+    const ORIG_TEXT_MAP = new WeakMap();
+
+    function applyFullPageLanguage(lang) {
       const target = lang === 'de' ? 'de' : 'en';
       document.documentElement.lang = target;
       try { localStorage.setItem(LANG_KEY, target); } catch {}
+
       const btn = document.getElementById('langToggleBtn');
-      if (btn) btn.textContent = target === 'de' ? 'DE / EN' : 'EN / DE';
-      const dict = target === 'de' ? DE_UI : EN_UI;
-      document.querySelectorAll('button, .view-tab-btn').forEach((el) => {
-        const t = el.textContent.trim();
-        if (dict[t]) el.textContent = dict[t];
+      if (btn) {
+        btn.textContent = target === 'de' ? 'DE / EN' : 'EN / DE';
+        btn.setAttribute('aria-pressed', String(target === 'de'));
+      }
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || ['SCRIPT', 'STYLE', 'TEXTAREA'].includes(parent.tagName)) continue;
+        if (!ORIG_TEXT_MAP.has(node)) ORIG_TEXT_MAP.set(node, node.nodeValue);
+        const orig = ORIG_TEXT_MAP.get(node);
+        if (!orig || !orig.trim()) continue;
+        if (target === 'en') {
+          node.nodeValue = orig;
+        } else {
+          const trimmed = orig.trim();
+          if (DE_FULL_DICT[trimmed]) {
+            node.nodeValue = orig.replace(trimmed, DE_FULL_DICT[trimmed]);
+          } else {
+            node.nodeValue = translateAllWords(orig, 'de');
+          }
+        }
+      }
+
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+        if (!el.dataset.origPh) el.dataset.origPh = el.placeholder;
+        el.placeholder = target === 'de' ? translateAllWords(el.dataset.origPh, 'de') : el.dataset.origPh;
       });
+
+      document.title = target === 'de' ? 'squared away — ein Fibonacci-Kochbuch' : 'squared away — a Fibonacci guide to cooking';
+
+      if (typeof renderList === 'function') renderList(document.getElementById('searchInput')?.value || '');
+      if (typeof renderPantry === 'function') renderPantry();
+      if (typeof renderFavoritesPane === 'function') renderFavoritesPane();
       const cur = recipes.find((r) => r.id === activeId) || recipes[0];
-      if (cur && typeof drawRecipeCard === 'function') drawRecipeCard(cur);
+      if (cur) {
+        if (typeof drawRecipeCard === 'function') drawRecipeCard(cur);
+        if (typeof renderWrittenRecipe === 'function') renderWrittenRecipe(cur);
+        if (typeof renderIngredientSources === 'function') renderIngredientSources(cur);
+      }
     }
+
     document.getElementById('langToggleBtn')?.addEventListener('click', () => {
       const cur = localStorage.getItem(LANG_KEY) === 'de' ? 'de' : 'en';
-      applyLangV51(cur === 'de' ? 'en' : 'de');
+      applyFullPageLanguage(cur === 'de' ? 'en' : 'de');
     });
 
     const _origDraw = drawRecipeCard;
@@ -10907,9 +11099,9 @@
       if (!recipe) return;
       if (document.documentElement.lang === 'de') {
         const copy = Object.assign({}, recipe, {
-          prep: (recipe.prep || []).map(trDe),
-          ingredients: (recipe.ingredients || []).map((i) => Object.assign({}, i, { unit: trDe(i.unit) })),
-          steps: (recipe.steps || []).map((s) => Object.assign({}, s, { label: trDe(s.label) }))
+          prep: (recipe.prep || []).map((s) => translateAllWords(s, 'de')),
+          ingredients: (recipe.ingredients || []).map((i) => Object.assign({}, i, { unit: translateAllWords(i.unit, 'de') })),
+          steps: (recipe.steps || []).map((s) => Object.assign({}, s, { label: translateAllWords(s.label, 'de') }))
         });
         return _origDraw(copy);
       }
@@ -11195,7 +11387,7 @@
       });
     })();
 
-    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
+    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en'; if (savedLang === 'de') applyFullPageLanguage('de'); });
   </script>
 
   <div class="cal-export-modal" id="calExportModal" role="dialog" aria-modal="true">
