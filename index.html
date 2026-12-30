@@ -889,6 +889,85 @@
     .nearest-store-bar strong { color: var(--accent); }
     .nearest-store-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
 
+  
+    /* === v57: Obvious Left-Sidebar Scroll Cues === */
+    aside.panel {
+      position: relative;
+    }
+    .recipe-list-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .recipe-list {
+      scrollbar-width: auto;
+      scrollbar-color: var(--accent) rgba(255, 255, 255, 0.08);
+      padding-right: 0.4rem;
+      padding-bottom: 1.8rem;
+    }
+    .recipe-list::-webkit-scrollbar {
+      width: 10px;
+    }
+    .recipe-list::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      margin: 4px 0;
+    }
+    .recipe-list::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 999px;
+      border: 2px solid var(--surface);
+    }
+    .recipe-list::-webkit-scrollbar-thumb:hover {
+      filter: brightness(1.15);
+    }
+    .scroll-fade-top,
+    .scroll-fade-bottom {
+      position: absolute;
+      left: 0;
+      right: 12px;
+      height: 30px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 4;
+    }
+    .scroll-fade-top {
+      top: 0;
+      background: linear-gradient(to bottom, var(--surface) 15%, rgba(24, 30, 27, 0));
+    }
+    .scroll-fade-bottom {
+      bottom: 0;
+      background: linear-gradient(to top, var(--surface) 25%, rgba(24, 30, 27, 0));
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+    }
+    .scroll-fade-top.visible,
+    .scroll-fade-bottom.visible {
+      opacity: 1;
+    }
+    .scroll-more-pill {
+      pointer-events: auto;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: var(--accent-strong);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.14rem 0.6rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .scroll-more-pill:hover {
+      filter: brightness(1.1);
+    }
+
   </style>
 </head>
 <body>
@@ -979,7 +1058,13 @@
       </select>
       </div>
       <div id="sidebarRecipeCount" style="font-size:0.74rem;color:var(--muted);margin-bottom:0.25rem;"></div>
-      <ul class="recipe-list" id="recipeList"></ul>
+      <div class="recipe-list-wrap" id="recipeListWrap">
+        <div class="scroll-fade-top" id="recipeScrollTop" aria-hidden="true"></div>
+        <ul class="recipe-list" id="recipeList"></ul>
+        <div class="scroll-fade-bottom" id="recipeScrollBottom">
+          <button type="button" class="scroll-more-pill" id="recipeScrollMoreBtn" title="Scroll down for more recipes">More below ↓</button>
+        </div>
+      </div>
       <div class="sidebar-footer">
         <button class="btn primary" id="newRecipeBtn" type="button" style="flex:1;">+ New Card</button>
         <button class="btn" id="restoreDbBtn" type="button" title="Reload all 103 built-in recipes">Restore DB</button>
@@ -11442,6 +11527,34 @@ const DE_FULL_DICT = {
           if (typeof setStatus === 'function') setStatus(`Copied ${items.length} base ingredients for one-stop shopping.`);
         } catch {}
       });
+    })();
+
+    
+    function updateSidebarScrollCues() {
+      const list = document.getElementById('recipeList');
+      const topFade = document.getElementById('recipeScrollTop');
+      const botFade = document.getElementById('recipeScrollBottom');
+      if (!list || !topFade || !botFade) return;
+      const canScroll = list.scrollHeight > list.clientHeight + 4;
+      topFade.classList.toggle('visible', canScroll && list.scrollTop > 8);
+      botFade.classList.toggle('visible', canScroll && (list.scrollTop + list.clientHeight < list.scrollHeight - 8));
+    }
+
+    (() => {
+      const list = document.getElementById('recipeList');
+      const moreBtn = document.getElementById('recipeScrollMoreBtn');
+      if (list) {
+        list.addEventListener('scroll', updateSidebarScrollCues, { passive: true });
+        const obs = new MutationObserver(() => requestAnimationFrame(updateSidebarScrollCues));
+        obs.observe(list, { childList: true });
+      }
+      if (moreBtn && list) {
+        moreBtn.addEventListener('click', () => {
+          list.scrollBy({ top: Math.max(160, list.clientHeight * 0.75), behavior: 'smooth' });
+        });
+      }
+      window.addEventListener('resize', updateSidebarScrollCues);
+      setTimeout(updateSidebarScrollCues, 250);
     })();
 
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en'; if (savedLang === 'de') applyFullPageLanguage('de'); });

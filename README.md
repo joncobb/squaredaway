@@ -15,3 +15,5 @@ Restored from the clean `v39` (`v22` UI + **1,000 world dishes**) baseline in `v
 - `v55`: Full-page German translation via `applyFullPageLanguage()` (text nodes, placeholders, titles, recipe cards, written steps, base ingredients, and `<canvas>` block diagrams) with clean English restoration.
 
 - `v56`: Hardened `#langToggleBtn` click binding, added `<option>`/`title`/`aria-label` restoration, and added a debounced `MutationObserver` so dynamically re-rendered recipe lists and cards stay in German when `DE` is active.
+
+- `v57`: Added high-contrast styled scrollbar, dynamic top/bottom fade gradients, and a clickable `More below ↓` pill on the left sidebar recipe list whenever there is more content to scroll.
