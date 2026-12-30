@@ -11028,7 +11028,7 @@ const DE_FULL_DICT = {
       if (!out.trim()) return out;
       const pairs = lang === 'de' ? DE_FROM_EN_WORDS : EN_FROM_DE_WORDS;
       pairs.forEach(([src, dst]) => {
-        const esc = src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const esc = src.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&');
         out = out.replace(new RegExp('(^|[^A-Za-zÄÖÜäöüß])' + esc + '(?=$|[^A-Za-zÄÖÜäöüß])', 'gi'), (m, p) => {
           const w = m.slice(p.length);
           const mapped = w[0] === w[0].toUpperCase() ? dst.charAt(0).toUpperCase() + dst.slice(1) : dst;
@@ -11076,6 +11076,18 @@ const DE_FULL_DICT = {
         el.placeholder = target === 'de' ? translateAllWords(el.dataset.origPh, 'de') : el.dataset.origPh;
       });
 
+      document.querySelectorAll('option').forEach((opt) => {
+        if (!opt.dataset.origText) opt.dataset.origText = opt.textContent;
+        opt.textContent = target === 'de' ? (DE_FULL_DICT[opt.dataset.origText.trim()] || translateAllWords(opt.dataset.origText, 'de')) : opt.dataset.origText;
+      });
+      ['title', 'aria-label'].forEach((attr) => {
+        document.querySelectorAll('[' + attr + ']').forEach((el) => {
+          const key = 'orig' + attr.replace(/[^a-zA-Z]/g, '');
+          if (!el.dataset[key]) el.dataset[key] = el.getAttribute(attr);
+          const base = el.dataset[key];
+          el.setAttribute(attr, target === 'de' ? (DE_FULL_DICT[base.trim()] || translateAllWords(base, 'de')) : base);
+        });
+      });
       document.title = target === 'de' ? 'squared away — ein Fibonacci-Kochbuch' : 'squared away — a Fibonacci guide to cooking';
 
       if (typeof renderList === 'function') renderList(document.getElementById('searchInput')?.value || '');
@@ -11089,10 +11101,55 @@ const DE_FULL_DICT = {
       }
     }
 
-    document.getElementById('langToggleBtn')?.addEventListener('click', () => {
-      const cur = localStorage.getItem(LANG_KEY) === 'de' ? 'de' : 'en';
-      applyFullPageLanguage(cur === 'de' ? 'en' : 'de');
+    function togglePageLanguage() {
+      let cur = 'en';
+      try { cur = localStorage.getItem(LANG_KEY) || document.documentElement.lang || 'en'; } catch { cur = document.documentElement.lang || 'en'; }
+      const next = cur === 'de' ? 'en' : 'de';
+      applyFullPageLanguage(next);
+    }
+
+    function bindLangToggle() {
+      const btn = document.getElementById('langToggleBtn');
+      if (btn && !btn.dataset.sqBound) {
+        btn.dataset.sqBound = '1';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          togglePageLanguage();
+        });
+      }
+    }
+    bindLangToggle();
+    document.addEventListener('DOMContentLoaded', bindLangToggle);
+
+    // Keep dynamically re-rendered lists/cards translated when DE is active
+    let _langObsTimer = null;
+    const _langObserver = new MutationObserver(() => {
+      if (document.documentElement.lang !== 'de') return;
+      if (_langObsTimer) return;
+      _langObsTimer = setTimeout(() => {
+        _langObsTimer = null;
+        _langObserver.disconnect();
+        try {
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent || ['SCRIPT', 'STYLE', 'TEXTAREA'].includes(parent.tagName)) continue;
+            if (!ORIG_TEXT_MAP.has(node)) ORIG_TEXT_MAP.set(node, node.nodeValue);
+            const orig = ORIG_TEXT_MAP.get(node);
+            if (!orig || !orig.trim()) continue;
+            const trimmed = orig.trim();
+            const nextVal = DE_FULL_DICT[trimmed] ? orig.replace(trimmed, DE_FULL_DICT[trimmed]) : translateAllWords(orig, 'de');
+            if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
+          }
+        } finally {
+          _langObserver.observe(document.body, { childList: true, subtree: true });
+        }
+      }, 60);
     });
+    if (document.body) {
+      _langObserver.observe(document.body, { childList: true, subtree: true });
+    }
 
     const _origDraw = drawRecipeCard;
     drawRecipeCard = function(recipe) {

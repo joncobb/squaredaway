@@ -11,3 +11,7 @@ Restored from the clean `v39` (`v22` UI + **1,000 world dishes**) baseline in `v
 - `v53`: Added nearest one-stop grocery store locator (GPS + Overpass/Maps fallback) and consolidated base-ingredients shopping list copy inside Local Sources.
 
 - `v54`: Fixed Gmail/Google Calendar and Outlook calendar exports with UTC-formatted `.ics` timestamps plus Day 1 web quick-add links.
+
+- `v55`: Full-page German translation via `applyFullPageLanguage()` (text nodes, placeholders, titles, recipe cards, written steps, base ingredients, and `<canvas>` block diagrams) with clean English restoration.
+
+- `v56`: Hardened `#langToggleBtn` click binding, added `<option>`/`title`/`aria-label` restoration, and added a debounced `MutationObserver` so dynamically re-rendered recipe lists and cards stay in German when `DE` is active.
