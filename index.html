@@ -896,6 +896,117 @@
       color: var(--ink);
     }
 
+  
+    /* === v25: Fridge & Shelf Matcher ("What I Have") === */
+    .kitchen-panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      gap: 0.65rem;
+      padding-right: 0.25rem;
+    }
+    .kitchen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.55rem;
+    }
+    .kitchen-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .kitchen-box h3 {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kitchen-box textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.35rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .kitchen-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+    }
+    .kitchen-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .kitchen-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .kitchen-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.55rem;
+    }
+    .match-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.6rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .match-card.ready {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .match-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .match-card-top strong {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .match-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      white-space: nowrap;
+    }
+    .match-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .match-missing {
+      font-size: 0.74rem;
+      color: #f4a261;
+    }
+
   </style>
 </head>
 <body>
@@ -1028,6 +1139,7 @@
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
         <button type="button" class="view-tab-btn" data-pane="panePantry">Base Ingredients</button>
+        <button type="button" class="view-tab-btn" data-pane="paneKitchen">Fridge &amp; Shelf</button>
         <button type="button" class="view-tab-btn" data-pane="paneEditor">Edit Card</button>
         <span class="view-status-inline" id="statusToastInline">Ready.</span>
       </div>
@@ -1070,6 +1182,59 @@
             <span class="pantry-stats" id="pantryStats"></span>
           </div>
           <div class="pantry-list" id="pantryList"></div>
+        </div>
+      </div>
+      <div class="view-pane" id="paneKitchen">
+        <div class="kitchen-panel">
+          <div class="kitchen-grid">
+            <div class="kitchen-box">
+              <h3><span>In My Fridge</span></h3>
+              <label style="font-size:0.74rem;color:var(--muted);">Protein (comma separated)</label>
+              <textarea id="invProtein" placeholder="chicken, eggs, beef, salmon, tofu..."></textarea>
+              <label style="font-size:0.74rem;color:var(--muted);">Vegetable (comma separated)</label>
+              <textarea id="invVeg" placeholder="onion, garlic, spinach, broccoli, tomatoes..."></textarea>
+              <label style="font-size:0.74rem;color:var(--muted);">Starch (comma separated)</label>
+              <textarea id="invStarch" placeholder="rice, pasta, potatoes, bread, tortillas..."></textarea>
+            </div>
+            <div class="kitchen-box">
+              <h3><span>Toppings &amp; Sauces</span></h3>
+              <label style="font-size:0.74rem;color:var(--muted);">Toppings (comma separated)</label>
+              <textarea id="invToppings" placeholder="cheddar, mozzarella, feta, avocado, cilantro..."></textarea>
+              <label style="font-size:0.74rem;color:var(--muted);">Sauces &amp; Fats (comma separated)</label>
+              <textarea id="invSauces" placeholder="olive oil, butter, soy sauce, marinara, lemon..."></textarea>
+            </div>
+            <div class="kitchen-box">
+              <h3><span>On My Shelf (Dry &amp; Baking)</span></h3>
+              <div class="kitchen-checks" id="invShelfChecks">
+                <label><input type="checkbox" value="sugar" /> Sugar</label>
+                <label><input type="checkbox" value="flour" /> Flour</label>
+                <label><input type="checkbox" value="baking powder" /> Baking Powder</label>
+                <label><input type="checkbox" value="baking soda" /> Baking Soda</label>
+                <label><input type="checkbox" value="salt" /> Salt</label>
+                <label><input type="checkbox" value="pepper" /> Black Pepper</label>
+                <label><input type="checkbox" value="vanilla" /> Vanilla Extract</label>
+                <label><input type="checkbox" value="cocoa" /> Cocoa Powder</label>
+                <label><input type="checkbox" value="chocolate chips" /> Choc. Chips</label>
+                <label><input type="checkbox" value="oats" /> Oats</label>
+              </div>
+              <label style="font-size:0.74rem;color:var(--muted);margin-top:0.2rem;">Other shelf ingredients (comma separated)</label>
+              <textarea id="invOther" placeholder="cumin, paprika, broth, chickpeas, honey..."></textarea>
+            </div>
+          </div>
+
+          <div class="kitchen-actions">
+            <button type="button" class="btn primary" id="kitchenMatchBtn">Find What I Can Make</button>
+            <select id="kitchenMinMatch" class="btn" aria-label="Minimum match filter">
+              <option value="1">Show Any Match (&ge;1 item)</option>
+              <option value="0.5" selected>50%+ Match</option>
+              <option value="0.75">75%+ Match</option>
+              <option value="1.0">100% Ready Now</option>
+            </select>
+            <button type="button" class="btn" id="kitchenClearBtn">Clear All</button>
+            <span id="kitchenStats" style="font-size:0.78rem;color:var(--muted);margin-left:auto;"></span>
+          </div>
+
+          <div class="kitchen-results" id="kitchenResults"></div>
         </div>
       </div>
       <div class="view-pane" id="paneEditor">
@@ -9088,6 +9253,115 @@
       return Array.from(map.values());
     }
 
+    
+    function getKitchenTerms() {
+      const textIds = ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'];
+      const terms = [];
+      textIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((t) => terms.push(t));
+      });
+      document.querySelectorAll('#invShelfChecks input:checked').forEach((cb) => {
+        terms.push(cb.value.toLowerCase());
+      });
+      return Array.from(new Set(terms));
+    }
+
+    function saveKitchenState() {
+      const state = {
+        invProtein: document.getElementById('invProtein')?.value || '',
+        invVeg: document.getElementById('invVeg')?.value || '',
+        invStarch: document.getElementById('invStarch')?.value || '',
+        invToppings: document.getElementById('invToppings')?.value || '',
+        invSauces: document.getElementById('invSauces')?.value || '',
+        invOther: document.getElementById('invOther')?.value || '',
+        shelf: Array.from(document.querySelectorAll('#invShelfChecks input:checked')).map((c) => c.value)
+      };
+      try { localStorage.setItem('squared_away_kitchen', JSON.stringify(state)); } catch {}
+    }
+
+    function loadKitchenState() {
+      try {
+        const raw = localStorage.getItem('squared_away_kitchen');
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && typeof st[id] === 'string') el.value = st[id];
+        });
+        const set = new Set(Array.isArray(st.shelf) ? st.shelf : []);
+        document.querySelectorAll('#invShelfChecks input').forEach((cb) => {
+          cb.checked = set.has(cb.value);
+        });
+      } catch {}
+    }
+
+    function renderKitchenMatches() {
+      const resultsEl = document.getElementById('kitchenResults');
+      const statsEl = document.getElementById('kitchenStats');
+      if (!resultsEl || !statsEl) return;
+
+      const terms = getKitchenTerms();
+      const modeVal = document.getElementById('kitchenMinMatch')?.value || '0.5';
+      resultsEl.innerHTML = '';
+
+      if (!terms.length) {
+        statsEl.textContent = 'Enter items in your fridge or check shelf staples above.';
+        return;
+      }
+
+      const scored = recipes.map((r) => {
+        const ings = r.ingredients || [];
+        const matched = [];
+        const missing = [];
+        ings.forEach((ing) => {
+          const hay = (String(ing.query || '') + ' ' + String(ing.unit || '')).toLowerCase();
+          const hit = terms.some((t) => hay.includes(t));
+          if (hit) matched.push(ing.query || ing.unit);
+          else missing.push(ing.query || ing.unit);
+        });
+        const total = Math.max(1, ings.length);
+        const ratio = matched.length / total;
+        return { recipe: r, matched, missing, total, ratio };
+      }).filter((x) => {
+        if (modeVal === '1') return x.matched.length >= 1;
+        return x.ratio >= parseFloat(modeVal);
+      }).sort((a, b) => b.ratio - a.ratio || b.matched.length - a.matched.length || a.recipe.title.localeCompare(b.recipe.title));
+
+      statsEl.textContent = `Checking ${terms.length} items across ${recipes.length} recipes — ${scored.length} matches.`;
+
+      if (!scored.length) {
+        resultsEl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">No recipes meet that match threshold yet. Try lowering the filter or adding a few more items.</div>';
+        return;
+      }
+
+      scored.forEach((item) => {
+        const pct = Math.round(item.ratio * 100);
+        const card = document.createElement('div');
+        card.className = 'match-card' + (pct === 100 ? ' ready' : '');
+        const missTxt = item.missing.length
+          ? `<div class="match-missing">Missing: ${item.missing.slice(0, 4).join(', ')}${item.missing.length > 4 ? ` +${item.missing.length - 4} more` : ''}</div>`
+          : `<div class="match-meta" style="color:var(--accent);font-weight:600;">You have everything!</div>`;
+        card.innerHTML = `
+          <div class="match-card-top">
+            <strong>${item.recipe.title}</strong>
+            <span class="match-pct">${pct}% (${item.matched.length}/${item.total})</span>
+          </div>
+          <div class="match-meta">Origin: ${inferOrigin(item.recipe)} · ~${item.recipe.kcalPerServing || 350} kcal/srv</div>
+          ${missTxt}
+          <div style="margin-top:0.25rem;">
+            <button type="button" class="btn" style="padding:0.24rem 0.55rem;font-size:0.74rem;">Open Recipe</button>
+          </div>
+        `;
+        card.querySelector('button').onclick = () => {
+          selectRecipe(item.recipe.id);
+          switchPane('paneDiagram');
+        };
+        resultsEl.appendChild(card);
+      });
+    }
+
     function renderPantry() {
       const listEl = document.getElementById('pantryList');
       const statsEl = document.getElementById('pantryStats');
@@ -9825,6 +10099,7 @@
       document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === paneId));
       document.querySelectorAll('.view-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.pane === paneId));
       if (paneId === 'panePantry') renderPantry();
+      if (paneId === 'paneKitchen') renderKitchenMatches();
       if (paneId === 'paneEditor') {
         const d = document.getElementById('editorDetails');
         if (d) d.open = true;
@@ -9862,6 +10137,34 @@
       } catch {
         setStatus('Could not access clipboard; select and copy from the list.');
       }
+    });
+
+    
+    loadKitchenState();
+    ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        saveKitchenState();
+        renderKitchenMatches();
+      });
+    });
+    document.querySelectorAll('#invShelfChecks input').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        saveKitchenState();
+        renderKitchenMatches();
+      });
+    });
+    document.getElementById('kitchenMatchBtn').addEventListener('click', () => {
+      saveKitchenState();
+      renderKitchenMatches();
+    });
+    document.getElementById('kitchenMinMatch').addEventListener('change', renderKitchenMatches);
+    document.getElementById('kitchenClearBtn').addEventListener('click', () => {
+      ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      document.querySelectorAll('#invShelfChecks input').forEach((cb) => { cb.checked = false; });
+      saveKitchenState();
+      renderKitchenMatches();
     });
 
     init();
