@@ -1010,6 +1010,84 @@
       color: #f4a261;
     }
 
+  
+    /* === v28: First-Use Local Profile Modal & One-Stop Store === */
+    .profile-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(10, 14, 12, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .profile-modal.open { display: flex; }
+    .profile-card {
+      width: min(94vw, 440px);
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .profile-card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .profile-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .profile-card label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .profile-card input, .profile-card select {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+    .one-stop-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+    .one-stop-box-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .one-stop-box strong {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .one-stop-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
   </style>
 </head>
 <body>
@@ -1024,6 +1102,7 @@
       <p>a Fibonacci guide to cooking &mdash; dark-mode grid wiki &amp; portable .zip DB</p>
     </div>
     <div class="header-actions">
+      <button class="btn" id="openProfileBtn" type="button" title="Edit or save your local profile">Profile</button>
       <input type="text" id="locationInput" class="loc-input" value="Hiram, GA" aria-label="Local sourcing location" placeholder="City, State or ZIP" />
       <select id="themeSelect" class="btn" aria-label="Theme">
         <option value="dark-green">Dark Forest</option>
@@ -1142,7 +1221,7 @@
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
         <button type="button" class="view-tab-btn" data-pane="panePantry">Base Ingredients</button>
-        <button type="button" class="view-tab-btn" data-pane="paneKitchen">Fridge &amp; Shelf</button>
+        <button type="button" class="view-tab-btn" data-pane="paneKitchen">My Fridge/Shelf</button>
         <button type="button" class="view-tab-btn" data-pane="paneEditor">Edit Card</button>
         <span class="view-status-inline" id="statusToastInline">Ready.</span>
       </div>
@@ -1167,6 +1246,7 @@
             <button class="btn" id="openAllMapsBtn" type="button">Open Recipe Groceries in Maps</button>
           </div>
         </div>
+        <div id="oneStopBanner" class="one-stop-box"></div>
         <div id="ingredientSources" class="ingredient-sources"></div>
         <div id="statusToast" class="status-toast">Ready.</div>
       </div>
@@ -1188,7 +1268,7 @@
         </div>
       </div>
       <div class="view-pane" id="paneKitchen">
-        <div class="kitchen-panel">
+        <form class="kitchen-panel" id="kitchenForm">
           <div class="kitchen-grid">
             <div class="kitchen-box">
               <h3><span>In My Fridge</span></h3>
@@ -1226,7 +1306,7 @@
           </div>
 
           <div class="kitchen-actions">
-            <button type="button" class="btn primary" id="kitchenMatchBtn">Find What I Can Make</button>
+            <button type="submit" class="btn primary" id="kitchenMatchBtn">See What I Can Make</button>
             <select id="kitchenMinMatch" class="btn" aria-label="Minimum match filter">
               <option value="1">Show Any Match (&ge;1 item)</option>
               <option value="0.5" selected>50%+ Match</option>
@@ -1238,7 +1318,7 @@
           </div>
 
           <div class="kitchen-results" id="kitchenResults"></div>
-        </div>
+        </form>
       </div>
       <div class="view-pane" id="paneEditor">
         <details class="builder" id="editorDetails" open>
@@ -9065,9 +9145,64 @@
       return (ing.query || ing.unit || '').replace(/\([^)]*\)/g, '').trim();
     }
 
+    
+    function getPreferredStore() {
+      return localStorage.getItem('squared_away_pref_store') || 'Walmart';
+    }
+
+    function buildStoreUrl(store, query, loc) {
+      const q = encodeURIComponent(query);
+      if (store === 'Target') return `https://www.target.com/s?searchTerm=${q}`;
+      if (store === 'Instacart') return `https://www.instacart.com/store/s?k=${q}`;
+      if (store === 'Kroger') return `https://www.kroger.com/search?query=${q}`;
+      if (store === 'Publix') return `https://www.publix.com/search?searchTerm=${q}`;
+      if (store === 'Maps') return `https://www.google.com/maps/search/${encodeURIComponent(query + ' grocery near ' + loc)}`;
+      return `https://www.walmart.com/search?q=${q}`;
+    }
+
+    function renderOneStopBanner(recipe) {
+      const box = document.getElementById('oneStopBanner');
+      if (!box || !recipe) return;
+      const loc = (document.getElementById('locationInput').value || 'Douglasville, GA').trim();
+      const prefStore = getPreferredStore();
+      const terms = (recipe.ingredients || []).map(cleanIngredientQuery).filter(Boolean);
+      const listText = terms.join(', ');
+      const mapOneStopUrl = `https://www.google.com/maps/search/${encodeURIComponent(prefStore + ' near ' + loc)}`;
+
+      box.innerHTML = `
+        <div class="one-stop-box-top">
+          <strong>One-Stop Shopping (${prefStore} &mdash; ${terms.length} ingredients)</strong>
+          <span style="font-size:0.75rem;color:var(--muted);">Anchored to ${loc}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--muted);">Get every ingredient from one place to save trips:</div>
+        <div class="one-stop-links">
+          <a class="btn primary" style="text-decoration:none;" href="${mapOneStopUrl}" target="_blank" rel="noopener">Find Nearest ${prefStore}</a>
+          <button type="button" class="btn" id="openOneStopSearchBtn">Search All at ${prefStore}</button>
+          <button type="button" class="btn" id="copyShoppingListBtn">Copy ${recipe.title} List</button>
+        </div>
+      `;
+
+      document.getElementById('openOneStopSearchBtn').onclick = () => {
+        const firstTerm = terms[0] || recipe.title;
+        window.open(buildStoreUrl(prefStore, firstTerm, loc), '_blank', 'noopener');
+        setStatus(`Opened ${prefStore} search for ${firstTerm} (use the copied list to grab all ${terms.length} items in one cart).`);
+      };
+      document.getElementById('copyShoppingListBtn').onclick = async () => {
+        const formatted = `${recipe.title} — One-Stop List (${prefStore}, ${loc})\n` +
+          (recipe.ingredients || []).map((i) => `- ${i.qty} ${i.unit}`).join('\n');
+        try {
+          await navigator.clipboard.writeText(formatted);
+          setStatus(`Copied ${terms.length} ingredients for ${prefStore}!`);
+        } catch {
+          setStatus('Could not access clipboard.');
+        }
+      };
+    }
+
     function renderIngredientSources(recipe) {
       const container = document.getElementById('ingredientSources');
       const loc = (document.getElementById('locationInput').value || 'grocery store near me').trim();
+      renderOneStopBanner(recipe);
       container.innerHTML = '';
       (recipe.ingredients || []).forEach((ing) => {
         const term = cleanIngredientQuery(ing);
@@ -10159,7 +10294,7 @@
         renderKitchenMatches();
       });
     });
-    document.getElementById('kitchenMatchBtn').addEventListener('click', () => {
+    document.getElementById('kitchenForm').addEventListener('submit', (e) => { e.preventDefault();
       saveKitchenState();
       renderKitchenMatches();
     });
@@ -10173,7 +10308,103 @@
       renderKitchenMatches();
     });
 
+    
+    const profileModal = document.getElementById('profileModal');
+    function openProfileModal() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('squared_away_profile') || '{}'); } catch {}
+      document.getElementById('profName').value = saved.name || '';
+      document.getElementById('profLocation').value = saved.location || document.getElementById('locationInput').value || 'Douglasville, GA';
+      document.getElementById('profStore').value = saved.store || localStorage.getItem('squared_away_pref_store') || 'Walmart';
+      document.getElementById('profCalorieGoal').value = saved.calorieGoal || document.getElementById('calorieGoalInput').value || 650;
+      document.getElementById('profDiet').value = saved.diet || 'all';
+      profileModal.classList.add('open');
+    }
+
+    document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
+    document.getElementById('skipProfileBtn').addEventListener('click', () => {
+      localStorage.setItem('squared_away_profile_seen', '1');
+      profileModal.classList.remove('open');
+    });
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prof = {
+        name: document.getElementById('profName').value.trim(),
+        location: document.getElementById('profLocation').value.trim() || 'Douglasville, GA',
+        store: document.getElementById('profStore').value,
+        calorieGoal: parseFloat(document.getElementById('profCalorieGoal').value) || 650,
+        diet: document.getElementById('profDiet').value
+      };
+      localStorage.setItem('squared_away_profile', JSON.stringify(prof));
+      localStorage.setItem('squared_away_profile_seen', '1');
+      localStorage.setItem('squared_away_loc', prof.location);
+      localStorage.setItem('squared_away_pref_store', prof.store);
+
+      document.getElementById('locationInput').value = prof.location;
+      document.getElementById('calorieGoalInput').value = prof.calorieGoal;
+      document.getElementById('dietFilter').value = prof.diet;
+
+      profileModal.classList.remove('open');
+      renderList(document.getElementById('searchInput').value);
+      const cur = recipes.find((r) => r.id === activeId);
+      if (cur) {
+        updateCalorieUI(cur);
+        renderIngredientSources(cur);
+      }
+      setStatus(`Saved local profile${prof.name ? ' for ' + prof.name : ''} (${prof.store}, ${prof.location}).`);
+    });
+
+    // Trigger profile prompt once on first use
+    setTimeout(() => {
+      if (!localStorage.getItem('squared_away_profile_seen')) {
+        openProfileModal();
+      }
+    }, 350);
+
     init();
   </script>
+
+  <div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <form class="profile-card" id="profileForm">
+      <h2 id="profileModalTitle">Save Your Local Profile</h2>
+      <p>Stored only in this browser. Sets your default city for one-stop grocery sourcing, preferred store, diet filter, and meal calorie goal.</p>
+      <label>Your Name / Nickname (optional)
+        <input type="text" id="profName" placeholder="e.g. Joey" />
+      </label>
+      <label>Local City / ZIP
+        <input type="text" id="profLocation" placeholder="e.g. Douglasville, GA" />
+      </label>
+      <label>Preferred One-Stop Store
+        <select id="profStore">
+          <option value="Walmart">Walmart (Supercenter)</option>
+          <option value="Target">Target</option>
+          <option value="Instacart">Instacart</option>
+          <option value="Kroger">Kroger</option>
+          <option value="Publix">Publix</option>
+        </select>
+      </label>
+      <label>Default Meal Calorie Goal (kcal)
+        <input type="number" id="profCalorieGoal" min="100" max="2500" step="25" value="650" />
+      </label>
+      <label>Default Diet Filter
+        <select id="profDiet">
+          <option value="all">All Diets</option>
+          <option value="vegan">Vegan</option>
+          <option value="vegetarian">Vegetarian (Any)</option>
+          <option value="pescatarian">Pescatarian</option>
+          <option value="omnivore">Omnivore</option>
+          <option value="high-protein">High-Protein</option>
+          <option value="low-carb">Low-Carb / Keto</option>
+          <option value="gluten-free">Gluten-Free</option>
+          <option value="whole-food">Whole-Food / Mediterranean</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:0.25rem;">
+        <button type="button" class="btn" id="skipProfileBtn">Skip for Now</button>
+        <button type="submit" class="btn primary">Save Local Profile</button>
+      </div>
+    </form>
+  </div>
+
 </body>
 </html>

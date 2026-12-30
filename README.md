@@ -1,4 +1,4 @@
-# squared away — a Fibonacci guide to cooking (`v26`)
+# squared away — a Fibonacci guide to cooking (`v28`)
 
 Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdown (`editorOriginSelect`) threw a `null` TypeError and stopped the recipe database from rendering.
 
@@ -34,6 +34,14 @@ Clean, full rewrite fixing the `v13`–`v15` crash where a removed origin dropdo
 - Added a **Fridge & Shelf** tab to enter your current **protein, vegetable, starch, toppings, sauces** and check off shelf staples (**sugar, flour, baking powder, baking soda, salt, pepper, vanilla, cocoa, chocolate chips, oats, plus other ingredients**).
 - Filters all recipes live by match percentage (`Any Match`, `50%+`, `75%+`, or `100% Ready Now`) and lists what each dish is missing.
 
-## Standalone App Naming & Icon (`v26`)
+## Standalone App Naming & Icon (`v28`)
 - Renamed the offline export button to **Save Standalone App (SquaredAway)**, saving as `SquaredAway.html`.
 - Added `hands-apple.png` as the favicon and `apple-touch-icon` (and inlined it into exported `SquaredAway.html` files) with `short_name` set to `SquaredAway` in `manifest.json`.
+
+## My Fridge/Shelf Form (`v28`)
+- Renamed the tab to **My Fridge/Shelf** and wrapped all fridge/shelf inputs inside a semantic `<form id="kitchenForm">` with a **See What I Can Make** submit button.
+
+## First-Use Local Profile & One-Stop Store (`v28`)
+- Prompts new visitors once with a **Save Your Local Profile** modal (stored strictly in `localStorage`) for optional name, local city/ZIP, preferred one-stop store (**Walmart, Target, Instacart, Kroger, Publix**), default calorie goal, and default diet filter.
+- Reopen anytime from the **Profile** button in the top bar.
+- Added a **One-Stop Shopping** banner inside **Local Sources** to find the nearest preferred store, jump straight to its search, and copy the full recipe shopping list so all ingredients can be bought from one place.
