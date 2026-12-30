@@ -809,436 +809,6 @@
     }
 
   
-    /* === v23: Dynamic Base Ingredients / Master Pantry === */
-    .pantry-panel {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .pantry-head {
-      flex-shrink: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-      margin-bottom: 0.55rem;
-    }
-    .pantry-head input[type="search"] {
-      flex: 1;
-      min-width: 170px;
-      padding: 0.42rem 0.6rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.85rem;
-    }
-    .pantry-stats {
-      font-size: 0.78rem;
-      color: var(--muted);
-      width: 100%;
-    }
-    .pantry-list {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.5rem;
-      padding-right: 0.25rem;
-    }
-    .pantry-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.55rem 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-    .pantry-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .pantry-card-top strong {
-      font-size: 0.88rem;
-      color: var(--ink);
-      text-transform: capitalize;
-    }
-    .pantry-count-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.14rem 0.45rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      white-space: nowrap;
-    }
-    .pantry-recipes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-      margin-top: 0.15rem;
-    }
-    .pantry-recipe-chip {
-      font-size: 0.7rem;
-      padding: 0.14rem 0.4rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .pantry-recipe-chip:hover {
-      border-color: var(--accent);
-      color: var(--ink);
-    }
-
-  
-    /* === v25: Fridge & Shelf Matcher ("What I Have") === */
-    .kitchen-panel {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      gap: 0.65rem;
-      padding-right: 0.25rem;
-    }
-    .kitchen-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.55rem;
-    }
-    .kitchen-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.55rem 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .kitchen-box h3 {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .kitchen-box textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 0.35rem 0.45rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-family: inherit;
-      resize: vertical;
-    }
-    .kitchen-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem 0.6rem;
-      font-size: 0.78rem;
-    }
-    .kitchen-checks label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .kitchen-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-    }
-    .kitchen-results {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 0.55rem;
-    }
-    .match-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.6rem 0.7rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-    }
-    .match-card.ready {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .match-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .match-card-top strong {
-      font-size: 0.88rem;
-      color: var(--ink);
-    }
-    .match-pct {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.14rem 0.45rem;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      white-space: nowrap;
-    }
-    .match-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .match-missing {
-      font-size: 0.74rem;
-      color: #f4a261;
-    }
-
-  
-    /* === v28: First-Use Local Profile Modal & One-Stop Store === */
-    .profile-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 900;
-      background: rgba(10, 14, 12, 0.88);
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .profile-modal.open { display: flex; }
-    .profile-card {
-      width: min(94vw, 440px);
-      background: var(--surface);
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 1.15rem 1.25rem;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-    .profile-card h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--accent);
-    }
-    .profile-card p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .profile-card label {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .profile-card input, .profile-card select {
-      width: 100%;
-      padding: 0.45rem 0.6rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.88rem;
-    }
-    .one-stop-box {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
-      margin-bottom: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-    .one-stop-box-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .one-stop-box strong {
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-    .one-stop-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-  
-    /* === v29: MyFridge Entry Under Recipes Sidebar + Live DB Matcher === */
-    .myfridge-sidebar-btn {
-      width: 100%;
-      margin-bottom: 0.5rem;
-      padding: 0.46rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-    .myfridge-sidebar-btn:hover {
-      background: var(--accent-strong);
-      color: #fff;
-    }
-    .myfridge-badge {
-      font-size: 0.7rem;
-      padding: 0.08rem 0.42rem;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-    .myfridge-quick-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 950;
-      background: rgba(10, 14, 12, 0.88);
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem;
-    }
-    .myfridge-quick-modal.open { display: flex; }
-    .myfridge-quick-card {
-      width: min(96vw, 760px);
-      max-height: 88dvh;
-      background: var(--surface);
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      overflow: hidden;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
-    }
-    .myfridge-quick-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
-    .myfridge-quick-head h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      color: var(--accent);
-    }
-    .myfridge-quick-body {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      padding-right: 0.2rem;
-    }
-    .myfridge-quick-inputs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.45rem;
-    }
-    .myfridge-quick-inputs label {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .myfridge-quick-inputs input {
-      width: 100%;
-      padding: 0.4rem 0.55rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.84rem;
-    }
-
-  
-    /* === v30: Show All Recipes + Live MyFridge Narrowing === */
-    .fridge-filter-row {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-bottom: 0.45rem;
-    }
-    .fridge-filter-toggle {
-      flex: 1;
-      padding: 0.36rem 0.55rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-    }
-    .fridge-filter-toggle.active {
-      background: var(--accent-strong);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .fridge-thresh-select {
-      padding: 0.34rem 0.4rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 0.76rem;
-    }
-    .recipe-match-pill {
-      font-size: 0.68rem;
-      padding: 0.06rem 0.38rem;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .recipe-list button.active .recipe-match-pill {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border-color: rgba(255,255,255,0.5);
-    }
-    .match-card.dimmed {
-      opacity: 0.68;
-    }
-
-  
-    /* === v32: Favorites Star on Upper Edge, Favorites Tab, MyFridge Off by Default === */
     .fav-star-btn {
       position: fixed;
       top: 0;
@@ -1253,42 +823,36 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
     }
-    .fav-star-btn:hover { color: var(--ink); }
-    .fav-star-btn.active {
-      background: var(--accent-strong);
-      color: #ffd166;
-      border-color: #ffd166;
-    }
-    .favorites-list {
+    .fav-star-btn.active { background: var(--accent-strong); color: #ffd166; border-color: #ffd166; }
+    .favorites-grid, .pantry-grid, .kitchen-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.5rem;
+      overflow-y: auto;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 0.55rem;
-      padding-right: 0.25rem;
+      padding-right: 0.2rem;
     }
-    .fav-card {
+    .fav-card, .pantry-card, .match-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 0.6rem 0.7rem;
+      padding: 0.55rem 0.65rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
-    .fav-card-top {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      justify-content: space-between;
-    }
-    .fav-card-top strong { font-size: 0.9rem; color: var(--ink); }
+    .match-card.ready { border-color: var(--accent); background: var(--accent-soft); }
+    .kitchen-panel { display: flex; flex-direction: column; gap: 0.55rem; flex: 1; min-height: 0; overflow-y: auto; }
+    .kitchen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem; }
+    .kitchen-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem 0.65rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .kitchen-box h3 { margin: 0; font-size: 0.84rem; color: var(--accent); }
+    .kitchen-box textarea { width: 100%; min-height: 44px; padding: 0.32rem 0.45rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 0.8rem; font-family: inherit; }
+    .kitchen-checks { display: flex; flex-wrap: wrap; gap: 0.25rem 0.55rem; font-size: 0.77rem; }
+    .kitchen-checks label { display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer; }
+    .one-stop-box { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 9px; padding: 0.6rem 0.75rem; margin-bottom: 0.55rem; display: flex; flex-direction: column; gap: 0.35rem; }
 
   </style>
 </head>
@@ -1301,10 +865,9 @@
     </div>
     <div class="brand">
       <h1>squared away</h1>
-      <p>a Fibonacci guide to cooking &mdash; A Portable CookBook</p>
+      <p>a Fibonacci guide to cooking &mdash; dark-mode grid wiki &amp; portable .zip DB</p>
     </div>
     <div class="header-actions">
-      <button class="btn" id="openProfileBtn" type="button" title="Edit or save your local profile">Profile</button>
       <input type="text" id="locationInput" class="loc-input" value="Hiram, GA" aria-label="Local sourcing location" placeholder="City, State or ZIP" />
       <select id="themeSelect" class="btn" aria-label="Theme">
         <option value="dark-green">Dark Forest</option>
@@ -1312,7 +875,7 @@
         <option value="dark-purple">Dark Plum</option>
         <option value="dark-charcoal">Dark Charcoal</option>
       </select>
-      <button class="btn" id="saveOfflineAppBtn" type="button" title="Save a standalone offline SquaredAway app on your device with the apple-with-hands icon">Save Standalone App (SquaredAway)</button>
+      <button class="btn" id="saveOfflineAppBtn" type="button">Save Standalone App (SquaredAway)</button>
       <button class="btn primary" id="exportZipBtn" type="button">Export DB (.zip)</button>
       <label class="btn" style="display:inline-flex;align-items:center;">
         Import DB (.zip)
@@ -1327,7 +890,6 @@
       Training: How the Block Chart Works
     </button>
   </div>
-  <button type="button" class="fav-star-btn" id="favStarBtn" aria-pressed="false" title="Toggle favorite for the active dish">☆ Favorite</button>
   <div class="training-drawer" id="trainingDrawer" role="region" aria-label="Block chart training guide">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
       <strong style="color:var(--accent);font-size:1rem;">Fibonacci Block Chart Guide</strong>
@@ -1359,8 +921,6 @@
       <div class="sidebar-controls">
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
       <input type="search" id="originSearchInput" class="filter-select" placeholder="Search by origin (e.g. Italian)..." aria-label="Search by origin" />
-      
-
       <div id="originChips" class="origin-chips"></div>
       <select id="originFilter" class="filter-select" aria-label="Filter by origin">
         <option value="all">All Origins</option>
@@ -1382,11 +942,11 @@
         <option value="raw-vegan">Raw Vegan</option>
       </select>
       </div>
-      <div id="sidebarRecipeCount" style="font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem;flex-shrink:0;">Loading recipes...</div>
+      <div id="sidebarRecipeCount" style="font-size:0.74rem;color:var(--muted);margin-bottom:0.25rem;"></div>
       <ul class="recipe-list" id="recipeList"></ul>
       <div class="sidebar-footer">
         <button class="btn primary" id="newRecipeBtn" type="button" style="flex:1;">+ New Card</button>
-        <button class="btn" id="restoreDbBtn" type="button" title="Reload all 1000 built-in recipes">Restore DB</button>
+        <button class="btn" id="restoreDbBtn" type="button" title="Reload all 103 built-in recipes">Restore DB</button>
       </div>
     </aside>
 
@@ -1424,8 +984,8 @@
 
       <div class="view-tabs" role="tablist" aria-label="Recipe view">
         <button type="button" class="view-tab-btn active" data-pane="paneDiagram">Block Chart</button>
-        <button type="button" class="view-tab-btn" data-pane="paneFavorites">Favorites</button>
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
+        <button type="button" class="view-tab-btn" data-pane="paneFavorites">Favorites</button>
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
         <button type="button" class="view-tab-btn" data-pane="panePantry">Base Ingredients</button>
         <button type="button" class="view-tab-btn" data-pane="paneKitchen">My Fridge/Shelf</button>
@@ -1440,13 +1000,6 @@
       </div>
 
       </div>
-      <div class="view-pane" id="paneFavorites">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;flex-shrink:0;">
-          <strong style="color:var(--accent);font-size:0.95rem;">Favorite Dishes</strong>
-          <span id="favoritesCountLabel" style="font-size:0.78rem;color:var(--muted);">0 saved</span>
-        </div>
-        <div class="favorites-list" id="favoritesList"></div>
-      </div>
       <div class="view-pane" id="paneWritten">
         <div id="writtenRecipe" class="written-recipe"></div>
       </div>
@@ -1460,77 +1013,73 @@
             <button class="btn" id="openAllMapsBtn" type="button">Open Recipe Groceries in Maps</button>
           </div>
         </div>
-        <div id="oneStopBanner" class="one-stop-box"></div>
         <div id="ingredientSources" class="ingredient-sources"></div>
         <div id="statusToast" class="status-toast">Ready.</div>
       </div>
 
       </div>
-      <div class="view-pane" id="panePantry">
-        <div class="pantry-panel">
-          <div class="pantry-head">
-            <input type="search" id="pantrySearchInput" placeholder="Filter base ingredients or recipe uses..." aria-label="Filter base ingredients" />
-            <select id="pantrySortSelect" class="btn" aria-label="Sort base ingredients">
-              <option value="count">Most Used First</option>
-              <option value="alpha">A &ndash; Z</option>
-              <option value="unique">Single-Dish Only</option>
-            </select>
-            <button type="button" class="btn primary" id="copyPantryBtn">Copy List</button>
-            <span class="pantry-stats" id="pantryStats"></span>
-          </div>
-          <div class="pantry-list" id="pantryList"></div>
+            <div class="view-pane" id="paneFavorites">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+          <strong style="color:var(--accent);">Favorite Dishes</strong>
+          <span id="favoritesCountLabel" style="font-size:0.78rem;color:var(--muted);">0 saved</span>
         </div>
+        <div class="favorites-grid" id="favoritesList"></div>
+      </div>
+      <div class="view-pane" id="panePantry">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;margin-bottom:0.45rem;">
+          <input type="search" id="pantrySearchInput" placeholder="Filter base ingredients..." style="flex:1;min-width:160px;padding:0.38rem 0.55rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" />
+          <button type="button" class="btn primary" id="copyPantryBtn">Copy List</button>
+          <span id="pantryStats" style="width:100%;font-size:0.78rem;color:var(--muted);"></span>
+        </div>
+        <div class="pantry-grid" id="pantryList"></div>
       </div>
       <div class="view-pane" id="paneKitchen">
         <form class="kitchen-panel" id="kitchenForm">
           <div class="kitchen-grid">
             <div class="kitchen-box">
-              <h3><span>In My Fridge</span></h3>
-              <label style="font-size:0.74rem;color:var(--muted);">Protein (comma separated)</label>
+              <h3>In My Fridge</h3>
+              <label style="font-size:0.74rem;color:var(--muted);">Protein</label>
               <textarea id="invProtein" placeholder="chicken, eggs, beef, salmon, tofu..."></textarea>
-              <label style="font-size:0.74rem;color:var(--muted);">Vegetable (comma separated)</label>
-              <textarea id="invVeg" placeholder="onion, garlic, spinach, broccoli, tomatoes..."></textarea>
-              <label style="font-size:0.74rem;color:var(--muted);">Starch (comma separated)</label>
-              <textarea id="invStarch" placeholder="rice, pasta, potatoes, bread, tortillas..."></textarea>
+              <label style="font-size:0.74rem;color:var(--muted);">Vegetable</label>
+              <textarea id="invVeg" placeholder="onion, garlic, spinach, broccoli..."></textarea>
+              <label style="font-size:0.74rem;color:var(--muted);">Starch</label>
+              <textarea id="invStarch" placeholder="rice, pasta, potatoes, tortillas..."></textarea>
             </div>
             <div class="kitchen-box">
-              <h3><span>Toppings &amp; Sauces</span></h3>
-              <label style="font-size:0.74rem;color:var(--muted);">Toppings (comma separated)</label>
-              <textarea id="invToppings" placeholder="cheddar, mozzarella, feta, avocado, cilantro..."></textarea>
-              <label style="font-size:0.74rem;color:var(--muted);">Sauces &amp; Fats (comma separated)</label>
-              <textarea id="invSauces" placeholder="olive oil, butter, soy sauce, marinara, lemon..."></textarea>
+              <h3>Toppings &amp; Sauces</h3>
+              <label style="font-size:0.74rem;color:var(--muted);">Toppings</label>
+              <textarea id="invToppings" placeholder="cheddar, feta, avocado, cilantro..."></textarea>
+              <label style="font-size:0.74rem;color:var(--muted);">Sauces &amp; Fats</label>
+              <textarea id="invSauces" placeholder="olive oil, butter, soy sauce, lemon..."></textarea>
             </div>
             <div class="kitchen-box">
-              <h3><span>On My Shelf (Dry &amp; Baking)</span></h3>
+              <h3>On My Shelf</h3>
               <div class="kitchen-checks" id="invShelfChecks">
                 <label><input type="checkbox" value="sugar" /> Sugar</label>
                 <label><input type="checkbox" value="flour" /> Flour</label>
                 <label><input type="checkbox" value="baking powder" /> Baking Powder</label>
                 <label><input type="checkbox" value="baking soda" /> Baking Soda</label>
                 <label><input type="checkbox" value="salt" /> Salt</label>
-                <label><input type="checkbox" value="pepper" /> Black Pepper</label>
-                <label><input type="checkbox" value="vanilla" /> Vanilla Extract</label>
-                <label><input type="checkbox" value="cocoa" /> Cocoa Powder</label>
-                <label><input type="checkbox" value="chocolate chips" /> Choc. Chips</label>
+                <label><input type="checkbox" value="pepper" /> Pepper</label>
+                <label><input type="checkbox" value="vanilla" /> Vanilla</label>
+                <label><input type="checkbox" value="cocoa" /> Cocoa</label>
                 <label><input type="checkbox" value="oats" /> Oats</label>
               </div>
-              <label style="font-size:0.74rem;color:var(--muted);margin-top:0.2rem;">Other shelf ingredients (comma separated)</label>
-              <textarea id="invOther" placeholder="cumin, paprika, broth, chickpeas, honey..."></textarea>
+              <label style="font-size:0.74rem;color:var(--muted);margin-top:0.2rem;">Other shelf ingredients</label>
+              <textarea id="invOther" placeholder="cumin, paprika, broth, chickpeas..."></textarea>
             </div>
           </div>
-
-          <div class="kitchen-actions">
-            <button type="submit" class="btn primary" id="kitchenMatchBtn">See What I Can Make</button>
-            <select id="kitchenMinMatch" class="btn" aria-label="Minimum match filter">
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+            <button type="submit" class="btn primary">See What I Can Make</button>
+            <select id="kitchenMinMatch" class="btn">
               <option value="1">Any Match (&ge;1 item)</option>
               <option value="0.5" selected>50%+ Match</option>
               <option value="0.75">75%+ Match</option>
               <option value="1.0">100% Ready Now</option>
             </select>
-            <button type="button" class="btn" id="kitchenClearBtn">Clear All</button>
+            <button type="button" class="btn" id="kitchenClearBtn">Clear</button>
             <span id="kitchenStats" style="font-size:0.78rem;color:var(--muted);margin-left:auto;"></span>
           </div>
-
           <div class="kitchen-results" id="kitchenResults"></div>
         </form>
       </div>
@@ -10256,64 +9805,9 @@
       return (ing.query || ing.unit || '').replace(/\([^)]*\)/g, '').trim();
     }
 
-    
-    function getPreferredStore() {
-      return localStorage.getItem('squared_away_pref_store') || 'Walmart';
-    }
-
-    function buildStoreUrl(store, query, loc) {
-      const q = encodeURIComponent(query);
-      if (store === 'Target') return `https://www.target.com/s?searchTerm=${q}`;
-      if (store === 'Instacart') return `https://www.instacart.com/store/s?k=${q}`;
-      if (store === 'Kroger') return `https://www.kroger.com/search?query=${q}`;
-      if (store === 'Publix') return `https://www.publix.com/search?searchTerm=${q}`;
-      if (store === 'Maps') return `https://www.google.com/maps/search/${encodeURIComponent(query + ' grocery near ' + loc)}`;
-      return `https://www.walmart.com/search?q=${q}`;
-    }
-
-    function renderOneStopBanner(recipe) {
-      const box = document.getElementById('oneStopBanner');
-      if (!box || !recipe) return;
-      const loc = (document.getElementById('locationInput').value || 'Douglasville, GA').trim();
-      const prefStore = getPreferredStore();
-      const terms = (recipe.ingredients || []).map(cleanIngredientQuery).filter(Boolean);
-      const listText = terms.join(', ');
-      const mapOneStopUrl = `https://www.google.com/maps/search/${encodeURIComponent(prefStore + ' near ' + loc)}`;
-
-      box.innerHTML = `
-        <div class="one-stop-box-top">
-          <strong>One-Stop Shopping (${prefStore} &mdash; ${terms.length} ingredients)</strong>
-          <span style="font-size:0.75rem;color:var(--muted);">Anchored to ${loc}</span>
-        </div>
-        <div style="font-size:0.78rem;color:var(--muted);">Get every ingredient from one place to save trips:</div>
-        <div class="one-stop-links">
-          <a class="btn primary" style="text-decoration:none;" href="${mapOneStopUrl}" target="_blank" rel="noopener">Find Nearest ${prefStore}</a>
-          <button type="button" class="btn" id="openOneStopSearchBtn">Search All at ${prefStore}</button>
-          <button type="button" class="btn" id="copyShoppingListBtn">Copy ${recipe.title} List</button>
-        </div>
-      `;
-
-      document.getElementById('openOneStopSearchBtn').onclick = () => {
-        const firstTerm = terms[0] || recipe.title;
-        window.open(buildStoreUrl(prefStore, firstTerm, loc), '_blank', 'noopener');
-        setStatus(`Opened ${prefStore} search for ${firstTerm} (use the copied list to grab all ${terms.length} items in one cart).`);
-      };
-      document.getElementById('copyShoppingListBtn').onclick = async () => {
-        const formatted = `${recipe.title} — One-Stop List (${prefStore}, ${loc})\n` +
-          (recipe.ingredients || []).map((i) => `- ${i.qty} ${i.unit}`).join('\n');
-        try {
-          await navigator.clipboard.writeText(formatted);
-          setStatus(`Copied ${terms.length} ingredients for ${prefStore}!`);
-        } catch {
-          setStatus('Could not access clipboard.');
-        }
-      };
-    }
-
     function renderIngredientSources(recipe) {
       const container = document.getElementById('ingredientSources');
       const loc = (document.getElementById('locationInput').value || 'grocery store near me').trim();
-      renderOneStopBanner(recipe);
       container.innerHTML = '';
       (recipe.ingredients || []).forEach((ing) => {
         const term = cleanIngredientQuery(ing);
@@ -10350,7 +9844,6 @@
       edSel.value = origins.includes(prevEd) ? prevEd : origins[0];
 
       renderOriginChips(origins);
-      if (typeof renderPantry === 'function') renderPantry();
     }
 
     function renderOriginChips(origins) {
@@ -10473,207 +9966,6 @@
       return `<svg class="dish-icon-svg" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
     }
 
-    
-    function normalizeBaseIngredient(ing) {
-      const raw = (ing.query || ing.unit || '').toLowerCase()
-        .replace(/\([^)]*\)/g, '')
-        .replace(/\b(unsalted|salted|large|medium|small|ripe|fresh|packed|fine|table|kosher|melted|softened|beaten|diced|sliced|chopped|minced|grated|shredded|crushed|drained|cooked|warm|cold|hot|extra-virgin|extra virgin|lean|thick-cut|boneless|skinless|center-cut|whole|plain|dry|raw|certified gf)\b/gi, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      return raw || (ing.query || ing.unit || 'ingredient').toLowerCase().trim();
-    }
-
-    function computeBaseIngredients() {
-      const map = new Map();
-      recipes.forEach((r) => {
-        const seenInRecipe = new Set();
-        (r.ingredients || []).forEach((ing) => {
-          const key = normalizeBaseIngredient(ing);
-          if (!key) return;
-          if (!map.has(key)) {
-            map.set(key, { name: key, recipes: [] });
-          }
-          if (!seenInRecipe.has(key)) {
-            seenInRecipe.add(key);
-            map.get(key).recipes.push({ id: r.id, title: r.title });
-          }
-        });
-      });
-      return Array.from(map.values());
-    }
-
-    
-    function getKitchenTerms() {
-      const textIds = ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'];
-      const terms = [];
-      textIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.value.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((t) => terms.push(t));
-      });
-      document.querySelectorAll('#invShelfChecks input:checked').forEach((cb) => {
-        terms.push(cb.value.toLowerCase());
-      });
-      return Array.from(new Set(terms));
-    }
-
-    function saveKitchenState() {
-      const state = {
-        invProtein: document.getElementById('invProtein')?.value || '',
-        invVeg: document.getElementById('invVeg')?.value || '',
-        invStarch: document.getElementById('invStarch')?.value || '',
-        invToppings: document.getElementById('invToppings')?.value || '',
-        invSauces: document.getElementById('invSauces')?.value || '',
-        invOther: document.getElementById('invOther')?.value || '',
-        shelf: Array.from(document.querySelectorAll('#invShelfChecks input:checked')).map((c) => c.value)
-      };
-      try { localStorage.setItem('squared_away_kitchen', JSON.stringify(state)); } catch {}
-    }
-
-    function loadKitchenState() {
-      try {
-        const raw = localStorage.getItem('squared_away_kitchen');
-        if (!raw) return;
-        const st = JSON.parse(raw);
-        ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el && typeof st[id] === 'string') el.value = st[id];
-        });
-        const set = new Set(Array.isArray(st.shelf) ? st.shelf : []);
-        document.querySelectorAll('#invShelfChecks input').forEach((cb) => {
-          cb.checked = set.has(cb.value);
-        });
-      } catch {}
-    }
-
-    function renderKitchenMatches() {
-      const resultsEl = document.getElementById('kitchenResults');
-      const statsEl = document.getElementById('kitchenStats');
-      if (!resultsEl || !statsEl) return;
-
-      const terms = getKitchenTerms();
-      const modeVal = document.getElementById('kitchenMinMatch')?.value || '0.5';
-      resultsEl.innerHTML = '';
-
-      if (!terms.length) {
-        statsEl.textContent = 'Enter items in your fridge or check shelf staples above.';
-        return;
-      }
-
-      const scored = recipes.map((r) => {
-        const ings = r.ingredients || [];
-        const matched = [];
-        const missing = [];
-        ings.forEach((ing) => {
-          const hay = (String(ing.query || '') + ' ' + String(ing.unit || '')).toLowerCase();
-          const hit = terms.some((t) => hay.includes(t));
-          if (hit) matched.push(ing.query || ing.unit);
-          else missing.push(ing.query || ing.unit);
-        });
-        const total = Math.max(1, ings.length);
-        const ratio = matched.length / total;
-        return { recipe: r, matched, missing, total, ratio };
-      }).filter((x) => {
-        if (modeVal === 'all') return true;
-        if (modeVal === '1') return x.matched.length >= 1;
-        return x.ratio >= parseFloat(modeVal);
-      }).sort((a, b) => b.ratio - a.ratio || b.matched.length - a.matched.length || a.recipe.title.localeCompare(b.recipe.title));
-
-      statsEl.textContent = `Checking ${terms.length} items across ${recipes.length} recipes — ${scored.length} matches.`;
-
-      if (!scored.length) {
-        resultsEl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">No recipes meet that match threshold yet. Try lowering the filter or adding a few more items.</div>';
-        return;
-      }
-
-      scored.forEach((item) => {
-        const pct = Math.round(item.ratio * 100);
-        const card = document.createElement('div');
-        card.className = 'match-card' + (pct === 100 ? ' ready' : '');
-        const missTxt = item.missing.length
-          ? `<div class="match-missing">Missing: ${item.missing.slice(0, 4).join(', ')}${item.missing.length > 4 ? ` +${item.missing.length - 4} more` : ''}</div>`
-          : `<div class="match-meta" style="color:var(--accent);font-weight:600;">You have everything!</div>`;
-        card.innerHTML = `
-          <div class="match-card-top">
-            <strong>${item.recipe.title}</strong>
-            <span class="match-pct">${pct}% (${item.matched.length}/${item.total})</span>
-          </div>
-          <div class="match-meta">Origin: ${inferOrigin(item.recipe)} · ~${item.recipe.kcalPerServing || 350} kcal/srv</div>
-          ${missTxt}
-          <div style="margin-top:0.25rem;">
-            <button type="button" class="btn" style="padding:0.24rem 0.55rem;font-size:0.74rem;">Open Recipe</button>
-          </div>
-        `;
-        card.querySelector('button').onclick = () => {
-          selectRecipe(item.recipe.id);
-          switchPane('paneDiagram');
-        };
-        resultsEl.appendChild(card);
-      });
-    }
-
-    function renderPantry() {
-      const listEl = document.getElementById('pantryList');
-      const statsEl = document.getElementById('pantryStats');
-      if (!listEl || !statsEl) return;
-
-      const q = (document.getElementById('pantrySearchInput')?.value || '').trim().toLowerCase();
-      const sortMode = document.getElementById('pantrySortSelect')?.value || 'count';
-      let items = computeBaseIngredients();
-      const totalUnique = items.length;
-      const sharedCount = items.filter((i) => i.recipes.length > 1).length;
-
-      if (sortMode === 'unique') {
-        items = items.filter((i) => i.recipes.length === 1);
-      }
-      if (q) {
-        items = items.filter((i) =>
-          i.name.includes(q) || i.recipes.some((r) => r.title.toLowerCase().includes(q))
-        );
-      }
-
-      if (sortMode === 'alpha') {
-        items.sort((a, b) => a.name.localeCompare(b.name));
-      } else {
-        items.sort((a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name));
-      }
-
-      statsEl.textContent = `${totalUnique} base ingredients cover all ${recipes.length} recipes (${sharedCount} shared across multiple dishes). Showing ${items.length}.`;
-
-      listEl.innerHTML = '';
-      items.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'pantry-card';
-        const usedLabel = item.recipes.length === 1 ? '1 dish' : `${item.recipes.length} dishes`;
-        card.innerHTML = `
-          <div class="pantry-card-top">
-            <strong>${item.name}</strong>
-            <span class="pantry-count-pill">${usedLabel}</span>
-          </div>
-          <div class="pantry-recipes"></div>
-        `;
-        const chipWrap = card.querySelector('.pantry-recipes');
-        item.recipes.slice(0, 8).forEach((rec) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'pantry-recipe-chip';
-          btn.textContent = rec.title;
-          btn.onclick = () => {
-            selectRecipe(rec.id);
-            switchPane('paneDiagram');
-          };
-          chipWrap.appendChild(btn);
-        });
-        if (item.recipes.length > 8) {
-          const more = document.createElement('span');
-          more.className = 'pantry-recipe-chip';
-          more.textContent = `+${item.recipes.length - 8} more`;
-          chipWrap.appendChild(more);
-        }
-        listEl.appendChild(card);
-      });
-    }
-
     function renderList(filter = '') {
       const list = document.getElementById('recipeList');
       list.innerHTML = '';
@@ -10682,20 +9974,7 @@
       const originF = document.getElementById('originFilter').value || 'all';
       const dietF = (document.getElementById('dietFilter').value || 'all').toLowerCase();
 
-      const fridgeTerms = [];
-
-      const scoredList = recipes.map((r) => {
-        const ings = r.ingredients || [];
-        let matched = 0;
-        ings.forEach((ing) => {
-          const hay = (String(ing.query || '') + ' ' + String(ing.unit || '')).toLowerCase();
-          if (fridgeTerms.some((t) => hay.includes(t))) matched++;
-        });
-        const total = Math.max(1, ings.length);
-        return { recipe: r, matched, total, ratio: fridgeTerms.length ? matched / total : 0 };
-      });
-
-      const filtered = scoredList.filter(({ recipe: r, matched, ratio }) => {
+      const filtered = recipes.filter((r) => {
         const origin = inferOrigin(r);
         if (originF !== 'all' && origin !== originF) return false;
         if (originQ && !origin.toLowerCase().includes(originQ)) return false;
@@ -10704,20 +9983,17 @@
           const ok = diets.includes(dietF) || (dietF === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
           if (!ok) return false;
         }
-
         if (!q) return true;
         return r.title.toLowerCase().includes(q) || origin.toLowerCase().includes(q) ||
           (r.tags || []).some((t) => String(t).toLowerCase().includes(q)) ||
           (r.ingredients || []).some((i) => String(i.unit || '').toLowerCase().includes(q));
       });
 
-      const countLabel = document.getElementById('sidebarRecipeCount');
-      if (countLabel) countLabel.textContent = `Showing ${filtered.length} of ${recipes.length} recipes`;
       const grouped = new Map();
-      filtered.forEach((entry) => {
-        const o = inferOrigin(entry.recipe);
+      filtered.forEach((r) => {
+        const o = inferOrigin(r);
         if (!grouped.has(o)) grouped.set(o, []);
-        grouped.get(o).push(entry);
+        grouped.get(o).push(r);
       });
       const sortedOrigins = Array.from(grouped.keys()).sort((a, b) => {
         const ia = KNOWN_ORIGINS.indexOf(a), ib = KNOWN_ORIGINS.indexOf(b);
@@ -10729,14 +10005,10 @@
       sortedOrigins.forEach((origin) => {
         const h = document.createElement('li'); h.className = 'group-header'; h.textContent = origin;
         list.appendChild(h);
-        const entries = grouped.get(origin).slice();
-
-        entries.forEach(({ recipe: r, matched, total, ratio }) => {
+        grouped.get(origin).forEach((r) => {
           const li = document.createElement('li');
           const btn = document.createElement('button');
-          btn.type = 'button';
-          const pill = '';
-          btn.innerHTML = getDishShapeSvg(r) + `<span class="dish-title-text">${r.title}</span>` + pill;
+          btn.type = 'button'; btn.innerHTML = getDishShapeSvg(r) + `<span class="dish-title-text">${r.title}</span>`;
           if (r.id === activeId) btn.classList.add('active');
           btn.onclick = () => { selectRecipe(r.id); if (typeof closeMobileDrawer === 'function') closeMobileDrawer(); };
           li.appendChild(btn); list.appendChild(li);
@@ -11002,8 +10274,6 @@
       drawRecipeCard(found);
       renderWrittenRecipe(found);
       renderIngredientSources(found);
-      syncFavStarButton(found.id);
-      try { localStorage.setItem(LAST_RECIPE_KEY, found.id); } catch {}
     }
 
     function showEmptyState() {
@@ -11017,46 +10287,21 @@
     }
 
     async function init() {
-      try {
-        db = await openDB();
-        recipes = await getAllRecipes();
-      } catch (err) {
-        console.warn('IndexedDB unavailable, falling back to built-in recipes:', err);
-        db = null;
-        recipes = [];
-      }
-      if (!recipes.length && window.__SQUARED_AWAY_SNAPSHOT__ && Array.isArray(window.__SQUARED_AWAY_SNAPSHOT__.recipes)) {
-        const snap = window.__SQUARED_AWAY_SNAPSHOT__;
-        if (db) { for (const r of snap.recipes) await saveRecipeToDB(r); }
-        recipes = snap.recipes.slice();
-        if (snap.location && !localStorage.getItem('squared_away_loc')) {
-          localStorage.setItem('squared_away_loc', snap.location);
-        }
-        if (snap.theme && !localStorage.getItem('squared_away_theme')) {
-          localStorage.setItem('squared_away_theme', snap.theme);
-        }
-        if (snap.calorieGoal) {
-          document.getElementById('calorieGoalInput').value = snap.calorieGoal;
-        }
-      }
+      db = await openDB();
+      recipes = await getAllRecipes();
       let deletedSet = new Set();
       try { deletedSet = new Set(JSON.parse(localStorage.getItem('squared_away_deleted_ids') || '[]')); } catch {}
       const existingIds = new Set(recipes.map((r) => r.id));
       let seededAny = false;
-      if (db) {
-        for (const r of SEED_RECIPES) {
-          if (!existingIds.has(r.id) && !deletedSet.has(r.id)) {
-            await saveRecipeToDB(r);
-            seededAny = true;
-          }
+      for (const r of SEED_RECIPES) {
+        if (!existingIds.has(r.id) && !deletedSet.has(r.id)) {
+          await saveRecipeToDB(r);
+          seededAny = true;
         }
       }
-      if (!recipes.length) {
-        recipes = SEED_RECIPES.filter((r) => !deletedSet.has(r.id));
-        if (!recipes.length) recipes = SEED_RECIPES.slice();
-      } else if (seededAny && db) {
+      if (seededAny || !recipes.length) {
         const fromDb = await getAllRecipes();
-        if (fromDb.length) recipes = fromDb;
+        recipes = fromDb.length ? fromDb : SEED_RECIPES.slice();
       }
       const savedLoc = localStorage.getItem('squared_away_loc');
       if (savedLoc) document.getElementById('locationInput').value = savedLoc;
@@ -11065,23 +10310,12 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
         document.getElementById('themeSelect').value = savedTheme;
       }
-      if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
-      if (document.getElementById('originSearchInput')) document.getElementById('originSearchInput').value = '';
-      if (document.getElementById('originFilter')) document.getElementById('originFilter').value = 'all';
-      if (document.getElementById('dietFilter')) document.getElementById('dietFilter').value = 'all';
-      setMyFridgeEnabled(false);
       populateOriginControls();
       drawSpiral();
-      if (recipes.length) {
-        let lastId = null;
-        try { lastId = localStorage.getItem(LAST_RECIPE_KEY); } catch {}
-        const target = (lastId && recipes.some((r) => r.id === lastId)) ? lastId : recipes[0].id;
-        selectRecipe(target);
-      }
-      renderFavoritesPane();
+      if (recipes.length) selectRecipe(recipes[0].id);
       else showEmptyState();
       setStatus(`Loaded ${recipes.length} recipes.`);
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
     // Listeners
@@ -11152,7 +10386,7 @@
       switchPane('paneEditor');
     });
     document.getElementById('restoreDbBtn').addEventListener('click', async () => {
-      if (!confirm('Restore all 1000 built-in recipes into your local database?')) return;
+      if (!confirm('Restore all 103 built-in recipes into your local database?')) return;
       localStorage.removeItem('squared_away_deleted_ids');
       for (const r of SEED_RECIPES) await saveRecipeToDB(r);
       const fromDb = await getAllRecipes();
@@ -11258,80 +10492,6 @@
       if (recipes.length) selectRecipe(recipes[0].id); else showEmptyState();
       setStatus(`Deleted ${label}.`);
     });
-    
-    // Helper to inline a relative image URL as a data URL when exporting a standalone offline index.html
-    async function inlineImageAsDataUrl(url) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) return null;
-        const blob = await res.blob();
-        return await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => resolve(null);
-          reader.readAsDataURL(blob);
-        });
-      } catch {
-        return null;
-      }
-    }
-
-    document.getElementById('saveOfflineAppBtn').addEventListener('click', async () => {
-      setStatus('Packaging standalone SquaredAway app...');
-      try {
-        // Clone current document HTML safely by fetching clean index.html if hosted, otherwise using documentElement
-        let htmlText = '';
-        if (location.protocol === 'https:' || location.protocol === 'http:') {
-          const res = await fetch(location.href.split('#')[0].split('?')[0]);
-          if (res.ok) htmlText = await res.text();
-        }
-        if (!htmlText) {
-          htmlText = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        }
-
-        // Inline bg-kitchen.png and hands-apple.png so the single file works from file:// on any device
-        const [bgData, appleData] = await Promise.all([
-          inlineImageAsDataUrl('./bg-kitchen.png'),
-          inlineImageAsDataUrl('./hands-apple.png')
-        ]);
-        if (bgData) htmlText = htmlText.replace(/url\(['"]?\.\/bg-kitchen\.png['"]?\)/g, `url('${bgData}')`);
-        if (appleData) {
-          htmlText = htmlText.replace(/src=['"]\.\/hands-apple\.png['"]/g, `src="${appleData}"`);
-          htmlText = htmlText.replace(/href=['"]\.\/hands-apple\.png['"]/g, `href="${appleData}"`);
-        }
-
-        // Bake the user's current recipes, theme, location, and calorie goal into the standalone file
-        const snapshot = {
-          app: 'squared-away',
-          savedAt: new Date().toISOString(),
-          location: document.getElementById('locationInput').value.trim(),
-          theme: document.documentElement.getAttribute('data-theme') || 'dark-green',
-          calorieGoal: parseFloat(document.getElementById('calorieGoalInput').value) || 650,
-          recipes
-        };
-        const snapJson = JSON.stringify(snapshot).replace(/<\/script/gi, '<\\/script');
-        const snapTag = `<script>window.__SQUARED_AWAY_SNAPSHOT__ = ${snapJson};<\/script>\n`;
-        if (htmlText.includes('</head>')) {
-          htmlText = htmlText.replace('</head>', snapTag + '</head>');
-        } else {
-          htmlText = snapTag + htmlText;
-        }
-
-        const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'SquaredAway.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        setStatus(`Saved standalone SquaredAway app (${recipes.length} recipes) with the apple-with-hands icon! Open SquaredAway.html on any device.`);
-      } catch (err) {
-        alert('Could not save offline app: ' + err.message);
-        setStatus('Offline save failed.');
-      }
-    });
-
     document.getElementById('exportZipBtn').addEventListener('click', () => {
       const payload = {
         app: 'squared-away', schemaVersion: 15, exportedAt: new Date().toISOString(),
@@ -11392,91 +10552,9 @@
     });
 
     
-    
-    const FAV_KEY = 'squared_away_favorites';
-    const LAST_RECIPE_KEY = 'squared_away_last_recipe_id';
-
-    function getFavoritesSet() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-        return new Set(Array.isArray(arr) ? arr : []);
-      } catch {
-        return new Set();
-      }
-    }
-
-    function saveFavoritesSet(set) {
-      try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(set))); } catch {}
-    }
-
-    function syncFavStarButton(recipeId) {
-      const btn = document.getElementById('favStarBtn');
-      if (!btn) return;
-      const isFav = getFavoritesSet().has(recipeId);
-      btn.classList.toggle('active', isFav);
-      btn.setAttribute('aria-pressed', String(isFav));
-      btn.textContent = isFav ? '★ Favorite' : '☆ Favorite';
-    }
-
-    function renderFavoritesPane() {
-      const listEl = document.getElementById('favoritesList');
-      const countEl = document.getElementById('favoritesCountLabel');
-      if (!listEl || !countEl) return;
-      const favSet = getFavoritesSet();
-      const favRecipes = recipes.filter((r) => favSet.has(r.id));
-      countEl.textContent = `${favRecipes.length} saved`;
-      listEl.innerHTML = '';
-
-      if (!favRecipes.length) {
-        listEl.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">No favorites yet. Click the ☆ Favorite star on the upper edge of any dish to save it here.</div>';
-        return;
-      }
-
-      favRecipes.forEach((r) => {
-        const card = document.createElement('div');
-        card.className = 'fav-card';
-        card.innerHTML = `
-          <div class="fav-card-top">
-            <strong style="display:flex;align-items:center;gap:0.35rem;">${getDishShapeSvg(r)}<span>${r.title}</span></strong>
-            <button type="button" class="btn remove-fav-btn" style="padding:0.18rem 0.45rem;font-size:0.74rem;" title="Remove favorite">★</button>
-          </div>
-          <div class="match-meta">${inferOrigin(r)} · ~${r.kcalPerServing || 350} kcal/srv</div>
-          <div style="margin-top:0.2rem;display:flex;gap:0.35rem;">
-            <button type="button" class="btn primary open-fav-btn" style="padding:0.22rem 0.55rem;font-size:0.74rem;">Open Block Chart</button>
-          </div>
-        `;
-        card.querySelector('.open-fav-btn').onclick = () => {
-          selectRecipe(r.id);
-          switchPane('paneDiagram');
-        };
-        card.querySelector('.remove-fav-btn').onclick = () => {
-          const s = getFavoritesSet();
-          s.delete(r.id);
-          saveFavoritesSet(s);
-          syncFavStarButton(activeId);
-          renderFavoritesPane();
-        };
-        listEl.appendChild(card);
-      });
-    }
-
-    document.getElementById('favStarBtn').addEventListener('click', () => {
-      if (!activeId) return;
-      const s = getFavoritesSet();
-      if (s.has(activeId)) s.delete(activeId);
-      else s.add(activeId);
-      saveFavoritesSet(s);
-      syncFavStarButton(activeId);
-      renderFavoritesPane();
-      setStatus(s.has(activeId) ? 'Added to Favorites.' : 'Removed from Favorites.');
-    });
-
     function switchPane(paneId) {
       document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === paneId));
       document.querySelectorAll('.view-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.pane === paneId));
-      if (paneId === 'paneFavorites') renderFavoritesPane();
-      if (paneId === 'panePantry') renderPantry();
-      if (paneId === 'paneKitchen') renderKitchenMatches();
       if (paneId === 'paneEditor') {
         const d = document.getElementById('editorDetails');
         if (d) d.open = true;
@@ -11503,175 +10581,183 @@
     }
 
     
-    document.getElementById('pantrySearchInput').addEventListener('input', renderPantry);
-    document.getElementById('pantrySortSelect').addEventListener('change', renderPantry);
-    document.getElementById('copyPantryBtn').addEventListener('click', async () => {
-      const items = computeBaseIngredients().sort((a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name));
-      const text = items.map((i) => `- ${i.name} (used in ${i.recipes.length}: ${i.recipes.map((r) => r.title).join(', ')})`).join('\n');
-      try {
-        await navigator.clipboard.writeText(text);
-        setStatus(`Copied ${items.length} base ingredients to clipboard.`);
-      } catch {
-        setStatus('Could not access clipboard; select and copy from the list.');
-      }
+    const FAV_KEY = 'squared_away_favorites';
+    const LAST_RECIPE_KEY = 'squared_away_last_recipe_id';
+    const KITCHEN_KEY = 'squared_away_kitchen';
+
+    function getFavoritesSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch { return new Set(); }
+    }
+    function syncFavStarButton(id) {
+      const btn = document.getElementById('favStarBtn');
+      if (!btn) return;
+      const isFav = getFavoritesSet().has(id);
+      btn.classList.toggle('active', isFav);
+      btn.setAttribute('aria-pressed', String(isFav));
+      btn.textContent = isFav ? '★ Favorite' : '☆ Favorite';
+    }
+    document.getElementById('favStarBtn')?.addEventListener('click', () => {
+      if (!activeId) return;
+      const s = getFavoritesSet();
+      if (s.has(activeId)) s.delete(activeId); else s.add(activeId);
+      localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(s)));
+      syncFavStarButton(activeId);
+      renderFavoritesPane();
     });
 
-    
-    loadKitchenState();
-    ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', () => {
-        saveKitchenState();
-        renderKitchenMatches();
-        renderList(document.getElementById('searchInput').value);
+    function renderFavoritesPane() {
+      const el = document.getElementById('favoritesList');
+      const lbl = document.getElementById('favoritesCountLabel');
+      if (!el || !lbl) return;
+      const s = getFavoritesSet();
+      const list = recipes.filter((r) => s.has(r.id));
+      lbl.textContent = `${list.length} saved`;
+      el.innerHTML = list.length ? '' : '<div style="color:var(--muted);font-size:0.85rem;">No favorites yet. Click ☆ Favorite on the upper edge of any dish.</div>';
+      list.forEach((r) => {
+        const card = document.createElement('div');
+        card.className = 'fav-card';
+        card.innerHTML = `<strong>${r.title}</strong><div style="font-size:0.74rem;color:var(--muted);">${inferOrigin(r)} · ~${r.kcalPerServing || 350} kcal/srv</div><button type="button" class="btn primary" style="padding:0.22rem 0.5rem;font-size:0.74rem;">Open</button>`;
+        card.querySelector('button').onclick = () => { selectRecipe(r.id); switchPane('paneDiagram'); };
+        el.appendChild(card);
       });
-    });
-    document.querySelectorAll('#invShelfChecks input').forEach((cb) => {
-      cb.addEventListener('change', () => {
-        saveKitchenState();
-        renderKitchenMatches();
+    }
+
+    function computeBaseIngredients() {
+      const map = new Map();
+      recipes.forEach((r) => {
+        const seen = new Set();
+        (r.ingredients || []).forEach((ing) => {
+          const key = (ing.query || ing.unit || '').toLowerCase().replace(/\([^)]*\)/g, '').trim();
+          if (!key) return;
+          if (!map.has(key)) map.set(key, { name: key, uses: [] });
+          if (!seen.has(key)) { seen.add(key); map.get(key).uses.push({ id: r.id, title: r.title }); }
+        });
       });
+      return Array.from(map.values()).sort((a, b) => b.uses.length - a.uses.length || a.name.localeCompare(b.name));
+    }
+
+    function renderPantry() {
+      const el = document.getElementById('pantryList');
+      const stats = document.getElementById('pantryStats');
+      if (!el || !stats) return;
+      const q = (document.getElementById('pantrySearchInput')?.value || '').trim().toLowerCase();
+      const items = computeBaseIngredients().filter((i) => !q || i.name.includes(q) || i.uses.some((u) => u.title.toLowerCase().includes(q)));
+      stats.textContent = `${computeBaseIngredients().length} base ingredients cover all ${recipes.length} recipes. Showing ${items.length}.`;
+      el.innerHTML = '';
+      items.slice(0, 120).forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'pantry-card';
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;gap:0.35rem;"><strong>${item.name}</strong><span style="font-size:0.72rem;color:var(--accent);">${item.uses.length} dishes</span></div><div style="font-size:0.72rem;color:var(--muted);">${item.uses.slice(0, 4).map((u) => u.title).join(', ')}</div>`;
+        el.appendChild(card);
+      });
+    }
+    document.getElementById('pantrySearchInput')?.addEventListener('input', renderPantry);
+    document.getElementById('copyPantryBtn')?.addEventListener('click', async () => {
+      const text = computeBaseIngredients().map((i) => `- ${i.name} (${i.uses.length} dishes)`).join('\n');
+      try { await navigator.clipboard.writeText(text); setStatus('Copied base ingredients list.'); } catch {}
     });
-    document.getElementById('kitchenForm').addEventListener('submit', (e) => { e.preventDefault(); setMyFridgeEnabled(true);
-      saveKitchenState();
-      setMyFridgeEnabled(false);
-      const statsEl = document.getElementById('kitchenStats');
-      const resEl = document.getElementById('kitchenResults');
-      if (statsEl) statsEl.textContent = `Cleared. Showing all ${recipes.length} recipes.`;
-      if (resEl) resEl.innerHTML = '';
-      renderList(document.getElementById('searchInput').value);
-    });
-    document.getElementById('kitchenMinMatch').addEventListener('change', renderKitchenMatches);
-    document.getElementById('kitchenClearBtn').addEventListener('click', () => {
+
+    function getKitchenTerms() {
+      const terms = [];
       ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => {
-        document.getElementById(id).value = '';
+        const v = document.getElementById(id)?.value || '';
+        v.split(/[,\n]+/).map((s) => s.trim().toLowerCase()).filter(Boolean).forEach((t) => terms.push(t));
       });
+      document.querySelectorAll('#invShelfChecks input:checked').forEach((cb) => terms.push(cb.value.toLowerCase()));
+      return Array.from(new Set(terms));
+    }
+    function saveKitchenState() {
+      const st = {
+        invProtein: document.getElementById('invProtein')?.value || '',
+        invVeg: document.getElementById('invVeg')?.value || '',
+        invStarch: document.getElementById('invStarch')?.value || '',
+        invToppings: document.getElementById('invToppings')?.value || '',
+        invSauces: document.getElementById('invSauces')?.value || '',
+        invOther: document.getElementById('invOther')?.value || '',
+        shelf: Array.from(document.querySelectorAll('#invShelfChecks input:checked')).map((c) => c.value)
+      };
+      try { localStorage.setItem(KITCHEN_KEY, JSON.stringify(st)); } catch {}
+    }
+    function loadKitchenState() {
+      try {
+        const st = JSON.parse(localStorage.getItem(KITCHEN_KEY) || '{}');
+        ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => {
+          if (document.getElementById(id) && typeof st[id] === 'string') document.getElementById(id).value = st[id];
+        });
+        const set = new Set(Array.isArray(st.shelf) ? st.shelf : []);
+        document.querySelectorAll('#invShelfChecks input').forEach((cb) => { cb.checked = set.has(cb.value); });
+      } catch {}
+    }
+    function renderKitchenMatches() {
+      const el = document.getElementById('kitchenResults');
+      const stats = document.getElementById('kitchenStats');
+      if (!el || !stats) return;
+      const terms = getKitchenTerms();
+      const minVal = parseFloat(document.getElementById('kitchenMinMatch')?.value || '0.5');
+      el.innerHTML = '';
+      if (!terms.length) { stats.textContent = 'Enter items in your fridge or shelf and click See What I Can Make.'; return; }
+      const scored = recipes.map((r) => {
+        const ings = r.ingredients || [];
+        let matched = 0; const missing = [];
+        ings.forEach((ing) => {
+          const hay = ((ing.query || '') + ' ' + (ing.unit || '')).toLowerCase();
+          if (terms.some((t) => hay.includes(t))) matched++; else missing.push(ing.query || ing.unit);
+        });
+        const total = Math.max(1, ings.length);
+        return { recipe: r, matched, total, missing, ratio: matched / total };
+      }).filter((x) => minVal === 1 ? x.matched >= 1 : x.ratio >= minVal)
+        .sort((a, b) => b.ratio - a.ratio || b.matched - a.matched);
+      stats.textContent = `${scored.length} matching recipes out of ${recipes.length}.`;
+      scored.slice(0, 60).forEach((item) => {
+        const pct = Math.round(item.ratio * 100);
+        const card = document.createElement('div');
+        card.className = 'match-card' + (pct === 100 ? ' ready' : '');
+        card.innerHTML = `<strong>${item.recipe.title}</strong><div style="font-size:0.74rem;color:var(--accent);">${pct}% (${item.matched}/${item.total})</div>${item.missing.length ? `<div style="font-size:0.72rem;color:var(--muted);">Missing: ${item.missing.slice(0, 3).join(', ')}</div>` : ''}<button type="button" class="btn" style="padding:0.2rem 0.45rem;font-size:0.72rem;">Open</button>`;
+        card.querySelector('button').onclick = () => { selectRecipe(item.recipe.id); switchPane('paneDiagram'); };
+        el.appendChild(card);
+      });
+    }
+    loadKitchenState();
+    document.getElementById('kitchenForm')?.addEventListener('submit', (e) => { e.preventDefault(); saveKitchenState(); renderKitchenMatches(); });
+    document.getElementById('kitchenMinMatch')?.addEventListener('change', renderKitchenMatches);
+    document.getElementById('kitchenClearBtn')?.addEventListener('click', () => {
+      ['invProtein', 'invVeg', 'invStarch', 'invToppings', 'invSauces', 'invOther'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
       document.querySelectorAll('#invShelfChecks input').forEach((cb) => { cb.checked = false; });
       saveKitchenState();
-      renderKitchenMatches();
+      document.getElementById('kitchenResults').innerHTML = '';
+      document.getElementById('kitchenStats').textContent = 'Cleared.';
     });
 
-    
-    const profileModal = document.getElementById('profileModal');
-    function openProfileModal() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem('squared_away_profile') || '{}'); } catch {}
-      document.getElementById('profName').value = saved.name || '';
-      document.getElementById('profLocation').value = saved.location || document.getElementById('locationInput').value || 'Douglasville, GA';
-      document.getElementById('profStore').value = saved.store || localStorage.getItem('squared_away_pref_store') || 'Walmart';
-      document.getElementById('profCalorieGoal').value = saved.calorieGoal || document.getElementById('calorieGoalInput').value || 650;
-      document.getElementById('profDiet').value = saved.diet || 'all';
-      profileModal.classList.add('open');
-    }
-
-    document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
-    document.getElementById('skipProfileBtn').addEventListener('click', () => {
-      localStorage.setItem('squared_away_profile_seen', '1');
-      profileModal.classList.remove('open');
+    document.getElementById('saveOfflineAppBtn')?.addEventListener('click', async () => {
+      const snap = { app: 'squared-away', savedAt: new Date().toISOString(), recipes };
+      const htmlOut = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace('</head>', `<script>window.__SQUARED_AWAY_SNAPSHOT__=${JSON.stringify(snap).replace(/<\/script/gi,'<\\/script')};<\/script></head>`);
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'SquaredAway.html'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      setStatus('Saved SquaredAway.html offline app.');
     });
-    document.getElementById('profileForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const prof = {
-        name: document.getElementById('profName').value.trim(),
-        location: document.getElementById('profLocation').value.trim() || 'Douglasville, GA',
-        store: document.getElementById('profStore').value,
-        calorieGoal: parseFloat(document.getElementById('profCalorieGoal').value) || 650,
-        diet: document.getElementById('profDiet').value
+
+    // Hook switchPane & selectRecipe cleanly
+    const _origSwitchPane = window.switchPane;
+    if (typeof switchPane === 'function') {
+      const prevSwitch = switchPane;
+      switchPane = function(paneId) {
+        prevSwitch(paneId);
+        if (paneId === 'paneFavorites') renderFavoritesPane();
+        if (paneId === 'panePantry') renderPantry();
+        if (paneId === 'paneKitchen') renderKitchenMatches();
       };
-      localStorage.setItem('squared_away_profile', JSON.stringify(prof));
-      localStorage.setItem('squared_away_profile_seen', '1');
-      localStorage.setItem('squared_away_loc', prof.location);
-      localStorage.setItem('squared_away_pref_store', prof.store);
-
-      document.getElementById('locationInput').value = prof.location;
-      document.getElementById('calorieGoalInput').value = prof.calorieGoal;
-      document.getElementById('dietFilter').value = prof.diet;
-
-      profileModal.classList.remove('open');
-      renderList(document.getElementById('searchInput').value);
-      const cur = recipes.find((r) => r.id === activeId);
-      if (cur) {
-        updateCalorieUI(cur);
-        renderIngredientSources(cur);
-      }
-      setStatus(`Saved local profile${prof.name ? ' for ' + prof.name : ''} (${prof.store}, ${prof.location}).`);
-    });
-
-    // Trigger profile prompt once on first use
-    setTimeout(() => {
-      if (!localStorage.getItem('squared_away_profile_seen')) {
-        openProfileModal();
-      }
-    }, 350);
-
-    
-        });
-
-    
-
-
-    let myFridgeEnabled = false;
-
-    function setMyFridgeEnabled(enabled) {
-      myFridgeEnabled = Boolean(enabled);
-      window.__MYFRIDGE_ACTIVE__ = myFridgeEnabled;
-      const narrowBtn = document.getElementById('sidebarNarrowBtn');
-      if (!myFridgeEnabled) {
-        if (narrowBtn) {
-          narrowBtn.classList.remove('active');
-          narrowBtn.textContent = 'Showing All Recipes (MyFridge Off)';
-        }
-      }
     }
+    const _origSelectRecipe = selectRecipe;
+    selectRecipe = function(id) {
+      _origSelectRecipe(id);
+      syncFavStarButton(id);
+      try { localStorage.setItem(LAST_RECIPE_KEY, id); } catch {}
+    };
 
-    function addResetFridgeButton() {}
-
-    addResetFridgeButton();
-    setMyFridgeEnabled(false);
-    init();
+    init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
   </script>
-
-  <div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
-    <form class="profile-card" id="profileForm">
-      <h2 id="profileModalTitle">Save Your Local Profile</h2>
-      <p>Stored only in this browser. Sets your default city for one-stop grocery sourcing, preferred store, diet filter, and meal calorie goal.</p>
-      <label>Your Name / Nickname (optional)
-        <input type="text" id="profName" placeholder="e.g. Joey" />
-      </label>
-      <label>Local City / ZIP
-        <input type="text" id="profLocation" placeholder="e.g. Douglasville, GA" />
-      </label>
-      <label>Preferred One-Stop Store
-        <select id="profStore">
-          <option value="Walmart">Walmart (Supercenter)</option>
-          <option value="Target">Target</option>
-          <option value="Instacart">Instacart</option>
-          <option value="Kroger">Kroger</option>
-          <option value="Publix">Publix</option>
-        </select>
-      </label>
-      <label>Default Meal Calorie Goal (kcal)
-        <input type="number" id="profCalorieGoal" min="100" max="2500" step="25" value="650" />
-      </label>
-      <label>Default Diet Filter
-        <select id="profDiet">
-          <option value="all">All Diets</option>
-          <option value="vegan">Vegan</option>
-          <option value="vegetarian">Vegetarian (Any)</option>
-          <option value="pescatarian">Pescatarian</option>
-          <option value="omnivore">Omnivore</option>
-          <option value="high-protein">High-Protein</option>
-          <option value="low-carb">Low-Carb / Keto</option>
-          <option value="gluten-free">Gluten-Free</option>
-          <option value="whole-food">Whole-Food / Mediterranean</option>
-        </select>
-      </label>
-      <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:0.25rem;">
-        <button type="button" class="btn" id="skipProfileBtn">Skip for Now</button>
-        <button type="submit" class="btn primary">Save Local Profile</button>
-      </div>
-    </form>
-  </div>
-
-
-  </body>
+  <button type="button" class="fav-star-btn" id="favStarBtn" aria-pressed="false" title="Toggle favorite">☆ Favorite</button>
+</body>
 </html>

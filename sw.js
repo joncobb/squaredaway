@@ -1,41 +1,13 @@
-const CACHE_NAME = 'squared-away-v38';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './bg-kitchen.png',
-  './hands-apple.png'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const req = event.request;
-  // Network-first for HTML so new uploads show up immediately without getting stuck on old cache
+const CACHE_NAME = 'squared-away-v39';
+const ASSETS = ['./', './index.html', './manifest.json', './bg-kitchen.png', './hands-apple.png'];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  const req = e.request;
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
+    e.respondWith(fetch(req).then((r) => { const c = r.clone(); caches.open(CACHE_NAME).then((ca) => ca.put(req, c)); return r; }).catch(() => caches.match(req)));
     return;
   }
-  event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req))
-  );
+  e.respondWith(caches.match(req).then((c) => c || fetch(req)));
 });
