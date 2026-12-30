@@ -1185,6 +1185,58 @@
       font-size: 0.84rem;
     }
 
+  
+    /* === v30: Show All Recipes + Live MyFridge Narrowing === */
+    .fridge-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.45rem;
+    }
+    .fridge-filter-toggle {
+      flex: 1;
+      padding: 0.36rem 0.55rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .fridge-filter-toggle.active {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .fridge-thresh-select {
+      padding: 0.34rem 0.4rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.76rem;
+    }
+    .recipe-match-pill {
+      font-size: 0.68rem;
+      padding: 0.06rem 0.38rem;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .recipe-list button.active .recipe-match-pill {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border-color: rgba(255,255,255,0.5);
+    }
+    .match-card.dimmed {
+      opacity: 0.68;
+    }
+
   </style>
 </head>
 <body>
@@ -1254,6 +1306,7 @@
       <input type="search" id="searchInput" class="search-box" placeholder="Search recipes or [[tags]]..." />
       <input type="search" id="originSearchInput" class="filter-select" placeholder="Search by origin (e.g. Italian)..." aria-label="Search by origin" />
       <button type="button" class="myfridge-sidebar-btn" id="sidebarMyFridgeBtn" title="Start here: enter what you have to see what you can make in this database"><span>🧊 MyFridge — What Can I Make?</span><span class="myfridge-badge" id="myFridgeMatchCount">DB</span></button>
+      <div class="fridge-filter-row"><button type="button" class="fridge-filter-toggle" id="sidebarNarrowBtn" title="Toggle between all recipes and MyFridge-narrowed recipes">All Recipes (MyFridge Off)</button><select class="fridge-thresh-select" id="sidebarMatchThreshold" aria-label="MyFridge narrowing threshold"><option value="0">All + Rank</option><option value="0.25">25%+</option><option value="0.5">50%+</option><option value="0.75">75%+</option><option value="1">100%</option></select></div>
       <div id="originChips" class="origin-chips"></div>
       <select id="originFilter" class="filter-select" aria-label="Filter by origin">
         <option value="all">All Origins</option>
@@ -1406,8 +1459,9 @@
           <div class="kitchen-actions">
             <button type="submit" class="btn primary" id="kitchenMatchBtn">See What I Can Make</button>
             <select id="kitchenMinMatch" class="btn" aria-label="Minimum match filter">
-              <option value="1">Show Any Match (&ge;1 item)</option>
-              <option value="0.5" selected>50%+ Match</option>
+              <option value="all" selected>Show All Recipes (Rank by MyFridge)</option>
+              <option value="1">Any Match (&ge;1 item)</option>
+              <option value="0.5">50%+ Match</option>
               <option value="0.75">75%+ Match</option>
               <option value="1.0">100% Ready Now</option>
             </select>
@@ -9561,6 +9615,7 @@
         const ratio = matched.length / total;
         return { recipe: r, matched, missing, total, ratio };
       }).filter((x) => {
+        if (modeVal === 'all') return true;
         if (modeVal === '1') return x.matched.length >= 1;
         return x.ratio >= parseFloat(modeVal);
       }).sort((a, b) => b.ratio - a.ratio || b.matched.length - a.matched.length || a.recipe.title.localeCompare(b.recipe.title));
@@ -9670,7 +9725,22 @@
       const originF = document.getElementById('originFilter').value || 'all';
       const dietF = (document.getElementById('dietFilter').value || 'all').toLowerCase();
 
-      const filtered = recipes.filter((r) => {
+      const fridgeTerms = typeof getKitchenTerms === 'function' ? getKitchenTerms() : [];
+      const narrowActive = !!document.getElementById('sidebarNarrowBtn')?.classList.contains('active');
+      const threshVal = parseFloat(document.getElementById('sidebarMatchThreshold')?.value || '0');
+
+      const scoredList = recipes.map((r) => {
+        const ings = r.ingredients || [];
+        let matched = 0;
+        ings.forEach((ing) => {
+          const hay = (String(ing.query || '') + ' ' + String(ing.unit || '')).toLowerCase();
+          if (fridgeTerms.some((t) => hay.includes(t))) matched++;
+        });
+        const total = Math.max(1, ings.length);
+        return { recipe: r, matched, total, ratio: fridgeTerms.length ? matched / total : 0 };
+      });
+
+      const filtered = scoredList.filter(({ recipe: r, matched, ratio }) => {
         const origin = inferOrigin(r);
         if (originF !== 'all' && origin !== originF) return false;
         if (originQ && !origin.toLowerCase().includes(originQ)) return false;
@@ -9679,6 +9749,10 @@
           const ok = diets.includes(dietF) || (dietF === 'vegetarian' && (diets.includes('vegan') || diets.includes('lacto-ovo-vegetarian') || diets.includes('lacto-vegetarian') || diets.includes('ovo-vegetarian')));
           if (!ok) return false;
         }
+        if (narrowActive && fridgeTerms.length) {
+          if (threshVal <= 0 && matched < 1) return false;
+          if (threshVal > 0 && ratio < threshVal) return false;
+        }
         if (!q) return true;
         return r.title.toLowerCase().includes(q) || origin.toLowerCase().includes(q) ||
           (r.tags || []).some((t) => String(t).toLowerCase().includes(q)) ||
@@ -9686,10 +9760,10 @@
       });
 
       const grouped = new Map();
-      filtered.forEach((r) => {
-        const o = inferOrigin(r);
+      filtered.forEach((entry) => {
+        const o = inferOrigin(entry.recipe);
         if (!grouped.has(o)) grouped.set(o, []);
-        grouped.get(o).push(r);
+        grouped.get(o).push(entry);
       });
       const sortedOrigins = Array.from(grouped.keys()).sort((a, b) => {
         const ia = KNOWN_ORIGINS.indexOf(a), ib = KNOWN_ORIGINS.indexOf(b);
@@ -9701,10 +9775,16 @@
       sortedOrigins.forEach((origin) => {
         const h = document.createElement('li'); h.className = 'group-header'; h.textContent = origin;
         list.appendChild(h);
-        grouped.get(origin).forEach((r) => {
+        const entries = grouped.get(origin).slice();
+        if (fridgeTerms.length) {
+          entries.sort((a, b) => b.ratio - a.ratio || b.matched - a.matched || a.recipe.title.localeCompare(b.recipe.title));
+        }
+        entries.forEach(({ recipe: r, matched, total, ratio }) => {
           const li = document.createElement('li');
           const btn = document.createElement('button');
-          btn.type = 'button'; btn.innerHTML = getDishShapeSvg(r) + `<span class="dish-title-text">${r.title}</span>`;
+          btn.type = 'button';
+          const pill = fridgeTerms.length ? `<span class="recipe-match-pill">${Math.round(ratio * 100)}%</span>` : '';
+          btn.innerHTML = getDishShapeSvg(r) + `<span class="dish-title-text">${r.title}</span>` + pill;
           if (r.id === activeId) btn.classList.add('active');
           btn.onclick = () => { selectRecipe(r.id); if (typeof closeMobileDrawer === 'function') closeMobileDrawer(); };
           li.appendChild(btn); list.appendChild(li);
@@ -10386,6 +10466,7 @@
       document.getElementById(id).addEventListener('input', () => {
         saveKitchenState();
         renderKitchenMatches();
+        renderList(document.getElementById('searchInput').value);
       });
     });
     document.querySelectorAll('#invShelfChecks input').forEach((cb) => {
@@ -10559,6 +10640,22 @@
         renderQuickFridgeModal();
       });
     });
+
+    
+    const sidebarNarrowBtn = document.getElementById('sidebarNarrowBtn');
+    const sidebarThreshSel = document.getElementById('sidebarMatchThreshold');
+    if (sidebarNarrowBtn) {
+      sidebarNarrowBtn.addEventListener('click', () => {
+        const isNarrow = sidebarNarrowBtn.classList.toggle('active');
+        sidebarNarrowBtn.textContent = isNarrow ? 'Narrowed by MyFridge (Click for All)' : 'All Recipes (MyFridge Off)';
+        renderList(document.getElementById('searchInput').value);
+      });
+    }
+    if (sidebarThreshSel) {
+      sidebarThreshSel.addEventListener('change', () => {
+        renderList(document.getElementById('searchInput').value);
+      });
+    }
 
     init();
   </script>
