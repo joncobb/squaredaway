@@ -9,3 +9,5 @@ Restored from the clean `v39` (`v22` UI + **1,000 world dishes**) baseline in `v
 - `v52`: Fixed calendar start-date bug, multi-line RFC 5545 folding, DTEND + Day 0 stock-up event, and direct download link.
 
 - `v53`: Added nearest one-stop grocery store locator (GPS + Overpass/Maps fallback) and consolidated base-ingredients shopping list copy inside Local Sources.
+
+- `v54`: Fixed Gmail/Google Calendar and Outlook calendar exports with UTC-formatted `.ics` timestamps plus Day 1 web quick-add links.

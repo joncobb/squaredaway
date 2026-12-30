@@ -11002,18 +11002,17 @@
       const lines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//SquaredAway//v52//EN',
+        'PRODID:-//SquaredAway//v54//EN',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH'
       ];
 
-      // Day 0 Stock-Up Reminder
       const prepDt = new Date(plan[0].date.getFullYear(), plan[0].date.getMonth(), plan[0].date.getDate() - 1);
-      const prepStr = `${prepDt.getFullYear()}${pad(prepDt.getMonth() + 1)}${pad(prepDt.getDate())}T180000`;
-      const prepEnd = `${prepDt.getFullYear()}${pad(prepDt.getMonth() + 1)}${pad(prepDt.getDate())}T183000`;
+      const prepStr = `${prepDt.getFullYear()}${pad(prepDt.getMonth() + 1)}${pad(prepDt.getDate())}T180000Z`;
+      const prepEnd = `${prepDt.getFullYear()}${pad(prepDt.getMonth() + 1)}${pad(prepDt.getDate())}T183000Z`;
       lines.push(
         'BEGIN:VEVENT',
-        `UID:sq52-prep-${days}-${stamp}@local`,
+        `UID:sq54-prep-${days}-${stamp}@local`,
         `DTSTAMP:${stamp}`,
         `DTSTART:${prepStr}`,
         `DTEND:${prepEnd}`,
@@ -11027,15 +11026,15 @@
         const mealBlocks = d.slots.map((s) => {
           const r = s.recipe || {};
           const ings = (r.ingredients || []).map((i) => `${i.qty || ''} ${i.unit || ''}`.trim()).join(', ');
-          return `${s.label} (${s.kcal} kcal): ${r.title || ''} — Ingredients: ${ings}`;
-        }).join(' \n ');
-        const desc = `${mealBlocks} \n On hand: ${supList}`;
+          return `${s.label} (${s.kcal} kcal): ${r.title || ''} - Ingredients: ${ings}`;
+        }).join(' | ');
+        const desc = `${mealBlocks} | On hand: ${supList}`;
         lines.push(
           'BEGIN:VEVENT',
-          `UID:sq52-d${d.day}-${days}-${stamp}@local`,
+          `UID:sq54-d${d.day}-${days}-${stamp}@local`,
           `DTSTAMP:${stamp}`,
-          `DTSTART:${ymd}T${hh}${mm}00`,
-          `DTEND:${ymd}T${endHh}${mm}00`,
+          `DTSTART:${ymd}T${hh}${mm}00Z`,
+          `DTEND:${ymd}T${endHh}${mm}00Z`,
           `SUMMARY:${esc(`Meal Plan Day ${d.day}/${days} (${d.target} kcal)`)}`,
           `DESCRIPTION:${esc(desc)}`,
           'END:VEVENT'
@@ -11054,9 +11053,23 @@
       a.click();
       a.remove();
 
+      const d1 = plan[0];
+      const ymd1 = `${d1.date.getFullYear()}${pad(d1.date.getMonth() + 1)}${pad(d1.date.getDate())}`;
+      const d1Summary = `Meal Plan Day 1/${days} (${d1.target} kcal)`;
+      const d1Body = d1.slots.map((s) => `${s.label}: ${s.recipe?.title || ''}`).join(' | ') + ` | On hand: ${supList.slice(0, 400)}`;
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(d1Summary)}&dates=${ymd1}T${hh}${mm}00Z/${ymd1}T${endHh}${mm}00Z&details=${encodeURIComponent(d1Body)}`;
+      const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(d1Summary)}&startdt=${d1.date.getFullYear()}-${pad(d1.date.getMonth()+1)}-${pad(d1.date.getDate())}T${hh}:${mm}:00Z&enddt=${d1.date.getFullYear()}-${pad(d1.date.getMonth()+1)}-${pad(d1.date.getDate())}T${endHh}:${mm}:00Z&body=${encodeURIComponent(d1Body)}`;
+
+      let extraLink = '';
+      if (label === 'Gmail') {
+        extraLink = `<br><a href="${gcalUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Open Gmail / Google Calendar Quick-Add (Day 1)</a> · Import <strong>${fname}</strong> in Google Calendar Settings → Import &amp; export for all ${days} days.`;
+      } else if (label === 'Outlook') {
+        extraLink = `<br><a href="${outlookUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Open Outlook.com Quick-Add (Day 1)</a> · Import <strong>${fname}</strong> in Outlook Calendar → Add calendar → Upload from file for all ${days} days.`;
+      }
+
       const box = document.getElementById('calPreviewBox');
       if (box) {
-        box.innerHTML = `Generated <strong>${fname}</strong> (${days} days + Stock-Up reminder + ingredients).<br><a href="${url}" download="${fname}" style="color:var(--accent);font-weight:700;">Tap / Click here to download ${fname}</a>`;
+        box.innerHTML = `Generated <strong>${fname}</strong> (${days} days + Stock-Up reminder + supplies).<br><a href="${url}" download="${fname}" style="color:var(--accent);font-weight:700;">Download ${fname}</a>${extraLink}`;
       }
       setTimeout(() => URL.revokeObjectURL(url), 120000);
     }
@@ -11072,7 +11085,8 @@
       document.getElementById('calPreviewBox').textContent = `Ready to export ${d}-day plan + supplies.`;
     }));
     document.getElementById('closeCalExportBtn')?.addEventListener('click', () => document.getElementById('calExportModal').classList.remove('open'));
-    document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Google'));
+    document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Gmail'));
+    document.getElementById('exportOutlookCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Outlook'));
     document.getElementById('exportAppleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Apple'));
     document.getElementById('exportWindowsCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Windows'));
 
@@ -11195,10 +11209,11 @@
         <label style="font-size:0.75rem;color:var(--muted);">Start Date<input type="date" id="calStartDate" style="width:100%;padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" /></label>
         <label style="font-size:0.75rem;color:var(--muted);">Time<input type="time" id="calEventTime" value="08:00" style="width:100%;padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" /></label>
       </div>
-      <div class="cal-platform-grid">
-        <button type="button" class="cal-platform-btn" id="exportGoogleCalBtn">📅 Google (.ics)</button>
-        <button type="button" class="cal-platform-btn" id="exportAppleCalBtn">🍎 iPhone/iPad (.ics)</button>
-        <button type="button" class="cal-platform-btn" id="exportWindowsCalBtn">🪟 Windows (.ics)</button>
+      <div class="cal-platform-grid" style="grid-template-columns:repeat(2, 1fr);">
+        <button type="button" class="cal-platform-btn" id="exportGoogleCalBtn">📅 Gmail / Google Cal (.ics + Day 1)</button>
+        <button type="button" class="cal-platform-btn" id="exportOutlookCalBtn">📧 Outlook (.ics + Web Add)</button>
+        <button type="button" class="cal-platform-btn" id="exportAppleCalBtn">🍎 iPhone / iPad (.ics)</button>
+        <button type="button" class="cal-platform-btn" id="exportWindowsCalBtn">🪟 Windows Cal (.ics)</button>
       </div>
       <div class="cal-preview-box" id="calPreviewBox"></div>
     </div>
