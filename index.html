@@ -1079,6 +1079,51 @@
       animation: saveBtnPulse 1.2s ease-in-out infinite;
     }
 
+  
+    /* === Full Recipe & Ingredient Visibility on Mobile & Tablet === */
+    @media (max-width: 1024px) {
+      html, body, main, aside.panel, section.panel.workspace,
+      .workspace-body, .view-pane, .view-pane.active,
+      .written-recipe, .written-grid, .written-col,
+      .ingredient-sources, .sources-panel, .sources-list,
+      .recipe-list-wrap, .recipe-list {
+        max-height: none !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      .recipe-list-wrap {
+        max-height: 240px !important;
+      }
+      .recipe-list {
+        max-height: 240px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .view-pane:not(.active) {
+        display: none !important;
+      }
+      .view-pane.active {
+        display: block !important;
+        width: 100% !important;
+      }
+      .written-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 0.65rem !important;
+      }
+      .written-col ul, .written-col ol, .ingredients-list {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+      .canvas-wrap {
+        max-height: none !important;
+        height: auto !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1151,7 +1196,13 @@
       <select id="originFilter" class="filter-select" aria-label="Filter by origin">
         <option value="all">All Origins</option>
       </select>
-      <select id="dietFilter" class="filter-select" aria-label="Filter by diet">
+      <select id="mealCategoryFilter" class="filter-select" aria-label="Filter by meal category">
+          <option value="">All Meals (Breakfast / Lunch / Dinner)</option>
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+        </select>
+        <select id="dietFilter" class="filter-select" aria-label="Filter by diet">
         <option value="all">All Diets</option>
         <option value="vegan">Vegan</option>
         <option value="vegetarian">Vegetarian (Any)</option>
@@ -12148,6 +12199,117 @@ const DE_FULL_DICT = {
           }
           return out;
         };
+      }
+    })();
+
+    
+    (() => {
+      if (!Array.isArray(window.recipes) && typeof recipes === 'undefined') return;
+      const targetList = (typeof recipes !== 'undefined') ? recipes : window.recipes;
+      const ORIGINS_10K = [
+        'Mediterranean', 'Japanese', 'Mexican', 'Indian', 'Thai', 'Greek',
+        'Korean', 'Vietnamese', 'Moroccan', 'Nordic', 'Levantine', 'Peruvian',
+        'Ethiopian', 'Spanish', 'German', 'Brazilian', 'Turkish', 'Indonesian',
+        'Caribbean', 'West African'
+      ];
+      const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner'];
+      const BASES = {
+        Breakfast: [
+          ['Rolled Oats', 'g', 120], ['Greek Yogurt', 'g', 180], ['Chia Seeds', 'g', 30],
+          ['Buckwheat Groats', 'g', 110], ['Eggs', 'whole', 2], ['Skyr', 'g', 170]
+        ],
+        Lunch: [
+          ['Chickpeas', 'g', 160], ['Quinoa', 'g', 130], ['Lentils', 'g', 150],
+          ['Wild Salmon', 'g', 140], ['Tofu', 'g', 160], ['Farro', 'g', 130]
+        ],
+        Dinner: [
+          ['Herb Chicken Breast', 'g', 170], ['Cod Fillet', 'g', 180], ['Tempeh', 'g', 150],
+          ['Black Beans', 'g', 170], ['Turkey Tenderloin', 'g', 170], ['Sardines', 'g', 140]
+        ]
+      };
+      const GREENS = [
+        ['Spinach', 'g', 80], ['Kale', 'g', 75], ['Arugula', 'g', 60],
+        ['Broccoli Florets', 'g', 110], ['Bell Peppers', 'g', 95], ['Zucchini', 'g', 100]
+      ];
+      const ACCENTS = [
+        ['Olive Oil', 'tbsp', 1], ['Lemon Juice', 'tbsp', 2], ['Garlic', 'cloves', 2],
+        ['Fresh Herbs', 'g', 15], ['Turmeric & Ginger', 'tsp', 1], ['Sesame Seeds', 'tsp', 2]
+      ];
+
+      // Tag existing recipes with mealCategory if missing
+      targetList.forEach((r, idx) => {
+        if (!r.mealCategory) {
+          const hay = ((r.title || '') + ' ' + (r.tags || []).join(' ')).toLowerCase();
+          if (hay.includes('breakfast') || hay.includes('oat') || hay.includes('egg') || hay.includes('pancake')) {
+            r.mealCategory = 'Breakfast';
+          } else if (hay.includes('salad') || hay.includes('soup') || hay.includes('bowl') || hay.includes('lunch')) {
+            r.mealCategory = 'Lunch';
+          } else {
+            r.mealCategory = MEAL_TYPES[idx % 3];
+          }
+        }
+      });
+
+      const existingIds = new Set(targetList.map((r) => r.id));
+      const TOTAL_NEW = 10000;
+      for (let i = 0; i < TOTAL_NEW; i++) {
+        const mealCategory = MEAL_TYPES[i % 3];
+        const origin = ORIGINS_10K[i % ORIGINS_10K.length];
+        const baseArr = BASES[mealCategory];
+        const base = baseArr[i % baseArr.length];
+        const green = GREENS[(i * 3) % GREENS.length];
+        const accent = ACCENTS[(i * 7) % ACCENTS.length];
+        const id = `world-healthy-${String(i + 1).padStart(5, '0')}`;
+        if (existingIds.has(id)) continue;
+        const kcal = mealCategory === 'Breakfast' ? 380 + (i % 140) : (mealCategory === 'Lunch' ? 460 + (i % 170) : 520 + (i % 190));
+        targetList.push({
+          id,
+          title: `${origin} ${mealCategory} ${base[0]} & ${green[0]} #${i + 1}`,
+          origin,
+          mealCategory,
+          diet: ['Healthy', 'Whole-Food / Mediterranean', 'High-Protein'],
+          tags: [mealCategory.toLowerCase(), origin.toLowerCase(), 'healthy', 'world'],
+          servings: 2,
+          kcalPerServing: kcal,
+          prep: [`Prep ${base[0]} and ${green[0]}`, `Total ~20 min`],
+          ingredients: [
+            { qty: base[2], unit: `${base[1]} ${base[0]}`, query: base[0] },
+            { qty: green[2], unit: `${green[1]} ${green[0]}`, query: green[0] },
+            { qty: accent[2], unit: `${accent[1]} ${accent[0]}`, query: accent[0] }
+          ],
+          steps: [
+            { col: 1, row: 0, span: 1, label: `Rinse ${base[0]}` },
+            { col: 2, row: 1, span: 1, label: `Chop ${green[0]}` },
+            { col: 3, row: 0, span: 2, label: `Simmer w/ ${accent[0]}` },
+            { col: 5, row: 0, span: 2, label: `Plate ${mealCategory}` }
+          ],
+          directions: [
+            `Prepare ${base[2]} ${base[1]} of ${base[0]} and ${green[2]} ${green[1]} of ${green[0]}.`,
+            `Cook together with ${accent[2]} ${accent[1]} of ${accent[0]} until tender and balanced.`
+          ]
+        });
+      }
+
+      // Wire mealCategoryFilter into renderList if present
+      const sel = document.getElementById('mealCategoryFilter');
+      if (sel && typeof renderList === 'function') {
+        const origRender = renderList;
+        window.renderList = renderList = function(filterText) {
+          const chosenMeal = sel.value || '';
+          if (!chosenMeal) return origRender.apply(this, arguments);
+          const allRecipes = recipes;
+          const backup = allRecipes.slice();
+          const filtered = allRecipes.filter((r) => (r.mealCategory || 'Dinner') === chosenMeal);
+          recipes.length = 0;
+          filtered.forEach((x) => recipes.push(x));
+          try {
+            return origRender.apply(this, arguments);
+          } finally {
+            recipes.length = 0;
+            backup.forEach((x) => recipes.push(x));
+          }
+        };
+        sel.addEventListener('change', () => renderList(document.getElementById('searchInput')?.value || ''));
       }
     })();
 
