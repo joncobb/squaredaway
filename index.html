@@ -810,20 +810,20 @@
 
   
     .fav-star-btn {
-      position: fixed;
-      top: 0;
-      right: 1.25rem;
-      z-index: 320;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-left: 0.55rem;
+      vertical-align: middle;
       background: var(--surface);
       color: var(--muted);
-      border: 2px solid var(--accent);
-      border-top: none;
-      border-radius: 0 0 12px 12px;
-      padding: 0.24rem 0.75rem;
-      font-size: 0.88rem;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .fav-star-btn.active { background: var(--accent-strong); color: #ffd166; border-color: #ffd166; }
     .favorites-grid, .pantry-grid, .kitchen-results {
@@ -1182,7 +1182,7 @@
 
     <section class="panel workspace">
       <div class="toolbar">
-        <strong id="activeTitle" style="font-size:1.15rem; margin-right:auto;"></strong>
+        <strong id="activeTitle" style="font-size:1.15rem; margin-right:auto;"></strong><button type="button" class="fav-star-btn" id="favStarBtn" aria-pressed="false" title="Save to Favorites">☆</button>
         <select id="scaleSelect" class="btn" aria-label="Scale">
           <option value="0.5">0.5&times;</option>
           <option value="1" selected>1&times;</option>
@@ -10904,7 +10904,9 @@
       const isFav = getFavoritesSet().has(id);
       btn.classList.toggle('active', isFav);
       btn.setAttribute('aria-pressed', String(isFav));
-      btn.textContent = isFav ? '★ Favorite' : '☆ Favorite';
+      btn.setAttribute('aria-label', isFav ? 'Remove from Favorites' : 'Save to Favorites');
+      btn.title = isFav ? 'Saved in Favorites (click to remove)' : 'Click to save to Favorites';
+      btn.textContent = isFav ? '★' : '☆';
     }
     document.getElementById('favStarBtn')?.addEventListener('click', () => {
       if (!activeId) return;
@@ -11211,6 +11213,5 @@
 
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
   </script>
-  <button type="button" class="fav-star-btn" id="favStarBtn" aria-pressed="false" title="Toggle favorite">☆ Favorite</button>
 </body>
 </html>
