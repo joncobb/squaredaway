@@ -1124,6 +1124,56 @@
       }
     }
 
+  
+    /* === Definitive Mobile & Tablet Zero-Headroom Flush Fix === */
+    @media (max-width: 1024px) {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background-attachment: scroll !important;
+        background-position: top center !important;
+        min-height: 0 !important;
+        height: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+      }
+      body::before, body::after,
+      html::before, html::after {
+        display: none !important;
+        content: none !important;
+      }
+      header {
+        position: relative !important;
+        top: 0 !important;
+        margin: 0 !important;
+        padding: 0.25rem 0.5rem !important;
+        min-height: 0 !important;
+      }
+      .training-tab-bar,
+      .training-drawer {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .mobile-backdrop {
+        display: none !important;
+      }
+      main {
+        margin: 0 !important;
+        padding: 0.3rem !important;
+        min-height: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        gap: 0.3rem !important;
+      }
+      aside.panel,
+      section.panel.workspace {
+        margin: 0 !important;
+        min-height: 0 !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1273,7 +1323,7 @@
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
         <button type="button" class="view-tab-btn" data-pane="paneBaseIngredients">Base Ingredients</button>
         <button type="button" class="view-tab-btn" data-pane="panePantry">My Fridge/Shelf</button>
-        <button type="button" class="view-tab-btn" data-pane="panePlanner">Meal Planner</button>
+        <button type="button" class="view-tab-btn" data-pane="panePlanner">MyDiet</button>
       </div>
 
       <div class="view-pane active" id="paneDiagram">
@@ -12309,6 +12359,24 @@ const DE_FULL_DICT = {
         };
         sel.addEventListener('change', () => renderList(document.getElementById('searchInput')?.value || ''));
       }
+    })();
+
+    
+    (() => {
+      function flushMobileHeadroom() {
+        if (window.innerWidth > 1024) return;
+        [document.documentElement, document.body, document.querySelector('header'), document.querySelector('main')].forEach((el) => {
+          if (!el) return;
+          el.style.marginTop = '0px';
+          el.style.paddingTop = el.tagName === 'HEADER' ? '4px' : '0px';
+          el.style.top = '0px';
+        });
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener('load', flushMobileHeadroom);
+      window.addEventListener('resize', flushMobileHeadroom, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(flushMobileHeadroom, 100), { passive: true });
+      setTimeout(flushMobileHeadroom, 120);
     })();
 
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en'; if (savedLang === 'de') applyFullPageLanguage('de'); });
