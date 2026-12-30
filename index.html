@@ -993,6 +993,92 @@
     .mm-match-list { display: flex; flex-direction: column; gap: 0.4rem; max-height: 360px; overflow-y: auto; }
     .mm-match-item { border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; background: var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 
+  
+    /* === Touch-Friendly Controls & Full-Frame Mobile/Tablet Fit === */
+    @media (max-width: 1024px) {
+      html, body {
+        height: auto !important;
+        min-height: 100dvh !important;
+        max-height: none !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      button, .btn, .view-tab-btn, .cal-platform-btn, select, input[type="date"], input[type="time"], input[type="number"] {
+        min-height: 44px;
+        touch-action: manipulation;
+      }
+      .recipe-list button {
+        min-height: 44px;
+        padding: 0.55rem 0.65rem;
+      }
+      main {
+        height: auto !important;
+        max-height: none !important;
+        min-height: calc(100dvh - 54px);
+      }
+      aside.panel {
+        max-height: 36dvh !important;
+      }
+      .cal-export-card {
+        width: min(96vw, 560px);
+        max-height: 92dvh;
+      }
+    }
+
+  
+    /* === Full-Height Recipe Unfolding on Mobile & Tablet === */
+    @media (max-width: 1024px) {
+      section.panel.workspace,
+      .workspace-top,
+      .view-pane,
+      .view-pane.active,
+      .canvas-wrap,
+      .written-recipe,
+      .sources-panel,
+      .ingredient-sources {
+        max-height: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        flex: 0 0 auto !important;
+      }
+      .canvas-wrap {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.4rem !important;
+      }
+      canvas#recipeCanvas {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+      .written-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+  
+    @keyframes saveBtnPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.85);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+        transform: scale(1.04);
+      }
+    }
+    #saveOfflineAppBtn.save-reminder-pulse {
+      outline: 2px solid #ffc107 !important;
+      background: #ffc107 !important;
+      color: #111 !important;
+      font-weight: 700 !important;
+      animation: saveBtnPulse 1.2s ease-in-out infinite;
+    }
+
   </style>
 </head>
 <body>
@@ -9920,8 +10006,8 @@
       if (b) b.textContent = msg;
     }
     function currentTheme() { return THEMES[document.documentElement.getAttribute('data-theme') || 'dark-green'] || THEMES['dark-green']; }
-    function formatQty(v) { return Number.isInteger(v) ? String(v) : Number(v.toFixed(2)).toString(); }
-    function getEffectiveScale() { return goalScale !== null ? goalScale : parseFloat(document.getElementById('scaleSelect').value || '1'); }
+    function formatQty(v) { const n = Number(v); if (!Number.isFinite(n)) return '0'; return Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString(); }
+    function getEffectiveScale() { const s = goalScale !== null ? Number(goalScale) : parseFloat(document.getElementById('scaleSelect')?.value || '1'); return Number.isFinite(s) && s > 0 ? s : 1; }
 
     function inferOrigin(r) {
       if (r.origin && r.origin.trim()) return r.origin.trim();
@@ -10953,14 +11039,199 @@
       document.getElementById('kitchenStats').textContent = 'Cleared.';
     });
 
+    // Remember chosen save folder for further edits during this session
+    let _savedEditDirHandle = null;
+
+    function detectComputerName() {
+      try {
+        const custom = (localStorage.getItem('squared_away_computer_name') || '').trim();
+        if (custom) return custom;
+      } catch {}
+      const host = (window.location && window.location.hostname) ? window.location.hostname.trim() : '';
+      if (host && host !== 'localhost' && !/^[\d.]+$/.test(host) && !host.endsWith('.github.io')) {
+        return host;
+      }
+      const uaPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'device';
+      return String(uaPlatform).replace(/[^a-zA-Z0-9._-]+/g, '-') || 'local-computer';
+    }
+
+    function formatSaveStamp(dt) {
+      const d = dt instanceof Date ? dt : new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
+    }
+
+    function buildFullSessionSnapshot() {
+      const storageDump = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k) storageDump[k] = localStorage.getItem(k);
+        }
+      } catch {}
+      const now = new Date();
+      const computerName = detectComputerName();
+      const saveStamp = formatSaveStamp(now);
+      return {
+        app: 'squared-away',
+        computerName,
+        savedAt: now.toISOString(),
+        savedAtLocal: now.toLocaleString(),
+        saveStamp,
+        activeRecipeId: typeof activeId !== 'undefined' ? activeId : null,
+        lang: document.documentElement.lang || 'en',
+        theme: document.documentElement.getAttribute('data-theme') || 'dark-forest',
+        localStorage: storageDump,
+        recipes: Array.isArray(recipes) ? recipes : []
+      };
+    }
+
+    function buildStandaloneSessionHtml(snap) {
+      const safeHost = String(snap.computerName || 'local-computer').replace(/-->/g, '');
+      const metaComment = `<!-- SquaredAway Session | Computer: ${safeHost} | Saved: ${snap.savedAtLocal || snap.savedAt} -->\n`;
+      const restoreScript =
+        `<script>window.__SQUARED_AWAY_SNAPSHOT__=${JSON.stringify(snap).replace(/<\/script/gi, '<\\/script')};` +
+        `(function(){try{var s=window.__SQUARED_AWAY_SNAPSHOT__&&window.__SQUARED_AWAY_SNAPSHOT__.localStorage;if(s){Object.keys(s).forEach(function(k){localStorage.setItem(k,s[k]);});}}catch(e){}})();<\/script>`;
+      return '<!DOCTYPE html>\n' + metaComment + document.documentElement.outerHTML.replace('</head>', restoreScript + '</head>');
+    }
+
+    function buildSessionFileNames(snap) {
+      const slugHost = String(snap.computerName || 'local-computer').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'local-computer';
+      const stamp = snap.saveStamp || formatSaveStamp(new Date());
+      return {
+        htmlName: `SquaredAway-${slugHost}-${stamp}.html`,
+        jsonName: `squared-away-session-${slugHost}-${stamp}.json`
+      };
+    }
+
+    async function writeSessionToDir(dirHandle, htmlOut, snap) {
+      const { htmlName, jsonName } = buildSessionFileNames(snap);
+      const appFile = await dirHandle.getFileHandle(htmlName, { create: true });
+      const appWritable = await appFile.createWritable();
+      await appWritable.write(new Blob([htmlOut], { type: 'text/html;charset=utf-8' }));
+      await appWritable.close();
+
+      const jsonFile = await dirHandle.getFileHandle(jsonName, { create: true });
+      const jsonWritable = await jsonFile.createWritable();
+      await jsonWritable.write(new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json;charset=utf-8' }));
+      await jsonWritable.close();
+      return { htmlName, jsonName };
+    }
+
+    // Auto-save full session every 5 minutes (300,000 ms)
+    const AUTO_SAVE_INTERVAL_MS = 5 * 60 * 1000;
+    let _autoSaveTimer = null;
+
+    async function runAutoSave() {
+      try {
+        const snap = buildFullSessionSnapshot();
+        const htmlOut = buildStandaloneSessionHtml(snap);
+        if (_savedEditDirHandle) {
+          const savedNames = await writeSessionToDir(_savedEditDirHandle, htmlOut, snap);
+          document.getElementById('saveOfflineAppBtn')?.classList.remove('save-reminder-pulse');
+          if (typeof setStatus === 'function') {
+            setStatus(`Auto-saved session to "${_savedEditDirHandle.name}" (${savedNames.htmlName}).`);
+          }
+        } else {
+          try {
+            localStorage.setItem('squared_away_autosave_meta', JSON.stringify({
+              computerName: snap.computerName,
+              savedAt: snap.savedAt,
+              savedAtLocal: snap.savedAtLocal,
+              recipeCount: snap.recipes.length
+            }));
+          } catch {}
+          const saveBtn = document.getElementById('saveOfflineAppBtn');
+          if (saveBtn) {
+            saveBtn.classList.add('save-reminder-pulse');
+            saveBtn.setAttribute('title', 'No save folder chosen yet — click to choose a folder for your session backups.');
+          }
+          if (typeof setStatus === 'function') {
+            setStatus('5 minutes passed with no save folder chosen — click the highlighted Save Standalone App button.');
+          }
+        }
+      } catch (err) {
+        if (typeof setStatus === 'function') {
+          setStatus('Auto-save skipped — click Save Standalone App to reselect folder.');
+        }
+      }
+    }
+
+    function startAutoSaveTimer() {
+      if (_autoSaveTimer) clearInterval(_autoSaveTimer);
+      _autoSaveTimer = setInterval(runAutoSave, AUTO_SAVE_INTERVAL_MS);
+    }
+    startAutoSaveTimer();
+
+
     document.getElementById('saveOfflineAppBtn')?.addEventListener('click', async () => {
-      const snap = { app: 'squared-away', savedAt: new Date().toISOString(), recipes };
-      const htmlOut = '<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace('</head>', `<script>window.__SQUARED_AWAY_SNAPSHOT__=${JSON.stringify(snap).replace(/<\/script/gi,'<\\/script')};<\/script></head>`);
+      const snap = buildFullSessionSnapshot();
+      const htmlOut = buildStandaloneSessionHtml(snap);
+
+      // If user already chose a folder for further edits, save straight there
+      if (_savedEditDirHandle) {
+        try {
+          const savedNames = await writeSessionToDir(_savedEditDirHandle, htmlOut, snap);
+          if (typeof setStatus === 'function') {
+            setStatus(`Saved full session to "${_savedEditDirHandle.name}" (${savedNames.htmlName} + ${savedNames.jsonName}).`);
+          }
+          return;
+        } catch {
+          _savedEditDirHandle = null;
+        }
+      }
+
+      // Ask user to pick a folder (File System Access API on Chromium/Edge/desktop)
+      if (typeof window.showDirectoryPicker === 'function') {
+        try {
+          const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          const savedNames = await writeSessionToDir(dirHandle, htmlOut, snap);
+          const keepSavingHere = window.confirm(
+            `Session packaged and saved to "${dirHandle.name}".\n\nIs this where you want to save further edits from this point?`
+          );
+          if (keepSavingHere) {
+            _savedEditDirHandle = dirHandle;
+            if (typeof setStatus === 'function') {
+              setStatus(`Saved full session to "${dirHandle.name}" — further edits will save here.`);
+            }
+          } else {
+            _savedEditDirHandle = null;
+            if (typeof setStatus === 'function') {
+              setStatus(`Saved full session to "${dirHandle.name}".`);
+            }
+          }
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // Fallback for browsers without directory picker support (download standalone app + session JSON)
+      const names = buildSessionFileNames(snap);
       const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'SquaredAway.html'; a.click();
+      a.href = URL.createObjectURL(blob);
+      a.download = names.htmlName;
+      a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      setStatus('Saved SquaredAway.html offline app.');
+
+      const jBlob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json;charset=utf-8' });
+      const ja = document.createElement('a');
+      ja.href = URL.createObjectURL(jBlob);
+      ja.download = names.jsonName;
+      ja.click();
+      setTimeout(() => URL.revokeObjectURL(ja.href), 1500);
+
+      const wantsDefault = window.confirm(
+        'Session packaged as SquaredAway.html and squared-away-session.json.\n\nIs this where you want to save further edits from this point?'
+      );
+      if (typeof setStatus === 'function') {
+        setStatus(
+          wantsDefault
+            ? 'Saved full session. Your browser will reuse this download location for further edits.'
+            : 'Saved full session (SquaredAway.html + squared-away-session.json).'
+        );
+      }
     });
 
     // Hook switchPane & selectRecipe cleanly
@@ -11420,8 +11691,10 @@ const DE_FULL_DICT = {
       lines.push('END:VCALENDAR');
 
       const fname = `SquaredAway-${days}d-${label}.ics`;
-      const blob = new Blob([foldIcs(lines)], { type: 'text/calendar;charset=utf-8' });
+      const icsPayload = foldIcs(lines);
+      const blob = new Blob([icsPayload], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
+      const dataUrl = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsPayload);
       const a = document.createElement('a');
       a.href = url;
       a.download = fname;
@@ -11660,15 +11933,19 @@ const DE_FULL_DICT = {
       const acct = getVerifiedCalendarAccount();
       const statusEl = document.getElementById('calAccountStatus');
       const box = document.getElementById('calPreviewBox');
+      const spanDays = (typeof getAdjustableSpanDays === 'function') ? getAdjustableSpanDays() : (days || 15);
       if (!acct) {
-        if (statusEl) statusEl.textContent = 'Please select a Google, Apple, Samsung, or Windows account and enter a valid email first.';
-        if (box) box.textContent = 'Direct calendar download locked: Google, Apple, Samsung, or Windows account required.';
-        document.getElementById('calAccountProvider')?.focus();
-        return;
+        if (statusEl) statusEl.textContent = 'Tip: add a Google, Apple, Samsung, or Windows account above to tag your export (downloading .ics now).';
+      } else {
+        try { localStorage.setItem(CAL_AUTH_KEY, JSON.stringify(acct)); } catch {}
+        if (statusEl) statusEl.textContent = `Verified ${acct.provider} account (${acct.email}) — downloading calendar.`;
       }
-      try { localStorage.setItem(CAL_AUTH_KEY, JSON.stringify(acct)); } catch {}
-      if (statusEl) statusEl.textContent = `Verified ${acct.provider} account (${acct.email}) — downloading calendar.`;
-      exportIcsV51(days, `${acct.provider}-${label}`);
+      const tag = acct ? `${acct.provider}-${label}` : label;
+      if (typeof exportIcsV51 === 'function') {
+        exportIcsV51(spanDays, tag);
+      } else if (box) {
+        box.textContent = 'Calendar exporter unavailable on this page.';
+      }
     }
 
     (() => {
@@ -11703,6 +11980,15 @@ const DE_FULL_DICT = {
       return { vegName: veg.name, grams: dishVegGrams, kcal: vegKcal };
     }
 
+    
+    function localDateKey(d) {
+      const dt = d instanceof Date ? d : new Date();
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const day = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function loadMyDietLog() {
       try { return JSON.parse(localStorage.getItem(MYDIET_KEY) || '[]'); } catch { return []; }
     }
@@ -11712,7 +11998,7 @@ const DE_FULL_DICT = {
 
     function refreshCaloriesTodayUI() {
       const needs = typeof computeNeedsV51 === 'function' ? computeNeedsV51() : { target: 2000 };
-      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayKey = localDateKey(new Date());
       const log = loadMyDietLog().filter((e) => e.date === todayKey);
       const logged = log.reduce((sum, e) => sum + (Number(e.kcal) || 0), 0);
       const rem = needs.target - logged;
@@ -11737,7 +12023,7 @@ const DE_FULL_DICT = {
       const plan = typeof buildPlanV51 === 'function' ? buildPlanV51(days) : [];
       const rows = ['Day,Date,Slot,Recipe,Meal_Kcal,Healthy_Veg,Veg_Grams,Veg_Kcal,Ingredients_On_Hand'];
       plan.forEach((d) => {
-        const dateStr = d.date.toISOString().slice(0, 10);
+        const dateStr = localDateKey(d.date);
         const sup = (d.slots || []).flatMap((s) => (s.recipe?.ingredients || []).map((i) => i.query || i.unit || '')).filter(Boolean).slice(0, 12).join('; ');
         (d.slots || []).forEach((s) => {
           const veg = calculateHealthyVegForDish(s.recipe, s.kcal);
@@ -11804,7 +12090,7 @@ const DE_FULL_DICT = {
       const veg = calculateHealthyVegForDish(rec, rec.kcalPerServing || 500);
       const totalKcal = (Number(rec.kcalPerServing) || 500) + veg.kcal;
       const log = loadMyDietLog();
-      log.push({ date: new Date().toISOString().slice(0, 10), slot, title: rec.title, kcal: totalKcal, vegGrams: veg.grams });
+      log.push({ date: localDateKey(new Date()), slot, title: rec.title, kcal: totalKcal, vegGrams: veg.grams });
       saveMyDietLog(log);
       refreshCaloriesTodayUI();
       if (typeof setStatus === 'function') setStatus(`Added "${rec.title}" (+${veg.grams}g ${veg.vegName}) to MyDiet as ${slot}.`);
@@ -11833,6 +12119,37 @@ const DE_FULL_DICT = {
       renderMealMakerTab();
     });
     refreshCaloriesTodayUI();
+
+    
+    document.addEventListener('click', (e) => {
+      const closeBtn = e.target.closest('#closeCalExportBtn');
+      if (closeBtn) {
+        e.preventDefault();
+        const modal = document.getElementById('calExportModal');
+        if (modal) modal.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('calExportModal');
+        if (modal && modal.classList.contains('open')) modal.classList.remove('open');
+      }
+    });
+
+    
+    (() => {
+      const origSelect = typeof selectRecipe === 'function' ? selectRecipe : null;
+      if (origSelect) {
+        window.selectRecipe = selectRecipe = function(id) {
+          const out = origSelect.apply(this, arguments);
+          if (window.innerWidth <= 1024) {
+            const ws = document.querySelector('section.panel.workspace');
+            if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return out;
+        };
+      }
+    })();
 
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en'; if (savedLang === 'de') applyFullPageLanguage('de'); });
   </script>
