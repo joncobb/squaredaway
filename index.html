@@ -1237,6 +1237,59 @@
       opacity: 0.68;
     }
 
+  
+    /* === v32: Favorites Star on Upper Edge, Favorites Tab, MyFridge Off by Default === */
+    .fav-star-btn {
+      position: fixed;
+      top: 0;
+      right: 1.25rem;
+      z-index: 320;
+      background: var(--surface);
+      color: var(--muted);
+      border: 2px solid var(--accent);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 0.24rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .fav-star-btn:hover { color: var(--ink); }
+    .fav-star-btn.active {
+      background: var(--accent-strong);
+      color: #ffd166;
+      border-color: #ffd166;
+    }
+    .favorites-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.55rem;
+      padding-right: 0.25rem;
+    }
+    .fav-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.6rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .fav-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      justify-content: space-between;
+    }
+    .fav-card-top strong { font-size: 0.9rem; color: var(--ink); }
+
   </style>
 </head>
 <body>
@@ -1274,6 +1327,7 @@
       Training: How the Block Chart Works
     </button>
   </div>
+  <button type="button" class="fav-star-btn" id="favStarBtn" aria-pressed="false" title="Toggle favorite for the active dish">☆ Favorite</button>
   <div class="training-drawer" id="trainingDrawer" role="region" aria-label="Block chart training guide">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
       <strong style="color:var(--accent);font-size:1rem;">Fibonacci Block Chart Guide</strong>
@@ -1368,21 +1422,29 @@
       </div>
 
       <div class="view-tabs" role="tablist" aria-label="Recipe view">
-        <button type="button" class="view-tab-btn active" data-pane="paneKitchen">My Fridge/Shelf</button>
-        <button type="button" class="view-tab-btn" data-pane="paneDiagram">Block Chart</button>
+        <button type="button" class="view-tab-btn active" data-pane="paneDiagram">Block Chart</button>
+        <button type="button" class="view-tab-btn" data-pane="paneFavorites">Favorites</button>
         <button type="button" class="view-tab-btn" data-pane="paneWritten">Recipe Steps</button>
         <button type="button" class="view-tab-btn" data-pane="paneSources">Local Sources</button>
         <button type="button" class="view-tab-btn" data-pane="panePantry">Base Ingredients</button>
+        <button type="button" class="view-tab-btn" data-pane="paneKitchen">My Fridge/Shelf</button>
         <button type="button" class="view-tab-btn" data-pane="paneEditor">Edit Card</button>
         <span class="view-status-inline" id="statusToastInline">Ready.</span>
       </div>
 
-      <div class="view-pane" id="paneDiagram">
+      <div class="view-pane active" id="paneDiagram">
         <div class="canvas-wrap" id="canvasWrap" title="Click to zoom diagram">
         <canvas id="recipeCanvas"></canvas>
         <span class="zoom-hint">click to zoom</span>
       </div>
 
+      </div>
+      <div class="view-pane" id="paneFavorites">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;flex-shrink:0;">
+          <strong style="color:var(--accent);font-size:0.95rem;">Favorite Dishes</strong>
+          <span id="favoritesCountLabel" style="font-size:0.78rem;color:var(--muted);">0 saved</span>
+        </div>
+        <div class="favorites-list" id="favoritesList"></div>
       </div>
       <div class="view-pane" id="paneWritten">
         <div id="writtenRecipe" class="written-recipe"></div>
@@ -1418,7 +1480,7 @@
           <div class="pantry-list" id="pantryList"></div>
         </div>
       </div>
-      <div class="view-pane active" id="paneKitchen">
+      <div class="view-pane" id="paneKitchen">
         <form class="kitchen-panel" id="kitchenForm">
           <div class="kitchen-grid">
             <div class="kitchen-box">
@@ -10622,7 +10684,8 @@
       const originF = document.getElementById('originFilter').value || 'all';
       const dietF = (document.getElementById('dietFilter').value || 'all').toLowerCase();
 
-      const fridgeTerms = typeof getKitchenTerms === 'function' ? getKitchenTerms() : [];
+      const fridgeActive = !!window.__MYFRIDGE_ACTIVE__;
+      const fridgeTerms = (fridgeActive && typeof getKitchenTerms === 'function') ? getKitchenTerms() : [];
       const narrowActive = !!document.getElementById('sidebarNarrowBtn')?.classList.contains('active');
       const threshVal = parseFloat(document.getElementById('sidebarMatchThreshold')?.value || '0');
 
@@ -10947,6 +11010,8 @@
       drawRecipeCard(found);
       renderWrittenRecipe(found);
       renderIngredientSources(found);
+      syncFavStarButton(found.id);
+      try { localStorage.setItem(LAST_RECIPE_KEY, found.id); } catch {}
     }
 
     function showEmptyState() {
@@ -10999,7 +11064,13 @@
       }
       populateOriginControls();
       drawSpiral();
-      if (recipes.length) selectRecipe(recipes[0].id);
+      if (recipes.length) {
+        let lastId = null;
+        try { lastId = localStorage.getItem(LAST_RECIPE_KEY); } catch {}
+        const target = (lastId && recipes.some((r) => r.id === lastId)) ? lastId : recipes[0].id;
+        selectRecipe(target);
+      }
+      renderFavoritesPane();
       else showEmptyState();
       setStatus(`Loaded ${recipes.length} recipes.`);
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -11313,9 +11384,89 @@
     });
 
     
+    
+    const FAV_KEY = 'squared_away_favorites';
+    const LAST_RECIPE_KEY = 'squared_away_last_recipe_id';
+
+    function getFavoritesSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveFavoritesSet(set) {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(set))); } catch {}
+    }
+
+    function syncFavStarButton(recipeId) {
+      const btn = document.getElementById('favStarBtn');
+      if (!btn) return;
+      const isFav = getFavoritesSet().has(recipeId);
+      btn.classList.toggle('active', isFav);
+      btn.setAttribute('aria-pressed', String(isFav));
+      btn.textContent = isFav ? '★ Favorite' : '☆ Favorite';
+    }
+
+    function renderFavoritesPane() {
+      const listEl = document.getElementById('favoritesList');
+      const countEl = document.getElementById('favoritesCountLabel');
+      if (!listEl || !countEl) return;
+      const favSet = getFavoritesSet();
+      const favRecipes = recipes.filter((r) => favSet.has(r.id));
+      countEl.textContent = `${favRecipes.length} saved`;
+      listEl.innerHTML = '';
+
+      if (!favRecipes.length) {
+        listEl.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">No favorites yet. Click the ☆ Favorite star on the upper edge of any dish to save it here.</div>';
+        return;
+      }
+
+      favRecipes.forEach((r) => {
+        const card = document.createElement('div');
+        card.className = 'fav-card';
+        card.innerHTML = `
+          <div class="fav-card-top">
+            <strong style="display:flex;align-items:center;gap:0.35rem;">${getDishShapeSvg(r)}<span>${r.title}</span></strong>
+            <button type="button" class="btn remove-fav-btn" style="padding:0.18rem 0.45rem;font-size:0.74rem;" title="Remove favorite">★</button>
+          </div>
+          <div class="match-meta">${inferOrigin(r)} · ~${r.kcalPerServing || 350} kcal/srv</div>
+          <div style="margin-top:0.2rem;display:flex;gap:0.35rem;">
+            <button type="button" class="btn primary open-fav-btn" style="padding:0.22rem 0.55rem;font-size:0.74rem;">Open Block Chart</button>
+          </div>
+        `;
+        card.querySelector('.open-fav-btn').onclick = () => {
+          selectRecipe(r.id);
+          switchPane('paneDiagram');
+        };
+        card.querySelector('.remove-fav-btn').onclick = () => {
+          const s = getFavoritesSet();
+          s.delete(r.id);
+          saveFavoritesSet(s);
+          syncFavStarButton(activeId);
+          renderFavoritesPane();
+        };
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('favStarBtn').addEventListener('click', () => {
+      if (!activeId) return;
+      const s = getFavoritesSet();
+      if (s.has(activeId)) s.delete(activeId);
+      else s.add(activeId);
+      saveFavoritesSet(s);
+      syncFavStarButton(activeId);
+      renderFavoritesPane();
+      setStatus(s.has(activeId) ? 'Added to Favorites.' : 'Removed from Favorites.');
+    });
+
     function switchPane(paneId) {
       document.querySelectorAll('.view-pane').forEach((p) => p.classList.toggle('active', p.id === paneId));
       document.querySelectorAll('.view-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.pane === paneId));
+      if (paneId === 'paneFavorites') renderFavoritesPane();
       if (paneId === 'panePantry') renderPantry();
       if (paneId === 'paneKitchen') renderKitchenMatches();
       if (paneId === 'paneEditor') {
@@ -11372,7 +11523,7 @@
         renderKitchenMatches();
       });
     });
-    document.getElementById('kitchenForm').addEventListener('submit', (e) => { e.preventDefault();
+    document.getElementById('kitchenForm').addEventListener('submit', (e) => { e.preventDefault(); window.__MYFRIDGE_ACTIVE__ = true;
       saveKitchenState();
       renderKitchenMatches();
     });
@@ -11554,6 +11705,7 @@
       });
     }
 
+    window.__MYFRIDGE_ACTIVE__ = false;
     init();
   </script>
 
