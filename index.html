@@ -871,6 +871,24 @@
     .cal-platform-btn { padding:0.55rem; border-radius:8px; border:1px solid var(--border); background:var(--surface-alt); color:var(--ink); font-size:0.8rem; font-weight:600; cursor:pointer; }
     .cal-preview-box { background:var(--surface-alt); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.65rem; font-size:0.74rem; color:var(--muted); max-height:160px; overflow-y:auto; white-space:pre-wrap; }
 
+  
+    .nearest-store-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.55rem;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+    .nearest-store-bar strong { color: var(--accent); }
+    .nearest-store-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+
   </style>
 </head>
 <body>
@@ -1025,7 +1043,25 @@
 
       <div class="view-pane" id="paneSources">
         <div class="sources-panel">
-        <div class="sources-head">
+              <div class="nearest-store-bar" id="nearestStoreBar">
+        <div>
+          <strong>One-Stop Nearest Grocery:</strong>
+          <span id="nearestStoreStatus">Set your location or tap GPS to find the nearest store for all base ingredients.</span>
+        </div>
+        <div class="nearest-store-actions">
+          <select id="oneStopStoreBrand" class="btn" aria-label="Preferred grocery chain">
+            <option value="grocery store">Nearest Grocery (Any)</option>
+            <option value="Walmart">Walmart</option>
+            <option value="Kroger">Kroger</option>
+            <option value="Publix">Publix</option>
+            <option value="Target">Target</option>
+            <option value="Aldi">Aldi</option>
+          </select>
+          <button type="button" class="btn primary" id="findNearestStoreBtn">Find Nearest Store</button>
+          <button type="button" class="btn" id="copyOneStopListBtn">Copy One-Stop List</button>
+        </div>
+      </div>
+      <div class="sources-head">
           <h2>Best Local Ingredient Sources</h2>
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
             <button class="btn" id="useGpsBtn" type="button">Use GPS</button>
@@ -11039,6 +11075,111 @@
     document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Google'));
     document.getElementById('exportAppleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Apple'));
     document.getElementById('exportWindowsCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Windows'));
+
+    
+    const STORE_PREF_KEY = 'squared_away_pref_store';
+
+    function getViewerLocationText() {
+      const locInput = document.getElementById('locationInput')?.value.trim();
+      if (locInput) return locInput;
+      try { return (localStorage.getItem('squared_away_loc') || '').trim(); } catch { return ''; }
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getAllBaseIngredientNames() {
+      const set = new Set();
+      (recipes || []).forEach((r) => {
+        (r.ingredients || []).forEach((ing) => {
+          const name = String(ing.query || ing.unit || '').replace(/\([^)]*\)/g, '').trim();
+          if (name) set.add(name);
+        });
+      });
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function openMapsForNearestStore(label, locText) {
+      const brand = document.getElementById('oneStopStoreBrand')?.value || 'grocery store';
+      const query = locText ? `${brand} near ${locText}` : brand;
+      const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+      window.open(url, '_blank', 'noopener');
+      if (typeof setStatus === 'function') setStatus(`Opened Google Maps for ${label || query}.`);
+    }
+
+    async function findNearestOneStopStore() {
+      const statusEl = document.getElementById('nearestStoreStatus');
+      const brand = document.getElementById('oneStopStoreBrand')?.value || 'grocery store';
+      try { localStorage.setItem(STORE_PREF_KEY, brand); } catch {}
+      const locText = getViewerLocationText();
+      if (statusEl) statusEl.textContent = 'Checking your location for the nearest one-stop grocery store...';
+
+      const fallbackMaps = () => {
+        const label = locText ? `${brand} near ${locText}` : brand;
+        if (statusEl) statusEl.textContent = `Using ${label} for all base ingredients.`;
+        openMapsForNearestStore(label, locText);
+      };
+
+      if (!navigator.geolocation) return fallbackMaps();
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        try {
+          const q = `[out:json][timeout:8];(node["shop"~"supermarket|grocery"](around:12000,${lat},${lon});way["shop"~"supermarket|grocery"](around:12000,${lat},${lon}););out center 25;`;
+          const res = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: q });
+          if (!res.ok) throw new Error('Overpass HTTP ' + res.status);
+          const data = await res.json();
+          const brandLc = brand.toLowerCase();
+          const candidates = (data.elements || []).map((el) => {
+            const cLat = el.lat ?? el.center?.lat;
+            const cLon = el.lon ?? el.center?.lon;
+            const name = el.tags?.name || brand;
+            const distKm = (typeof cLat === 'number' && typeof cLon === 'number') ? haversineKm(lat, lon, cLat, cLon) : 999;
+            const brandMatch = brand !== 'grocery store' && name.toLowerCase().includes(brandLc);
+            return { name, distKm, brandMatch, lat: cLat, lon: cLon };
+          }).filter((x) => x.distKm < 999);
+
+          if (!candidates.length) return fallbackMaps();
+          candidates.sort((a, b) => (b.brandMatch - a.brandMatch) || (a.distKm - b.distKm));
+          const best = candidates[0];
+          const miles = (best.distKm * 0.621371).toFixed(1);
+          const label = `${best.name} (${miles} mi away)`;
+          if (statusEl) statusEl.textContent = `Nearest one-stop store: ${label} — source all base ingredients here.`;
+          const url = (typeof best.lat === 'number' && typeof best.lon === 'number')
+            ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(best.name + ' ' + best.lat + ',' + best.lon)}`
+            : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(best.name)}`;
+          window.open(url, '_blank', 'noopener');
+        } catch {
+          fallbackMaps();
+        }
+      }, fallbackMaps, { timeout: 6000, maximumAge: 300000 });
+    }
+
+    (() => {
+      const sel = document.getElementById('oneStopStoreBrand');
+      if (sel) {
+        try {
+          const saved = localStorage.getItem(STORE_PREF_KEY);
+          if (saved) sel.value = saved;
+        } catch {}
+      }
+      document.getElementById('findNearestStoreBtn')?.addEventListener('click', findNearestOneStopStore);
+      document.getElementById('copyOneStopListBtn')?.addEventListener('click', async () => {
+        const storeLabel = document.getElementById('nearestStoreStatus')?.textContent || 'Nearest Grocery Store';
+        const items = getAllBaseIngredientNames();
+        const text = `${storeLabel}\nBase Ingredients (${items.length}):\n` + items.map((x) => `- ${x}`).join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          if (typeof setStatus === 'function') setStatus(`Copied ${items.length} base ingredients for one-stop shopping.`);
+        } catch {}
+      });
+    })();
 
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); });
   </script>

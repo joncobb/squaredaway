@@ -7,3 +7,5 @@ Restored from the clean `v39` (`v22` UI + **1,000 world dishes**) baseline in `v
 - Top-bar **EN / DE** toggle with German block-chart rendering
 
 - `v52`: Fixed calendar start-date bug, multi-line RFC 5545 folding, DTEND + Day 0 stock-up event, and direct download link.
+
+- `v53`: Added nearest one-stop grocery store locator (GPS + Overpass/Maps fallback) and consolidated base-ingredients shopping list copy inside Local Sources.
