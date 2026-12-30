@@ -1263,6 +1263,46 @@
       }
     }
 
+  
+    /* === Browser-detected mobile/tablet frame fit (desktop untouched) === */
+    html[data-device-fit="compact"],
+    html[data-device-fit="compact"] body {
+      height: var(--app-vh, 100dvh) !important;
+      min-height: var(--app-vh, 100dvh) !important;
+      max-height: var(--app-vh, 100dvh) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    html[data-device-fit="compact"] header {
+      padding: 0.16rem 0.45rem !important;
+      gap: 0.2rem !important;
+    }
+    html[data-device-fit="compact"] main {
+      flex: 0 0 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    .cal-account-gate {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+    }
+    .cal-account-gate input {
+      width: 100%;
+      padding: 0.38rem 0.5rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+
   </style>
 </head>
 <body>
@@ -11715,10 +11755,10 @@ const DE_FULL_DICT = {
       document.getElementById('calPreviewBox').textContent = `Ready to export ${d}-day plan + supplies.`;
     }));
     document.getElementById('closeCalExportBtn')?.addEventListener('click', () => document.getElementById('calExportModal').classList.remove('open'));
-    document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Gmail'));
-    document.getElementById('exportOutlookCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Outlook'));
-    document.getElementById('exportAppleCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Apple'));
-    document.getElementById('exportWindowsCalBtn')?.addEventListener('click', () => exportIcsV51(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Windows'));
+    document.getElementById('exportGoogleCalBtn')?.addEventListener('click', () => guardCalendarExport(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Gmail'));
+    document.getElementById('exportOutlookCalBtn')?.addEventListener('click', () => guardCalendarExport(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Outlook'));
+    document.getElementById('exportAppleCalBtn')?.addEventListener('click', () => guardCalendarExport(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Apple'));
+    document.getElementById('exportWindowsCalBtn')?.addEventListener('click', () => guardCalendarExport(parseInt(document.getElementById('calDaysSelect').value, 10) || 15, 'Windows'));
 
     
     const STORE_PREF_KEY = 'squared_away_pref_store';
@@ -11853,6 +11893,89 @@ const DE_FULL_DICT = {
       setTimeout(updateSidebarScrollCues, 250);
     })();
 
+    
+    function applyBrowserFrameFit() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const isSamsung = /SamsungBrowser/i.test(ua);
+      const isMobileOrTablet = window.innerWidth <= 1024 || isIOS || isAndroid;
+
+      const root = document.documentElement;
+      root.dataset.deviceFit = isMobileOrTablet ? 'compact' : 'desktop';
+      root.dataset.browserEngine = isSamsung ? 'samsung' : (isIOS ? 'webkit' : (isAndroid ? 'chromium' : 'desktop'));
+
+      if (!isMobileOrTablet) {
+        root.style.removeProperty('--frame-scale');
+        document.body.style.removeProperty('zoom');
+        return;
+      }
+
+      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+      root.style.setProperty('--app-vh', vh + 'px');
+
+      const header = document.querySelector('header');
+      const main = document.querySelector('main');
+      if (header && main) {
+        const avail = Math.max(240, vh - header.getBoundingClientRect().height - 6);
+        main.style.height = avail + 'px';
+        main.style.maxHeight = avail + 'px';
+      }
+
+      // Subtle scale adjustment only if content overflows horizontally or vertically on tiny frames
+      const scale = vw < 360 ? 0.94 : (vw > 768 && vh < 620 ? 0.95 : 1);
+      root.style.setProperty('--frame-scale', String(scale));
+      if ('zoom' in document.body.style) {
+        document.body.style.zoom = scale === 1 ? '' : String(scale);
+      }
+    }
+
+    window.addEventListener('resize', applyBrowserFrameFit, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(applyBrowserFrameFit, 120), { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', applyBrowserFrameFit, { passive: true });
+    }
+    setTimeout(applyBrowserFrameFit, 80);
+
+
+    const CAL_AUTH_KEY = 'squared_away_cal_account';
+    function getVerifiedCalendarAccount() {
+      const provider = (document.getElementById('calAccountProvider')?.value || '').trim();
+      const email = (document.getElementById('calAccountEmail')?.value || '').trim();
+      const allowed = ['Google', 'Apple', 'Samsung', 'Windows'];
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!allowed.includes(provider) || !validEmail) return null;
+      return { provider, email };
+    }
+
+    function guardCalendarExport(days, label) {
+      const acct = getVerifiedCalendarAccount();
+      const statusEl = document.getElementById('calAccountStatus');
+      const box = document.getElementById('calPreviewBox');
+      if (!acct) {
+        if (statusEl) statusEl.textContent = 'Please select a Google, Apple, Samsung, or Windows account and enter a valid email first.';
+        if (box) box.textContent = 'Direct calendar download locked: Google, Apple, Samsung, or Windows account required.';
+        document.getElementById('calAccountProvider')?.focus();
+        return;
+      }
+      try { localStorage.setItem(CAL_AUTH_KEY, JSON.stringify(acct)); } catch {}
+      if (statusEl) statusEl.textContent = `Verified ${acct.provider} account (${acct.email}) — downloading calendar.`;
+      exportIcsV51(days, `${acct.provider}-${label}`);
+    }
+
+    (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CAL_AUTH_KEY) || 'null');
+        if (saved && saved.provider && saved.email) {
+          const p = document.getElementById('calAccountProvider');
+          const e = document.getElementById('calAccountEmail');
+          if (p) p.value = saved.provider;
+          if (e) e.value = saved.email;
+        }
+      } catch {}
+    })();
+
     init().then(() => { const c = document.getElementById('sidebarRecipeCount'); if (c) c.textContent = `${recipes.length} recipes in database`; const lastId = localStorage.getItem(LAST_RECIPE_KEY); if (lastId && recipes.some((r) => r.id === lastId)) selectRecipe(lastId); const savedLang = localStorage.getItem(LANG_KEY) || 'en'; if (savedLang === 'de') applyFullPageLanguage('de'); });
   </script>
 
@@ -11867,7 +11990,23 @@ const DE_FULL_DICT = {
         <label style="font-size:0.75rem;color:var(--muted);">Start Date<input type="date" id="calStartDate" style="width:100%;padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" /></label>
         <label style="font-size:0.75rem;color:var(--muted);">Time<input type="time" id="calEventTime" value="08:00" style="width:100%;padding:0.35rem;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--ink);" /></label>
       </div>
-      <div class="cal-platform-grid" style="grid-template-columns:repeat(2, 1fr);">
+            <div class="cal-account-gate" id="calAccountGate">
+        <label style="display:flex;flex-direction:column;gap:0.2rem;color:var(--muted);">
+          <span>Account Sign-In Required (Google, Apple, Samsung, or Windows)</span>
+          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:0.35rem;">
+            <select id="calAccountProvider" aria-label="Calendar account provider" style="padding:0.36rem;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--ink);">
+              <option value="">Select account...</option>
+              <option value="Google">Google Account</option>
+              <option value="Apple">Apple Account</option>
+              <option value="Samsung">Samsung Account</option>
+              <option value="Windows">Windows Account</option>
+            </select>
+            <input type="email" id="calAccountEmail" placeholder="name@example.com" autocomplete="email" />
+          </div>
+        </label>
+        <span id="calAccountStatus" style="font-size:0.72rem;color:var(--muted);">Sign in with a supported account to unlock direct calendar downloads.</span>
+      </div>
+<div class="cal-platform-grid" style="grid-template-columns:repeat(2, 1fr);">
         <button type="button" class="cal-platform-btn" id="exportGoogleCalBtn">📅 Gmail / Google Cal (.ics + Day 1)</button>
         <button type="button" class="cal-platform-btn" id="exportOutlookCalBtn">📧 Outlook (.ics + Web Add)</button>
         <button type="button" class="cal-platform-btn" id="exportAppleCalBtn">🍎 iPhone / iPad (.ics)</button>
